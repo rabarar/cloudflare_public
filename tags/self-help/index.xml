@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Self-Help on CyberSpy</title>
+    <link>https://cyberspy.io/tags/self-help/</link>
+    <description>Recent content in Self-Help on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 28 Feb 2018 15:12:36 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/self-help/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Exercism - Get your Code Deamons Out! Heal Your Body!</title>
+      <link>https://cyberspy.io/code/exercism/</link>
+      <pubDate>Wed, 28 Feb 2018 15:12:36 -0500</pubDate>
+      <guid>https://cyberspy.io/code/exercism/</guid>
+      <description>&lt;h2 id=&#34;exercism&#34;&gt;Exercis(m)&lt;/h2&gt;&#xA;&lt;p&gt;The best way to keep the mind, body, and soul sharp is to &lt;strong&gt;exercise&lt;/strong&gt;! No better way to learn new programming paradigms than following this same precept when learning new concepts in an unfamiliar programming language. There are several sites online that afford noobs practice problems - &lt;a href=&#34;https://www.hackerrank.com&#34;&gt;Hackerrank&lt;/a&gt;, &lt;a href=&#34;https://www.kaggle.com&#34;&gt;kaggle&lt;/a&gt; to name a few. But one that I recently  came across, &lt;a href=&#34;http://exercism.io&#34;&gt;exercism.io&lt;/a&gt;, aims to provide not just programming exercises, but a community of folks committed to commenting and sharing both code and criticism on implementations to problem sets across many languages.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

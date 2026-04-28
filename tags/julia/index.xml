@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Julia on CyberSpy</title>
+    <link>https://cyberspy.io/tags/julia/</link>
+    <description>Recent content in Julia on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 07 Nov 2018 15:11:45 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/julia/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Julia Intro</title>
+      <link>https://cyberspy.io/articles/julia-intro/</link>
+      <pubDate>Wed, 07 Nov 2018 15:11:45 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/julia-intro/</guid>
+      <description>&lt;h1 id=&#34;juliaet-wherefore-art-thou&#34;&gt;Julia&lt;del&gt;et&lt;/del&gt;, Wherefore art thou?&lt;/h1&gt;&#xA;&lt;p&gt;As Yoda once said&amp;hellip;&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code&gt;&amp;gt; YAPL - yet another programming language. Learn something new, you must.&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;h3 id=&#34;why-learn-julia&#34;&gt;Why Learn Julia?&lt;/h3&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://julialang.org&#34;&gt;Julia&lt;/a&gt; was designed from the beginning for high performance. Julia programs compile to efficient native code for multiple platforms via &lt;a href=&#34;https://llvm.org&#34;&gt;LLVM&lt;/a&gt;. As such, it&amp;rsquo;s an interesting programming language to take a look at as it&amp;rsquo;s a serious contender for certain classes of programming problems; most notibly, scientific and data-centric analysis.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

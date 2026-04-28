@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pascal on CyberSpy</title>
+    <link>https://cyberspy.io/tags/pascal/</link>
+    <description>Recent content in Pascal on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 17 Nov 2017 22:03:09 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/pascal/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Brew up some Elixir recursion</title>
+      <link>https://cyberspy.io/articles/2017-11-17t220309-0500--brew-up-some-elixir-recursion/</link>
+      <pubDate>Fri, 17 Nov 2017 22:03:09 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/2017-11-17t220309-0500--brew-up-some-elixir-recursion/</guid>
+      <description>&lt;h3 id=&#34;recursion-is-recursion-is-recursion-is-recursion&#34;&gt;Recursion is recursion is recursion is recursion&amp;hellip;.&lt;/h3&gt;&#xA;&lt;p&gt;So how hard is it to go back to a programming &lt;a href=&#34;https://elixir-lang.org/docs.html&#34;&gt;language&lt;/a&gt; that you haven&amp;rsquo;t used for months that you only used for less than a&#xA;year? Well, it took me a few more minutes than I anticipated, but in the end, I was succesful!&lt;/p&gt;&#xA;&lt;p&gt;Tonight, I thought I&amp;rsquo;d take the simple idea of creating &lt;a href=&#34;https://en.wikipedia.org/wiki/Pascal%27s_triangle&#34;&gt;Pascal&amp;rsquo;s Triangle&lt;/a&gt;. A simple construction that&#xA;creates a table of binomial coefficients for the binomial $(x+y)^n = x^4+4x^3y+6x^2y^2+4xy^3+y^4$. Notice the coefficients in our expanded binomial:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,488 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind">
+    <meta itemprop="description" content="Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind">
+    <meta property="og:description" content="Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/sdr.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/gqrx-usrp-dsd/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/gqrx-usrp-dsd/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/gqrx-usrp-dsd/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/gqrx-usrp-dsd/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/gqrx-usrp-dsd/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/gqrx-usrp-dsd/">
+            <img src="/images/sdr.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/gqrx-usrp-dsd/">
+            Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-12-19</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/sdr/">Sdr</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h2 id="the-problem-homebrew-formula-is-a-rotten-brew">The Problem: Homebrew formula is a rotten Brew!</h2>
+<p>Over the last few years, using the <a href="http://gqrx.dk">gqrx</a> package was as simple as using <a href="https://brew.sh">homebrew</a>. However, over late, the keepers of the <a href="https://github.com/Homebrew/homebrew-cask/blob/master/Casks/gqrx.rb">brew formula</a> hasn&rsquo;t maintained the build with the most recent <a href="https://osmocom.org/projects/gr-osmosdr/wiki">gr-osmosdr</a> and <a href="http://files.ettus.com/manual/page_identification.html">Ettus Research UHD Library</a>. So rather than depend on the brew formula, go grab the source and build your own version guaranteed to be up-to-date &ndash; and working on your USRP device!</p>
+<h2 id="grab-the-source">Grab the source</h2>
+<p>So, the latest source (as of this writing 2.11.5) is <a href="https://github.com/csete/gqrx/releases/download/v2.11.5/gqrx-sdr-2.11.5-src.tar.xz">available</a> on the gqrx download section of their website.</p>
+<p>Grab the code and use brew to install the dependencies. Specifically:</p>
+<ul>
+<li>uhd</li>
+<li>gr-osmosdr</li>
+<li>gnuradio</li>
+<li>Qt5</li>
+</ul>
+<p>Also, make sure you have <a href="https://cmake.org">cmake</a> installed as well as <a href="https://cmake.org/cmake/help/v3.0/manual/ccmake.1.html">ccmake</a>. Homebrew works well for all the dependencies - cmake included.</p>
+<p><em>Caveats</em></p>
+<p>In order to build <em>gqrx</em> you&rsquo;ll need to run <em>ccmake</em>* and make sure you&rsquo;ve configured <em>cmake</em> so that it can find your Qt5 and gnuradio directories. It&rsquo;s not expecting them in the Cellar, so you&rsquo;ll need to manually update these paths.</p>
+<p>For example, I updated the <code>Qt5_DIR</code> to point to <code>/usr/local/Cellar/qt/5.12.0/lib/cmake/Qt5</code> and I updated the <code>Gnuradio_DIR</code> to point to <code>/usr/local/Cellar/gnuradio/3.7.13.4_2/lib/cmake/gnuradio </code>.</p>
+<p>Now you should be able to configure your cmake and successfully run the makefile in the traditional cmake-way:</p>
+<pre tabindex="0"><code>$ mkdir build
+$ cd build
+$ cmake ..
+$ make
+</code></pre><p>If all goes as expected, you&rsquo;ll see your <code>gqrx</code> executable in <code>./build/src/gqrx</code></p>
+<h2 id="dsd-voice-decoding">DSD Voice decoding!</h2>
+<p>Now that you have a working <em>gqrx</em> for your Ettus, confirm that it works with your device string. For simplicity, start <em>gqrx</em> with the <code>-r</code> option to reset the configuration. Then add the simple keyword, <code>uhd</code>, to indicate that you are using a USRP device. That&rsquo;s it!</p>
+<p>If all&rsquo;s good, let&rsquo;s get the DSD decoder cooking! Grab the <a href="https://github.com/szechyjs/dsd.git">DSD repo</a> and clone it. But before you build it, make certain you brew up the dependencies for DSD:</p>
+<ul>
+<li>libsndfile</li>
+<li>itpp</li>
+<li>portaudio</li>
+<li>mbelib</li>
+</ul>
+<p>Building the DSD decoder is as simple as:</p>
+<pre tabindex="0"><code>git clone https://github.com/szechyjs/dsd.git
+cd dsd &amp; mkdir build &amp;&amp; cd build
+cmake ..
+make
+sudo make install
+</code></pre><p>You can see that your <code>dsd</code> binary is working and can see your audio devices by running <code>dsd -a</code>:</p>
+<pre tabindex="0"><code>Digital Speech Decoder 1.7.0-dev (build:v1.6.0-91-gf175834)
+mbelib version 1.3.0
+
+PortAudio version number = 1246720
+PortAudio version text = &#39;PortAudio V19.6.0-devel, revision 396fe4b6699ae929d3a685b3ef8a7e97396139a4&#39;
+Number of devices = 4
+--------------------------------------- device #0
+[ Default Input ]
+Name                        = Rob&#39;s AirPods
+Host API                    = Core Audio
+Max inputs = 1, Max outputs = 0
+Default sample rate         = 16000.00
+--------------------------------------- device #1
+[ Default Output ]
+Name                        = Rob&#39;s AirPods
+Host API                    = Core Audio
+Max inputs = 0, Max outputs = 2
+Default sample rate         = 48000.00
+--------------------------------------- device #2
+Name                        = MacBook Pro Microphone
+Host API                    = Core Audio
+Max inputs = 1, Max outputs = 0
+Default sample rate         = 48000.00
+--------------------------------------- device #3
+Name                        = MacBook Pro Speakers
+Host API                    = Core Audio
+Max inputs = 0, Max outputs = 2
+Default sample rate         = 44100.00
+----------------------------------------------
+</code></pre><p>Now to connect <em>DSD</em> with <em>Gqrx</em> is as simple as using <a href="https://man.openbsd.org/nc.1">nc</a> (netcat). This handy Unix tool lets us plumb up anything and everything UDP/TCP. For our application, we want to send the datastream from <em>Gqrx</em> to the <em>DSD</em> command so it can decode the voice on the frequency that we&rsquo;re watching. Fortunately, <em>Gqrx</em> has a built-in UDP streaming capability. To send data to the default UDP port (7355), we simply select the UDP button on the <em>Gqrx</em> Receiver Options panel on the UI. Once selected, the radio packet data will stream to the UDP port.</p>
+<p>Next, lets start up netcat and pipe it to <em>DSD</em> to decode. This is simply done as follows:</p>
+<pre tabindex="0"><code>$ nc -l -u localhost 7355 | ./dsd -i - -o pa:1
+</code></pre><p>Our netcat command listens to UDP traffic on our local box on port 7355 and pipes it to <em>DSD</em>. The <code>-i</code> option followed by the dash tells <em>DSD</em> to take data from stdin (hence our pipe), and the <code>-o</code> option selects our output. Here I&rsquo;m sending it to my AirPods.</p>
+<p>If you are successfully sitting on a frequency that has DSD data to decode (such as P25 Phase 1, D-STAR, NXDN48* (6.25 kHz) / IDAS*, NXDN96 (12.5 kHz), ProVoice*, DMR/MOTOTRBO, or X2-TDMA) then you will see something similar in your terminal:</p>
+<pre tabindex="0"><code>Sync:  +DMR       mod: GFSK inlvl: 11% [slot0]  slot1   CSBK         
+Sync:  +DMR       mod: GFSK inlvl: 11%  slot0  [slot1]  Slot idle    
+Sync:  +DMR       mod: GFSK inlvl: 11% [slot0]  slot1   CSBK         
+Sync:  +DMR       mod: GFSK inlvl: 11%  slot0  [slot1]  Slot idle    
+Sync:  +DMR       mod: GFSK inlvl: 11% [slot0]  slot1   CSBK         
+Sync:  +DMR       mod: GFSK inlvl: 11%  slot0  [slot1]  Slot idle    
+Sync:  +DMR       mod: GFSK inlvl: 11% [slot0]  slot1   CSBK         
+Sync:  +DMR       mod: GFSK inlvl: 11%  slot0  [slot1]  Slot idle    
+Sync:  +DMR       mod: GFSK inlvl: 11% [slot0]  slot1   CSBK         
+Sync:  +DMR       mod: GFSK inlvl: 11%  slot0  [slot1]  Slot idle    
+Sync:  +DMR       mod: GFSK inlvl: 11% [slot0]  slot1   CSBK         
+
+...
+</code></pre><p>and if you aren&rsquo;t on a DSD channel, you&rsquo;ll see the <code>no Sync:</code> indication. Just because you&rsquo;re synced doesn&rsquo;t mean you&rsquo;re going to hear anything. The channel may be idle! Don&rsquo;t panic. It&rsquo;s all working - but no one is talking. Wait around on the channel and you&rsquo;ll eventually hear the decoded voice audio on the channel once someone starts talking!</p>
+<p>Enjoy!</p>
+<pre><code>--Rob
+</code></pre>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/sdr/">Sdr</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/usrp/">Usrp</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/dsd/">Dsd</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/gqrx/">Gqrx</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Crypto on CyberSpy</title>
+    <link>https://cyberspy.io/tags/crypto/</link>
+    <description>Recent content in Crypto on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 17 Jan 2018 11:13:11 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/crypto/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Pothos - A New Take on Data-Flow Frameworks</title>
+      <link>https://cyberspy.io/articles/pothossdr/</link>
+      <pubDate>Wed, 17 Jan 2018 11:13:11 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/pothossdr/</guid>
+      <description>&lt;h3 id=&#34;data-flows-like-a-river&#34;&gt;Data-Flows&amp;hellip; &lt;em&gt;like a river&lt;/em&gt;&lt;/h3&gt;&#xA;&lt;p&gt;In today&amp;rsquo;s post, I thought I&amp;rsquo;d take a look at and discuss the &lt;a href=&#34;https://github.com/pothosware/PothosCore/wiki&#34;&gt;Pothos&lt;/a&gt; toolkit, a work-flow tool that improves upon the design principles of &lt;a href=&#34;https://www.gnuradio.org&#34;&gt;gnuradio&lt;/a&gt; and enables real-time data-flow processes for real-time applications.&lt;/p&gt;&#xA;&lt;p&gt;Using a MacBook Pro, an &lt;a href=&#34;https://www.ettus.com/product/details/UN210-KIT&#34;&gt;ettus N210&lt;/a&gt; SDR, and an FM-antenna, I&amp;rsquo;ll show how easy it is to build an FM Receiver to listen to your favorite radio stations on your laptop. While it&amp;rsquo;s an expensive way to tune in to your local DJ, it&amp;rsquo;s a great demonstration of how to use this great kit (written by &lt;a href=&#34;http://www.joshknows.com&#34;&gt;Josh Blum&lt;/a&gt;).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Crypto 101: A Brief Tour of Practical Crypto in Golang</title>
+      <link>https://cyberspy.io/articles/crypto101/</link>
+      <pubDate>Thu, 14 Dec 2017 10:38:41 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/crypto101/</guid>
+      <description>&lt;h2 id=&#34;crypto-101&#34;&gt;Crypto 101:&lt;/h2&gt;&#xA;&lt;p&gt;Golang offers a rich collection of packages supporting cryptographic operations. From a beginner&amp;rsquo;s perspective, maybe too many offerings! I offer up an overview of what&amp;rsquo;s available and an introduction to some practical uses of cryptography in Golang. Implementation details are always critical when discussing crypto. We&amp;rsquo;ll discuss some general implications of making poor choices and how such choices can completely undermine any uses of these tools.&lt;/p&gt;&#xA;&lt;h3 id=&#34;what-in-the-box&#34;&gt;What&amp;rsquo; in the box?&lt;/h3&gt;&#xA;&lt;p&gt;The top-level &lt;code&gt;crypto&lt;/code&gt; package is comprised of a little over a dozen sub-packages that offer:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Expremigen on CyberSpy</title>
+    <link>https://cyberspy.io/tags/expremigen/</link>
+    <description>Recent content in Expremigen on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 23 Oct 2017 20:52:41 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/expremigen/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Listen to my MISPELling</title>
+      <link>https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/</link>
+      <pubDate>Mon, 23 Oct 2017 20:52:41 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/</guid>
+      <description>&lt;h2 id=&#34;expremigen---a-lesson-in-mispel&#34;&gt;expremigen - a lesson in MISPEL&lt;/h2&gt;&#xA;&lt;p&gt;Expremigen is an expressive midi generation library written in python by &lt;a href=&#34;https://github.com/shimpe&#34;&gt;shimpe&lt;/a&gt;. It&amp;rsquo;s an exceptional&#xA;tool to create musical compositions which can be rendered into MIDI and played out to an audio device.&lt;/p&gt;&#xA;&lt;p&gt;In this post, we&amp;rsquo;re going to cover how to setup your OSX-based computer to play a midi file and then dive into using the python&#xA;library, expremigen and it&amp;rsquo;s MIDI Specification Language (MISPEL) to generate some midi compositions.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

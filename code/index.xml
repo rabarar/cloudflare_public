@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Codes on CyberSpy</title>
+    <link>https://cyberspy.io/code/</link>
+    <description>Recent content in Codes on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 10 Dec 2019 09:55:44 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/code/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Getting func(y) with Channels</title>
+      <link>https://cyberspy.io/code/channelfuncs/</link>
+      <pubDate>Tue, 10 Dec 2019 09:55:44 -0500</pubDate>
+      <guid>https://cyberspy.io/code/channelfuncs/</guid>
+      <description>&lt;h2 id=&#34;heres-a-little-golang-puzzle&#34;&gt;Here&amp;rsquo;s a little golang puzzle&lt;/h2&gt;&#xA;&lt;p&gt;Take a look at the function below that computes a mystery value for the function $f(x)$. Any idea what the function is? Take a close look at the first line where we create a channel. Notice that the channel isn&amp;rsquo;t some boring &lt;code&gt;int&lt;/code&gt; or &lt;code&gt;string&lt;/code&gt; channel. No, this is a channel of type &lt;code&gt;func(int, chan int, chan bool)&lt;/code&gt;. Wait what??? That&amp;rsquo;s right, this channel takes a function that takes an integer and two channels as function parameters. We define such a function, &lt;code&gt;x&lt;/code&gt;, right aftewards.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pathocaml - Getting Wacky with Functions And Polymorphism</title>
+      <link>https://cyberspy.io/code/pathocaml/</link>
+      <pubDate>Mon, 19 Mar 2018 20:21:13 -0400</pubDate>
+      <guid>https://cyberspy.io/code/pathocaml/</guid>
+      <description>&lt;h3 id=&#34;ocaml-on-the-fringes---you-can-do-that&#34;&gt;OCaml on the Fringes - You &lt;em&gt;can&lt;/em&gt; do that??&lt;/h3&gt;&#xA;&lt;p&gt;So, I got bored this afternoon and was contemplating why I was enjoying diving into OCaml more than say Elixir/Erlang for functional programming. The quality of the language that&amp;rsquo;s most captured my attention is the type system.&lt;/p&gt;&#xA;&lt;p&gt;When you start playing around with the type system in OCaml you can go from some basic definitions of user-defined types to some pretty cool looking constructs. Let&amp;rsquo;s start of with something pretty transparent and move into something that might actually melt your brain.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Exercism - Get your Code Deamons Out! Heal Your Body!</title>
+      <link>https://cyberspy.io/code/exercism/</link>
+      <pubDate>Wed, 28 Feb 2018 15:12:36 -0500</pubDate>
+      <guid>https://cyberspy.io/code/exercism/</guid>
+      <description>&lt;h2 id=&#34;exercism&#34;&gt;Exercis(m)&lt;/h2&gt;&#xA;&lt;p&gt;The best way to keep the mind, body, and soul sharp is to &lt;strong&gt;exercise&lt;/strong&gt;! No better way to learn new programming paradigms than following this same precept when learning new concepts in an unfamiliar programming language. There are several sites online that afford noobs practice problems - &lt;a href=&#34;https://www.hackerrank.com&#34;&gt;Hackerrank&lt;/a&gt;, &lt;a href=&#34;https://www.kaggle.com&#34;&gt;kaggle&lt;/a&gt; to name a few. But one that I recently  came across, &lt;a href=&#34;http://exercism.io&#34;&gt;exercism.io&lt;/a&gt;, aims to provide not just programming exercises, but a community of folks committed to commenting and sharing both code and criticism on implementations to problem sets across many languages.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Go Get Interfaced: Enums in Golang</title>
+      <link>https://cyberspy.io/code/gogetinterfaces/</link>
+      <pubDate>Sat, 02 Dec 2017 09:38:42 -0500</pubDate>
+      <guid>https://cyberspy.io/code/gogetinterfaces/</guid>
+      <description>&lt;h3 id=&#34;golang-interfaces-and-enums&#34;&gt;Golang, Interfaces, and Enums&lt;/h3&gt;&#xA;&lt;p&gt;So here&amp;rsquo;s a nice golang idiom that I ran across years ago that I found generally useful. Golang, unlike languages like &lt;strong&gt;c&lt;/strong&gt; doesn&amp;rsquo;t natively support enumerations. Instead, constants typically are used when creating a list of enumerations. But, go is a strongly-typed language, so we can do better than simply using constants - we can &lt;em&gt;type&lt;/em&gt; our enumeration with the use of a &lt;code&gt;type&lt;/code&gt; declaration.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-golang&#34; data-lang=&#34;golang&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;type&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;DogState&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;uint&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;By defining a type for our enumeration, we can consistently pass and return typed-values among our functions operating on our enumeration. Okay, that&amp;rsquo;s all well and good, but what happens when we want to go between &lt;code&gt;uint&lt;/code&gt; values and &lt;code&gt;string&lt;/code&gt; representations of those values; a commonly used paradigm when working with enumerations. One approach would have us write mapping functions that might &lt;code&gt;switch&lt;/code&gt; among the values to return a &lt;code&gt;string&lt;/code&gt;. Or, when going from a &lt;code&gt;string&lt;/code&gt; name of an enumeration to the &lt;code&gt;uint&lt;/code&gt; value, we might use a &lt;code&gt;map[string]&lt;/code&gt;. That&amp;rsquo;s a doable implementation, but there&amp;rsquo;s an easier, and more idiomatic way.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Gogo</title>
+      <link>https://cyberspy.io/code/gogo/</link>
+      <pubDate>Wed, 29 Nov 2017 20:57:33 -0500</pubDate>
+      <guid>https://cyberspy.io/code/gogo/</guid>
+      <description>&lt;h3 id=&#34;here-we-gogo&#34;&gt;Here we &lt;em&gt;gogo!&lt;/em&gt;&lt;/h3&gt;&#xA;&lt;p&gt;Years ago, I wrote an interesting article that I thought might be worth re-posting (and revising) here on my blog. For a while&#xA;I got into programming in &lt;a href=&#34;https://golang.org&#34;&gt;golang&lt;/a&gt; and in the early going (pun-alert!), there were a lot of idioms that were not well understood by a &lt;em&gt;noob&lt;/em&gt;. One of those paradigms was &lt;em&gt;channels, go-routines, and signals&lt;/em&gt; used simultaneously. Taken separately, they are more easily understood. But when taken together, there can be some confusion. In this article, I address how to properly establish a signal-handler and a channel to terminate go-routines when the user interrupts the program with a signal such as &lt;code&gt;ctrl-c&lt;/code&gt; or &lt;code&gt;kill(1)&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Recursion Revisited</title>
+      <link>https://cyberspy.io/code/recursion/</link>
+      <pubDate>Tue, 28 Nov 2017 15:23:02 -0500</pubDate>
+      <guid>https://cyberspy.io/code/recursion/</guid>
+      <description>&lt;h3 id=&#34;recursion-from-more-than-one-point-of-view&#34;&gt;Recursion, from more than one point-of-view.&lt;/h3&gt;&#xA;&lt;p&gt;A common programming idiom in computer science is solving a problem by self-reference, also known as recursion. In this post, we look at two different&#xA;implementations of the same problem.&lt;/p&gt;&#xA;&lt;h4 id=&#34;solve-a-recursive-problem-in-two-different-programming-language-paradigms&#34;&gt;Solve a recursive problem in two different programming language paradigms&lt;/h4&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s look at the solution to a simple problem, compute $f(x)=e^{x}$.&lt;/p&gt;&#xA;&lt;p&gt;We will illustrate two separate solutions - one in a procedural language (python), and the other in a functional language (elixir).&lt;/p&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s start off with the functional language. Were does recursion come into play?&lt;/p&gt;&#xA;&lt;p&gt;We define the function $f(x)=e^x$ as the infinite sum,  $\text{ }f(x) = \sum_{n=0}^\infty{\frac{x^n}{n!}}$&lt;/p&gt;&#xA;&lt;p&gt;In our solution below, we define two separate recursive functions, &lt;code&gt;exp/2&lt;/code&gt; and &lt;code&gt;fac/1&lt;/code&gt;. What&amp;rsquo;s interesting to note here is how each of these functions has two separate definitions. This is an aspect of programming in elixir that elegantly uses pattern-matching to return different results depending upon the input. Our two functions nicely dovetail into the base-case and recursive case of a recursive algorithm.&lt;/p&gt;&#xA;&lt;p&gt;For example, looking at &lt;code&gt;exp/2&lt;/code&gt;, the first function definition returns 1 for any value of x (as indicated by the &lt;code&gt;_&lt;/code&gt; preceding the variable) and returns 1. This is the mathematical equivalent of $x^0=1\text{ for any }x$.&lt;/p&gt;&#xA;&lt;p&gt;The second definition of &lt;code&gt;exp/2&lt;/code&gt; is the recursive case. for any value of $n\gt0$. Moreover, we define &lt;code&gt;exp(x, n)&lt;/code&gt; as $\frac{e^x}{n!}$ + &lt;code&gt;exp(x, n-1)&lt;/code&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Similarly for the definition of &lt;code&gt;fac/1&lt;/code&gt; we see two definitions; one for $n=0$ and another for all values of $n\gt0$.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

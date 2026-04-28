@@ -1,0 +1,500 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Listen to my MISPELling &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Listen to my MISPELling - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Listen to my MISPELling">
+    <meta itemprop="description" content="Listen to my MISPELling - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Listen to my MISPELling">
+    <meta property="og:description" content="Listen to my MISPELling - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-10-23t205241-0400--listen-to-my-mispelling/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-10-23t205241-0400--listen-to-my-mispelling/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/">
+            Listen to my MISPELling
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-10-23</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/musings/">Musings</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h2 id="expremigen---a-lesson-in-mispel">expremigen - a lesson in MISPEL</h2>
+<p>Expremigen is an expressive midi generation library written in python by <a href="https://github.com/shimpe">shimpe</a>. It&rsquo;s an exceptional
+tool to create musical compositions which can be rendered into MIDI and played out to an audio device.</p>
+<p>In this post, we&rsquo;re going to cover how to setup your OSX-based computer to play a midi file and then dive into using the python
+library, expremigen and it&rsquo;s MIDI Specification Language (MISPEL) to generate some midi compositions.</p>
+<h3 id="setting-up-your-computer-to-play-midi">Setting up your computer to play MIDI</h3>
+<p>I think one of the easiest ways to set up your computer to play midi files is to use <strong><a href="https://brew.sh">brew</a></strong>. If you&rsquo;re
+not familiar with brew, check it out. It&rsquo;s a must for the missing applications and resources essential to making your Mac
+far more useful.</p>
+<p>The tool we want to install is called   <a href="https://github.com/FluidSynth/fluidsynth/releases">fluidsynth</a>. And the easiest way
+to install is is with brew:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>brew install fluidsynth
+</span></span></code></pre></div><p>After you install it, you&rsquo;ll need to add a Soundfont. Check out <a href="http://www.schristiancollins.com/generaluser.php">Christian Collins</a> soundfont download page.
+Download this soundfont and install it in a directory like <code>/usr/local/share/fluidsynth</code>. Then, after you install it, create an alias to reference
+the file and take a parameter to play the midi file passed to the alias as an argument. For example, I use the following:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>alias mplay<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;function __mplay() { \
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    fluidsynth -i /usr/local/share/fluidsynth/GeneralUser\ GS\ v1.471.sf2 $1; unset -f __mplay; \
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    }; __mplay&#39;</span>
+</span></span></code></pre></div><p>Now you can easily play any midi file by using the alias - <code>mplay eg.midi</code>.</p>
+<p>Okay, now that we&rsquo;re all set to play midi files, let&rsquo;s dive into <strong>MISPEL</strong> and the <strong>expremigen</strong> python library.</p>
+<p>Before we can use it, we need to install it. But before we can even install it, we need to install the dependencies. A few notes to save
+you some time from pulling out all of your hair. Keep in mind, this library uses <strong>python 3.6.X.</strong> so if you don&rsquo;t have it, you&rsquo;ll
+want to once more turn to <strong>brew</strong>.</p>
+<p>Next, it&rsquo;s <strong>advised</strong> to use <em>virtualenv</em> for your installation. Since we&rsquo;re using python 3.x and not 2.X, we need to use the <strong>pyvenv</strong>
+tool to create our virtualenv. Moreover, since you want to use the python 3.6.X version of python that you&rsquo;ve installed with <strong>brew</strong>, you need
+to make certain that you call the correct <strong>pyvenv</strong>. Most likely, your path will reference the Apple version of python 3, which IS NOT 3.6.</p>
+<p>Make sure you use the absolute path as below:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>/usr/local/Cellar/python3/3.6.3/bin/pyvenv env
+</span></span></code></pre></div><p>You may receive a warning telling you that <strong>pyvenv</strong> is deprecated. If you want to be proper, you can use the following to generate your virtualenv:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>/usr/local/Cellar/python3/3.6.3/bin/python3.6 -m venv env
+</span></span></code></pre></div><p>Note, the last argument to either command above, <strong>env</strong> is the name of your virtualenv. You can name it whatever you like.</p>
+<p>To activate the virtual environment, be sure to <strong>source</strong> it:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>source env/bin/activate
+</span></span></code></pre></div><p>Now that we have an activated virtual python environment, we&rsquo;re ready to install the dependencies and the main expremigen library.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>pip3 install MIDIUtil
+</span></span><span style="display:flex;"><span>pip3 install textX
+</span></span><span style="display:flex;"><span>pip3 install vectortween
+</span></span></code></pre></div><p>And lastly, clone <a href="https://github.com/shimpe/expremigen">expremigen</a>, cd into the cloned directory, and install the expremigen library using the standard <code>python setup.py install</code></p>
+<p>Verify that you&rsquo;ve properly installed the dependencies as well as the library itself by importing it into python in the virtual environment.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>python
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt; from expremigen.io.pat2midi import Pat2Midi
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt; from expremigen.mispel.mispel import Mispel
+</span></span><span style="display:flex;"><span>&gt;&gt;&gt;
+</span></span></code></pre></div><p>If you don&rsquo;t get an output similar to the above, go back and make sure you&rsquo;ve followed the instructions from the beginning.</p>
+<h3 id="mispel-a-dsl-for-midi-generation">MISPEL a DSL for MIDI-Generation</h3>
+<p>Now that we&rsquo;re all set, let&rsquo;s take a look at some of the examples in the library example directory. The first example to look at
+to give you a sense for MISPEL is <code>example_readme.py</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> expremigen.io.pat2midi <span style="color:#f92672">import</span> Pat2Midi
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> expremigen.mispel.mispel <span style="color:#f92672">import</span> Mispel
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>outputfile <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;output/example_readme.mid&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">make_midi</span>():
+</span></span><span style="display:flex;"><span>    m <span style="color:#f92672">=</span> Mispel()
+</span></span><span style="display:flex;"><span>    m<span style="color:#f92672">.</span>parse(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    with track 0 channel 0:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        c4_16\vol</span><span style="color:#e6db74">{p}</span><span style="color:#e6db74">\tempo</span><span style="color:#e6db74">{120}</span><span style="color:#e6db74"> e g c5 b4 g f d c_4 r\vol</span><span style="color:#e6db74">{ff}</span><span style="color:#e6db74">\tempo</span><span style="color:#e6db74">{60}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    with track 1 channel 1:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        &lt;c3_4\vol[mp] e3 g&gt; &lt;b2\vol[f] d3 g&gt; &lt;c3_2\vol[mf] e g c4&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>)
+</span></span><span style="display:flex;"><span>    p2m <span style="color:#f92672">=</span> Pat2Midi(m<span style="color:#f92672">.</span>get_no_of_tracks())
+</span></span><span style="display:flex;"><span>    m<span style="color:#f92672">.</span>add_to_pattern2midi(p2m)
+</span></span><span style="display:flex;"><span>    p2m<span style="color:#f92672">.</span>write(outputfile)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> __name__ <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;__main__&#34;</span>:
+</span></span><span style="display:flex;"><span>    make_midi()
+</span></span></code></pre></div><p>Let&rsquo;s look at the main function here, <code>make_midi()</code>. There are two main things to be aware of here.</p>
+<p>First, we have the familiar python constructions and library-specific calls. But within the standard python code, we have
+the embedded MISPEL DSL between the multi-line string wrapped with starting and ending triple-quotations (<code>&quot;&quot;&quot;</code>).</p>
+<p>So, what&rsquo;s going on here?</p>
+<ul>
+<li>First, we create a Mispel object, <code>m</code>, and next, we pass our MISPEL code to the <code>parse</code> function.</li>
+<li>We then create a Pattern-to-Midi object <code>Pat2Midi</code>, passing out MISPEL tracks as a parameter.</li>
+<li>Next, we call the <code>add_to_pattern2midi</code> on our Mispel object, passing it our Pattern-to-Midi object.</li>
+<li>Lastly, we call <code>write</code> on our Pattern-to-Midi object, passing it a filename where we want our midi output written.</li>
+</ul>
+<p>The skeleton is virtually the same regardless of how we wish to write our MISPEL DSL within the quotes. The real magic of what we
+ultimately here occurs in the MISPEL DSL.</p>
+<p>Let&rsquo;s take a closer look here. We start off by specifying a track and midi channel. Then, within the track/channel specification,
+we write a grammar that specifies notes, rhythms, and even sound dynamics in musical notation nonetheless.</p>
+<p>Dissecting the track 0, channel 0 MISPEL tells us the following:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">c4_16</span><span style="color:#ae81ff">\v</span><span style="color:#e6db74">ol</span><span style="color:#e6db74">{p}</span><span style="color:#ae81ff">\t</span><span style="color:#e6db74">empo</span><span style="color:#e6db74">{120}</span><span style="color:#e6db74"> e g c5 b4 g f d c_4 r</span><span style="color:#ae81ff">\v</span><span style="color:#e6db74">ol</span><span style="color:#e6db74">{ff}</span><span style="color:#ae81ff">\t</span><span style="color:#e6db74">empo</span><span style="color:#e6db74">{60}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;&#34;&#34;</span>
+</span></span></code></pre></div><p>We play a 16th note with a C note having a command, indicated by the backslash followed by a literal - <code>vol</code> the value of the command is encapsulated
+with curly brackets - <code>{p}</code>. Additional commands may follow. Here we speficy a tempo as well. next we specify additional notes. Keep in mind that
+subsequent notes will inherit the rhythmic value of the last specified note. So we end up with a progression of 16th notes, starting with the <code>c</code>,
+<code>e</code>, <code>g</code>, <code>c5</code>, <code>b4</code>, <code>g</code>, <code>f</code>, and <code>d</code>. The next note, <code>c_4</code> specifies a quarter note, and the <code>r</code> following it inherits its subsequent rhythmic value,
+resulting in a quarter-note rest. We also add two more commands to the last note (the rest) - a <code>vol</code> command with the value <code>ff</code> specifying fortissimo and temp with a value
+of 60. The cool thing here is that the phrase will start off with volume dynamics of <code>p</code> and end with volume dynamics of <code>ff</code> &ndash; effectivly creating a crescendo.
+Similarly, The tempo will decelerate from 120 beats per second to 60 beats by the time we finish the phrase.</p>
+<p>While there&rsquo;s not really a documentation describing the grammar in great detail, the <a href="https://github.com/shimpe/expremigen">repo</a> <code>README.md</code> does detail a bit further some
+other options that exist in the MISPEL grammar.</p>
+<p>Now that we know how to generate a MISPEL grammar, we can use this with our algorithmic compositional strategies to make real music!</p>
+<p>Before we do that, get familiar with the MISPEL DSL and generate some cool dynamic audio content. Next up, we&rsquo;ll begin to look at
+using MISPEL programmatically to genenerate music.</p>
+<p>** Note. Here&rsquo;s a bonus tip! If you want to be able to convert your midi files into mp3 and/or wave files. Do the following:</p>
+<ul>
+<li>install fluidsynth but specifiy the option &ndash;with-libsndfile. <code>brew install --with-libsndfile fluidsynth</code></li>
+<li>use brew to install lame (mp3) and libsndfile <code>brew install libsndfile lame</code></li>
+<li>generate wave files with <code>fuildsynth</code> - <code>fluidsynth -F output.wav /usr/local/share/fluidsynth/GeneralUser\ GS\ v1.471.sf2</code></li>
+<li>generate an mp3 file with <code>lame</code> - <code>lame output.wav</code></li>
+</ul>
+<p>Here&rsquo;s the MISPEL midi file above converted to mp3: <a href="/audio/mispel.mp3">example_readme</a></p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/music/">Music</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/midi/">Midi</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/expremigen/">Expremigen</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

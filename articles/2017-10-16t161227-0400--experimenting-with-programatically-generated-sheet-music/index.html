@@ -1,0 +1,448 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Experimenting with Programatically-Generated (Sheet) Music &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Experimenting with Programatically-Generated (Sheet) Music - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Experimenting with Programatically-Generated (Sheet) Music">
+    <meta itemprop="description" content="Experimenting with Programatically-Generated (Sheet) Music - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Experimenting with Programatically-Generated (Sheet) Music">
+    <meta property="og:description" content="Experimenting with Programatically-Generated (Sheet) Music - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-10-16t161227-0400--experimenting-with-programatically-generated-sheet-music/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-10-16t161227-0400--experimenting-with-programatically-generated-sheet-music/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-10-16t161227-0400--experimenting-with-programatically-generated-sheet-music/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-10-16t161227-0400--experimenting-with-programatically-generated-sheet-music/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-10-16t161227-0400--experimenting-with-programatically-generated-sheet-music/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-10-16t161227-0400--experimenting-with-programatically-generated-sheet-music/">
+            Experimenting with Programatically-Generated (Sheet) Music
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-10-16</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/musings/">Musings</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h2 id="music-math-mashup---a-multi-part-series-on-music-math-and-programming">Music Math Mashup - A Multi-part Series on Music, Math, and Programming</h2>
+<p>Today, I thought I&rsquo;d experiment with smashing music and software together - let&rsquo;s take a look
+at different algorithms and tools that allows us to experiment with the <strong>generation</strong> of music,
+along with the <strong>visualization</strong>, and <strong>performance</strong> of our generated scores. There&rsquo;s a lot
+here, and we&rsquo;re going to tackle it in multiple blog posts, so don&rsquo;t get overwhelmed thinking
+about all of it at once!</p>
+<h3 id="step-1-experimenting-with-algorithmically-generated-music">STEP 1: Experimenting with algorithmically generated Music</h3>
+<p>Let&rsquo;s start off by first looking at ways in which we can experiment with making music algorithmically. Unlike
+traditional composition done by people, algorithms are equally qualified to generate music following some pre-defined
+rules for generating patterns, both chromatically as well as rhythmically.</p>
+<p>There are lots of resources and approaches for using algorithms to compose musical scores. Some are more accessible than others,
+and some require some degree of math and or programming to engage. To get a flavor for what we&rsquo;re talking about, here are to
+examples of interactive tools to generate music:</p>
+<ul>
+<li><a href="http://tones.wolfram.com/generate/GrfC4rtRElRPZcbO39fiKPYWeDxmBsmbm1RWTxs0P37">WolframTones</a></li>
+<li><a href="http://www.musicalgorithms.org/3.2/">MUSICAlgorithms</a></li>
+</ul>
+<p>If you want to dive in more deeply with an academic understanding, take a look at some scholarly works like these:</p>
+<ul>
+<li><a href="https://quod.lib.umich.edu/s/spobooks/bbv9810.0001.001/1:1/--algorithmic-composition-a-gentle-introduction-to-music?rgn=div1;view=fulltext">Algorithmic Composition: A Gentle Introduction to Music Composition Using Common LISP and Common Music</a></li>
+<li><a href="http://www.cse.nd.edu/Reports/2008/TR-2008-10.pdf">Applying Learning Algorithms to Music Generation</a></li>
+<li><a href="http://peterlangston.com/Papers/amc.pdf">Six Techniques for Algorithmic Music Composition</a></li>
+</ul>
+<p>Now that you have a sense of what algorithmic-generated music is all about, let&rsquo;s look at some software which we could use that
+generates music. Again, searching the web reveals some goodies:</p>
+<ul>
+<li><a href="https://github.com/shimpe/expremigen">expremigen</a> - an expressive MIDI-Generation python-based tool.</li>
+<li><a href="https://github.com/shimpe/canon-generator">canon-generator</a> - a python-based library to generate canons.</li>
+<li><a href="https://github.com/ideoforms/isobar">isobar</a> - A python-based construction kit with <a href="https://en.wikipedia.org/wiki/MIDI">MIDI</a> integration.</li>
+<li><a href="https://github.com/csound/csound">csound</a> - A CLI and Qt-based IDE for composition and more. Extensive and requires significant learning.</li>
+</ul>
+<h3 id="step-2-lilypond">STEP 2: lilypond</h3>
+<p>So now that we know how to generate some music, aside from playing it electrically, how can we give it to <em>other</em> musicians who
+might want to play our compositions on <em>their</em> instruments. To do that, we need some way of engraving our composition onto sheet music</p>
+<ul>
+<li>the common notation that is familiar to musicians. Enter <em><a href="http://lilypond.org">lilypond</a></em>. Lilypond is a tool which lets us generate high-quality
+sheet music.</li>
+</ul>
+<p>Note, nothing says we can&rsquo;t use lilpond diretly with our own algorithmic approaches to generating music. That works too! But, but using a more
+compelling library, we can dive deeper into algorithmic composition without having to fully undertand all of the techniques at once.</p>
+<h3 id="step-3-performance">STEP 3: performance</h3>
+<p>Generating music, and engraving music gives us great tools for composition and communicating our works. But let&rsquo;s see if we can
+take things to the next level. Let&rsquo;s experiment with playing our compositions. We&rsquo;re going to look at two general forms for our compositions:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Sheet_music">sheet music notation</a></li>
+<li>MIDI files</li>
+</ul>
+<p>Playing MIDI files seems somewhat straight-forward. It will require some configuration, but once we have it set up, it&rsquo;s as easy as playing
+any other media file.</p>
+<p>What about sheet music? What if we can use programs that read our sheet music and play them automatically! Our final step is to
+experiment with programs that can &ldquo;read&rdquo; musical scores encoded in <em>pdf</em> and play them out to an audio device.</p>
+<h3 id="next-steps">Next Steps</h3>
+<p>There&rsquo;s a ton of information. Next, I&rsquo;ll take a look at each of these ideas in turn, writing a daily post teasing some of it
+out and playing along the way. Our goal in the end is to develop the tools and techniques to become Maestro eComposers!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/music/">Music</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programatic/">Programatic</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/lilypond/">Lilypond</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/pdf/">Pdf</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

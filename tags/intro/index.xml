@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Intro on CyberSpy</title>
+    <link>https://cyberspy.io/tags/intro/</link>
+    <description>Recent content in Intro on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 06 Feb 2018 11:28:00 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/intro/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>OCaml Hello World and more</title>
+      <link>https://cyberspy.io/articles/ocaml-hw/</link>
+      <pubDate>Tue, 06 Feb 2018 11:28:00 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/ocaml-hw/</guid>
+      <description>&lt;h3 id=&#34;well-hello-there&#34;&gt;Well Hello There!&lt;/h3&gt;&#xA;&lt;p&gt;As tradition has it, every new programming language experience must begin with the basic &lt;em&gt;Hello World&lt;/em&gt;. Let&amp;rsquo;s walk the the basics of how to set up our development environment specifically for OCaml and demonstrate how to compile our basic program.&lt;/p&gt;&#xA;&lt;h3 id=&#34;warming-up-our-environment&#34;&gt;Warming up our Environment&lt;/h3&gt;&#xA;&lt;p&gt;Of course we could just use our vanilla editor to enter our OCaml programs, but a more efficient work environment leverages an extensible editor that is &lt;em&gt;aware&lt;/em&gt; of our programming language. Editors like &lt;a href=&#34;*&#34;&gt;sublime&lt;/a&gt;, &lt;a href=&#34;*&#34;&gt;Atom&lt;/a&gt;, and &lt;a href=&#34;*&#34;&gt;Visual Studio Code&lt;/a&gt; are some of the more popular selections. &lt;a href=&#34;*&#34;&gt;Vim&lt;/a&gt; and &lt;a href=&#34;*&#34;&gt;Emacs&lt;/a&gt; are also options, but the new tools tend to support vi/emacs style editing while offering more extensive and expansive features.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

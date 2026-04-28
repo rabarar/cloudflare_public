@@ -1,0 +1,499 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Pothos - A New Take on Data-Flow Frameworks &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Pothos - A New Take on Data-Flow Frameworks - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Pothos - A New Take on Data-Flow Frameworks">
+    <meta itemprop="description" content="Pothos - A New Take on Data-Flow Frameworks - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Pothos - A New Take on Data-Flow Frameworks">
+    <meta property="og:description" content="Pothos - A New Take on Data-Flow Frameworks - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/pothos.png">
+    <meta property="og:url" content="https://cyberspy.io/articles/pothossdr/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/pothossdr/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/pothossdr/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/pothossdr/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/pothossdr/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/pothossdr/">
+            <img src="/images/pothos.png" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/pothossdr/">
+            Pothos - A New Take on Data-Flow Frameworks
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-01-17</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h3 id="data-flows-like-a-river">Data-Flows&hellip; <em>like a river</em></h3>
+<p>In today&rsquo;s post, I thought I&rsquo;d take a look at and discuss the <a href="https://github.com/pothosware/PothosCore/wiki">Pothos</a> toolkit, a work-flow tool that improves upon the design principles of <a href="https://www.gnuradio.org">gnuradio</a> and enables real-time data-flow processes for real-time applications.</p>
+<p>Using a MacBook Pro, an <a href="https://www.ettus.com/product/details/UN210-KIT">ettus N210</a> SDR, and an FM-antenna, I&rsquo;ll show how easy it is to build an FM Receiver to listen to your favorite radio stations on your laptop. While it&rsquo;s an expensive way to tune in to your local DJ, it&rsquo;s a great demonstration of how to use this great kit (written by <a href="http://www.joshknows.com">Josh Blum</a>).</p>
+<h3 id="so-whats-in-the-box">So what&rsquo;s in the box?</h3>
+<blockquote>
+<p>Pothos project is a complete data-flow framework for creating topologies of interconnected processing blocks. Topologies can be designed and tested graphically, and deployed over a network. The Pothos framework API is sleek and smart, enabling users to quickly create custom processing blocks with minimal boiler-plate. Processing blocks can support computational offload and integration with DMA devices. The project also has a diverse set of processing and hardware support toolkits.</p>
+</blockquote>
+<h3 id="installation">Installation</h3>
+<p>While there is a <a href="https://brew.sh">homebrew</a> recipe, the dependencies are not up-to-date and thus installation (at the time of writing this post) is problematic. So instead, I <strong>strongly</strong> suggest building and installing from source.</p>
+<p>Josh has <a href="https://github.com/pothosware/SoapySDR/wiki/BuildGuide#osx">written</a> extensive documentation on installing the Pothos dependencies and core software for multiple Operating Systems.</p>
+<p>Keep in mind Pothos is built on top of SoapySDR - an abstraction of the SDR hardware. In our case, we need to also install the UHD Soapy Driver to access the N210 SDR, <a href="https://github.com/pothosware/SoapyUHD/wiki">SoapyUHD</a>. Just a reminder, that before you can install SoapyUHD, you&rsquo;ll need to install the base UHD <a href="https://github.com/EttusResearch/uhd/wiki">software</a> from Ettus.</p>
+<p>Now that you have all of the dependencies installed, and assuming you already have <code>cmake</code> installed on your computer, go ahead and build the source. After the code is built, install it.</p>
+<p>If everything built and installed correctly, you should be able to verify your build using the <code>PothosUtil</code> command:</p>
+<pre tabindex="0"><code>PothosUtil  --system-info
+Lib Version: 0.6.0-gee71cd90
+API Version: 0.6.0
+ABI Version: 0.6
+Root Path: /usr/local
+Data Path: /usr/local/share/Pothos
+User Data: /Users/robert/.local/share/Pothos
+User Config: /Users/robert/.config/Pothos
+Runtime Library: /usr/local/lib/libPothos.0.6.0.dylib
+Util Executable: /usr/local/bin/PothosUtil
+Dev Include Path: /usr/local/include
+Dev Library Path: /usr/local/lib
+</code></pre><p>Next, let&rsquo;s verify that we can access our SDR:</p>
+<pre tabindex="0"><code>$ PothosUtil --device-info
+
+&gt;&gt;&gt; Specify --device-info=deviceType for more information...
+&gt;&gt;&gt; Available device types in the plugin tree are: 
+  * audio
+  * soapy
+</code></pre><p>Here, we see that we have the default OSX audio device and the soapy driver installed an available to Pothos. Specifying <code>soapy</code> for our <code>device-info</code> type shows us our SDR info.</p>
+<pre tabindex="0"><code>PothosUtil --device-info=soapy
+&gt;&gt;&gt; Querying device info: /devices/soapy/info
+Mac OS; Clang version 9.0.0 (clang-900.0.39.2); Boost_106600; UHD_003.010.002.000-0-unknown
+
+{
+    &#34;SoapySDR info&#34;: {
+        &#34;ABI Version&#34;: &#34;0.6&#34;,
+        &#34;API Version&#34;: &#34;0.7.0&#34;,
+        &#34;Factories&#34;: &#34;null, uhd&#34;,
+        &#34;Install Root&#34;: &#34;/usr/local&#34;
+    }
+}
+</code></pre><h3 id="fm---demystified">FM - demystified</h3>
+<p>Now that we have an installed and working Pothos environment, let&rsquo;s start up the Gui and take a look around before we Build an FM radio.</p>
+<p>Start the gui using the <code>PothosFlow</code> command. You&rsquo;ll notice right away the similarities to gnuradio companion (grc). There are blocks available on the right-side panel, a canvas that contains the blocks on the left, and a Message window on the botton.</p>
+<h3 id="simple-flow">Simple Flow</h3>
+<p>In general you can think of flows as sources and sinks with directed arrows connecting them indicating a directed flow. Let&rsquo;s imagine a very simple flow of a tone at 440Hz going to the audio sink.</p>
+<p>Drag an Waveform source onto the canvas from the <strong>Block Tree</strong> panel. Next, drag an audio sink component onto the canvas just to the right of the source.</p>
+<p>Great, we now have a source and a sink, but we need to <em>configure</em> each of them, and <em>connect</em> the source to the sink to make a flow.</p>
+<p>Double-click on the Waveform source. Make sure that the following parameters are set in the block:</p>
+<ul>
+<li>Data Type: Float32</li>
+<li>Wave Type: Sinusoid</li>
+<li>Sample Rate: 44.1e3 (44,100 Khz)</li>
+<li>Frequency: 440</li>
+</ul>
+<p>That&rsquo;s it - we&rsquo;ve just configured a Waveform that generates a 440Hz (also known as A on the musical scale).</p>
+<p>Next, let&rsquo;s look at the sink. Double-click on the sink, and inspect the Data Type, and Sample Rate and you&rsquo;ll notice that they correspond to the values we&rsquo;ve configured in our Waveform block.</p>
+<p>Now we complete the flow by dragging a line from the Waveform to the Sink. That&rsquo;s it! So what next? You need to <em>execute</em> the flow by <em>Activating</em> the topology. You can do this via the gear button in the gui, or via the <strong>Execute</strong> menu option (F6). If you configured and connected your flow properly, you should hear a tone. The tone will sound until you terminate the flow topology by clicking the gear button (or toggling the Execute menu item). Furthermore, you may want to <em>save</em> your cool tone generator! Using the <strong>File</strong> menu <strong>Save-As</strong> selection, you can save your flow for future use.</p>
+<p><img src="/images/tone-flow.jpeg" alt="tone-data-flow"></p>
+<h3 id="what-other-tones-can-we-generate">What other tones can we generate?</h3>
+<p>Let&rsquo;s dive in deeper and see how we can create a UX component to modulate the tone. Instead of just hard-coding a value of 440Hz into our Waveform widget, let&rsquo;s add a user-controlled widget. Notices the <strong>Widgets</strong> category in the blocks panel. Let&rsquo;s select a <strong>QWT Slider</strong> and drag it onto the canvas. Next, double-click on the widget to configure its properties. Specifically, let&rsquo;s set the Lower and Upper Bounds to 100 and 5,000, respectively, as well as the Step-Size to 10.0. We will use these values for the Frequency setting in the Waveform widget. To do that, we drag a line from the QWT Slider widget to the Waveform widget. When we do so, we see a Connection dialog in the Properties Panel. Select the <strong>valueChanged</strong> property on the left (representing the QWT Slider value change) and the <strong>setFrequency</strong> property of our Waveform widget on the right, and press <strong>commit</strong> to make the connection.  After you&rsquo;ve made the connection, it will appear in the dialog box below, indicated by a text-entry <strong>valueChanged -&gt; setFrequency</strong>. Lastly, we need to place the actual widget on the Canvas. To do that, right-click on the QWT Slider widget and select <strong>Insert Graph Widget&hellip;</strong> and to the right of the menu option, select the Slider widget in the menu. A UX component will be placed on the canvas.</p>
+<p><img src="/images/tone-ux.jpeg" alt="tone-ux"></p>
+<h3 id="dont-mix-your-peas-and-carrots">Don&rsquo;t mix your Peas and Carrots!!</h3>
+<p>At this point, our canvas is a mix between logical blocks that represent our configured data-flow and user-interface elements that actually control elements of our flow. It&rsquo;s a good idea to separate the two. Right-click in the canvas and select the <strong>Graph Page Options&hellip;</strong> menu and select <strong>Create new graph page</strong>. We can name it whatever we want - <strong>UX</strong>. Now we can go back to the GUI UX component and double-click on it to modify it&rsquo;s properties - let&rsquo;s set the Title to <em>Frequency</em>. Right-clicking on the UX compoment lets us move it to our UX canvas page.</p>
+<p>Now when we activate the topology and slide the slider, we can modulate the frequency by sliding the slider up and down. Actually sounds kind of cool! I imagine one could actually use Pothos to create a cool digital audio Synthesizer!</p>
+<p>Although our flow-diagram is <em>very</em> basic, we&rsquo;ve demonstrated some concepts that are critical to effectively using Pothos in a real-world use-case.</p>
+<ul>
+<li>Dragging Widgets onto the Canvas</li>
+<li>Configuring Properties</li>
+<li>Connecting data-flows</li>
+<li>Creating UX Widgets</li>
+<li>Connecting value-changes to Widget Properties</li>
+</ul>
+<h3 id="calling-radio-moscow-radio-moscow-come-in-moscow">Calling Radio Moscow, Radio Moscow. Come in Moscow!!</h3>
+<p>Okay, let&rsquo;s get real now and take a look at an SDR example that generates a topology which implements an FM tuner. <a href="/code/fm.pothos">Grab this file</a> and open it with PothosFlow. Notice that there are three panel panes on the Canvas.</p>
+<ul>
+<li>ControlPanel - containing the UX components.</li>
+<li>Demod Chain - data-flow components which implement the FM demodulation.</li>
+<li>RF Frontend -  data-flow components that setup the RF front-end.</li>
+</ul>
+<h3 id="fm-demod">FM Demod:</h3>
+<p><img src="/images/fm-demod.jpeg" alt="rf-frontend"></p>
+<h3 id="rf-frontend">RF Frontend</h3>
+<p><img src="/images/rf-frontend.jpeg" alt="rf-frontend"></p>
+<p>Let&rsquo;s start from the bottom and work our way towards the UX component panel. Looking at the RF Frontend panel, we see that we set both Frequency (course and fine grain inputs) as well as gain and feed them into the <strong>SoapySDR</strong> widget. Out of the <strong>SoapySDR</strong> widget, we feed the output to a <strong>Spectogram</strong> widget and an <strong>Input Breaker</strong>. A <strong>Breaker</strong> lets us span panels on the canvas. In this case, we connect the output of the SDR on the RF Frontend to the Demod Panel <strong>Output Breaker</strong>. Switch panels and let&rsquo;s look at the Demod Chain.</p>
+<p>Here we see that we flow our SDR into an FIR Filter. Flowing out of the FIR Filter is a <strong>Periodogram</strong> widget that plots the 2D Power vs. Frequency as well as flowing into a <strong>Freq Demod</strong> widget.  This widget extracts the Real signal from the Complex signal coming out of the FIR Filter. Out of this widget we flow to two widgets: a gateway widget which acts as a switch to turn on and off our flow signal to the follow-on widget - in this case the <strong>Audio Sink</strong> widget, and the <strong>Wave Monitor</strong> widget which plots a 2D waveform with respect to time.</p>
+<p>Lastly, let&rsquo;s look at the Control Panel page containing the UX widget components. Here we see the gui-elements that represent the controls for our FM radio. Specifically:</p>
+<ul>
+<li>Course Tune (Mhz) Slider</li>
+<li>Fine Tune (khz) Slider</li>
+<li>Volume mute button</li>
+<li>Volume control</li>
+<li>Rx Frontend Gain Slider</li>
+<li>Spectrum and FM Demod plotters</li>
+</ul>
+<p><img src="/images/fm-ux.jpeg" alt="fm-radio"></p>
+<h3 id="crank-it-up">Crank it up!</h3>
+<p>So, fire it up by activating the topology. Tune it up to a local FM station that you know has clear reception and listen and look at your radio go!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/golang/">Golang</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/crypto/">Crypto</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

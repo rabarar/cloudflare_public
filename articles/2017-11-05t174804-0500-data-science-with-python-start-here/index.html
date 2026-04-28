@@ -1,0 +1,473 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.90.1" />
+    <title>
+        
+           
+               Data Science with Python: Let there be Light &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Data Science with Python: Let there be Light - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Data Science with Python: Let there be Light">
+    <meta itemprop="description" content="Data Science with Python: Let there be Light - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Data Science with Python: Let there be Light">
+    <meta property="og:description" content="Data Science with Python: Let there be Light - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-11-05t174804-0500-data-science-with-python-start-here/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-11-05t174804-0500-data-science-with-python-start-here/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-11-05t174804-0500-data-science-with-python-start-here/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-11-05t174804-0500-data-science-with-python-start-here/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-11-05t174804-0500-data-science-with-python-start-here/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-05t174804-0500-data-science-with-python-start-here/">
+            Data Science with Python: Let there be Light
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-05</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">programming</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h2 id="data-science---clueless-no-prob-we-got-you-dude">Data-Science - Clueless? No prob. We got you dude.</h2>
+<p>So you&rsquo;ve likely heard all the hype about <em>&ldquo;data-science&rdquo;</em> - and if you&rsquo;re not among the cool kids, it might
+be a wee-bit overwhelming to you. Where to even start? What does it all mean? How do you even begin to understand what you
+need to know to begin learning more and making progress in the field.</p>
+<p>Let&rsquo;s start off with a few definitions:</p>
+<h3 id="data-science">Data-Science</h3>
+<p>definition: <a href="https://en.wikipedia.org/wiki/Data_science">data-science</a>: also known as data-driven science,
+is an interdisciplinary field about scientific methods, processes, and systems to extract knowledge or insights
+from data in various forms, either structured or unstructured,[1][2] similar to data mining. <a href="https://en.wikipedia.org/wiki/Main_Page">source: wikipedia</a></p>
+<p>Or, said another way, given a (typically large) collection of data, apply tools that provide investigators with the ability to
+infer knowledge not readily available in the data from first-hand observations. Often these data corpi are large and inter-related making observations
+difficult and insights hard to glean.</p>
+<h3 id="tools">Tools</h3>
+<p>Modern data-science comprises of knowing how to use some fundamental tools combined with mathematical techniques largely
+derived from <a href="https://en.wikipedia.org/wiki/Linear_algebra">linear-algebra</a>, <a href="https://en.wikipedia.org/wiki/Probability_and_statistics">probability and statistics</a>,
+and <a href="https://en.wikipedia.org/wiki/Machine_learning">machine learning</a>. Each of these subjects taken on their own requires a significant amount of study to
+master. And once mastered, writing code that implements different algorithmic transformations within these areas would be a daunting programming task.</p>
+<p>So, what can we do to limit the burden on the data-science investigator (you!)? We can take advantage of some fantastic tools that are widely supported
+by other data-science professionals who support open-source software <a href="https://en.wikipedia.org/wiki/Open-source_software">OSS</a>.</p>
+<h4 id="python---the-language-of-data-science">Python - the language of data-science</h4>
+<p>Much of the early work in data-science was done using the <a href="">Python</a> programming language. It&rsquo;s incremental scripting language, combined
+with early support for community-supported libraries made it a natural choice for professionals in the field. As python evolved, the
+corner-stone tools have emerged within the community. We can break down these tools into two categories:</p>
+<ul>
+<li>Python coding environments</li>
+<li>Python libraries</li>
+</ul>
+<h4 id="coding-environments">Coding environments</h4>
+<p>Writing python is as easy as opening up an editor and writing code. But, a more productive approach is to use an interactive environment or a notebook.
+<a href="https://ipython.org">IPython</a> or a notebook like <a href="http://jupyter.org">jupyter</a>.</p>
+<p>If you are using OSX and <a href="https://brew.sh">brew</a>, you can easily install these programs.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sh" data-lang="sh">brew install python3 iphython jupyter qtconsole
+</code></pre></div><p>Additionally, <code>qtconsole</code> is a program that works with both to pop-up a <code>Qt</code> window. Start a session (with the <code>qtconsole</code>) by executing
+<code>ipython qtconsole</code> or <code>jupyter qtconsole</code>. You should see a window like the following:</p>
+<p><img src="/images/jupyter.jpg" alt="jupyter Qt Window"></p>
+<p>A more useful way to use <code>jupyter</code> is within the browser by managing and creating a <a href="https://ipython.org/ipython-doc/3/notebook/notebook.html">notebook</a>. Using
+a notebook within the browser is a great way to experiment and capture your efforts in an organized and stateful way.</p>
+<h4 id="ds-libraries">DS libraries</h4>
+<p>With the programming environment installed and configured, the next step is to install the pillars of data-science libraries.</p>
+<p>These are the predominant libraries used to conduct data-science analysis and programming are found in the <a href="https://www.scipy.org/docs.html">ScyPi.org</a> collection:</p>
+<ul>
+<li><a href="http://docs.scipy.org/doc/numpy/">Numpy</a> - objects and operations on multi-dimensional arrays</li>
+<li><a href="http://docs.scipy.org/doc/scipy/reference/">Scipy</a> - algorithms and convenience functions that manipulate numpy objects</li>
+<li><a href="http://matplotlib.org/contents.html">Matplotlib</a> - extensive plotting of 2D and 3D plots for visualizing data objects</li>
+<li><a href="http://pandas.pydata.org/pandas-docs/stable/">Pandas</a> - provides fast, flexible, and expressive data structures designed to make working with “relational” or “labeled” data both easy and intuitive</li>
+<li><a href="http://docs.sympy.org/">SymPy</a>
+and</li>
+<li><a href="http://scikit-learn.org/stable/">sklearn</a> (* although not technically a library used for  DS, but one used for example data-sets and learning examples).</li>
+</ul>
+<h4 id="installing-libraries">Installing libraries</h4>
+<p>To make use of these libraries we need to install them onto our system. We have a few ways to do it. We can use <code>brew</code> once more for some, or we can
+use <code>pip3</code>. Let&rsquo;s proceed installing the libraries with <code>pip3</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-sh" data-lang="sh">/usr/local/Cellar/python3/3.6.3/bin/pip3 install numpy scipy matplotlib pandas smypy sklearn
+</code></pre></div><p>You can verify that the installation was successful by <code>import</code>ing each one in your python interactive window:
+<img src="/images/import.jpg" alt="imports"></p>
+<h4 id="next-steps">Next Steps</h4>
+<p>Now that we have our programming language installed and libraries available to import, we&rsquo;re ready to begin our journey of
+learning. We&rsquo;ll start by selecting each one in turn and experiment with the library in our notebook. You ready to start? Let&rsquo;s go!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/data-science/">data-science</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/matplotlib/">matplotlib</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/scipy/">scipy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/numpy/">numpy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/jupyter/">jupyter</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ipython/">ipython</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/sklearn/">sklearn</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/esp32-on-osx/">Program the Esp32 with ESP-IDF on Mac OS X</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/gqrx-usrp-dsd/">Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+    
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

@@ -1,0 +1,890 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See! &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See! - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!">
+    <meta itemprop="description" content="Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See! - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!">
+    <meta property="og:description" content="Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See! - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/baby.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/babyitscold/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/babyitscold/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/babyitscold/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/babyitscold/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/babyitscold/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/babyitscold/">
+            <img src="/images/baby.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/babyitscold/">
+            Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2019-01-29</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h1 id="esp32-and-sht31-temperature-and-humidity-sensor-secure-web-server">ESP32 and SHT31 Temperature and Humidity Sensor Secure Web Server</h1>
+<p>In this blog post, I follow-up on the ESP32-IDF development and demonstrate how to incorporate an <a href="https://i2c.info">i2c</a> device to measure the temperature and humidity. Specifically the <a href="http://www.mouser.com/ds/2/682/Sensirion_Humidity_Sensors_SHT3x_Datasheet_digital-971521.pdf">SHT31</a>.  First, let&rsquo;s do it plain-jane vanilla. We&rsquo;ll incorporate the i2c device and simply display the measurements to the serial terminal through the uart. Next, we&rsquo;ll make it more practical and send the data over the wifi network to a service that makes it convenient to visualize the time-series data.</p>
+<h2 id="we-can-do-this-the-easy-way-or-the-hard-way-whats-it-going-to-be">We can do this the easy way, or the hard way. What&rsquo;s it going to be?</h2>
+<p>In order to use our <em>SHT31</em> sensor, we&rsquo;ll need to read the datasheet, understand how the <em>i2c</em> protocol works, and then write the code that drives the chip. It&rsquo;s not insurmountable but it&rsquo;s beyond the scope of what I want to do in this post (maybe we&rsquo;ll dive into that in the next one!). Fortunately, <a href="https://github.com/neosarchizo">someone</a> has already done this for us! All we need to do is drop this component into our build for our project and we can incorporate the code to drive the device.  Just like the previous post, I&rsquo;ve modified the code to accommodate our ESP32 SparkFun Thing device. You can find the repo <a href="https://github.com/rabarar/ESP32_SHT31">here</a>.</p>
+<h2 id="steps-to-incorporate-the-component">Steps to incorporate the component</h2>
+<p>Let&rsquo;s start off with a blank project and follow the steps below to incorporate our component, modify the build configuration, and finally, flash the device.</p>
+<h3 id="step-1-create-a-new-project">STEP 1: Create a new Project</h3>
+<p>Let&rsquo;s make a copy of the basic <code>hello_world</code> project in the <code>examples directory</code>.</p>
+<pre tabindex="0"><code>$ cd $IDF_PATH
+$ cp -r $IDF_PATH//examples/get-started/hello_world  sht-demo
+</code></pre><p>Next let&rsquo;s grab the <a href="https://github.com/rabarar/ESP32_SHT31">repo</a> for the SHT31 component and copy the component into our <code>components</code> directory:</p>
+<pre tabindex="0"><code>$ git clone https://github.com/rabarar/ESP32_SHT31
+$ cp -r ./ESP32_SHT31/sht31 $IDF_PATH/components/.
+</code></pre><h3 id="step-2-modify-our-code-to-incorporate-the-sht31-device">STEP 2: Modify our code to incorporate the SHT31 device</h3>
+<p>Open your editor and look at the basic code in the project. Specifically, the <code>main/hello_world_main.c</code> code.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">/* Hello World Example
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   This example code is in the Public Domain (or CC0 licensed, at your option.)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   Unless required by applicable law or agreed to in writing, this
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   software is distributed on an &#34;AS IS&#34; BASIS, WITHOUT WARRANTIES OR
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   CONDITIONS OF ANY KIND, either express or implied.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">*/</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;stdio.h&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;freertos/FreeRTOS.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;freertos/task.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;esp_system.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;esp_spi_flash.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">app_main</span>()
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Hello world!</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* Print chip information */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">esp_chip_info_t</span> chip_info;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">esp_chip_info</span>(<span style="color:#f92672">&amp;</span>chip_info);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;This is ESP32 chip with %d CPU cores, WiFi%s%s, &#34;</span>,
+</span></span><span style="display:flex;"><span>            chip_info.cores,
+</span></span><span style="display:flex;"><span>            (chip_info.features <span style="color:#f92672">&amp;</span> CHIP_FEATURE_BT) <span style="color:#f92672">?</span> <span style="color:#e6db74">&#34;/BT&#34;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>            (chip_info.features <span style="color:#f92672">&amp;</span> CHIP_FEATURE_BLE) <span style="color:#f92672">?</span> <span style="color:#e6db74">&#34;/BLE&#34;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;silicon revision %d, &#34;</span>, chip_info.revision);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;%dMB %s flash</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>, <span style="color:#a6e22e">spi_flash_get_chip_size</span>() <span style="color:#f92672">/</span> (<span style="color:#ae81ff">1024</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">1024</span>),
+</span></span><span style="display:flex;"><span>            (chip_info.features <span style="color:#f92672">&amp;</span> CHIP_FEATURE_EMB_FLASH) <span style="color:#f92672">?</span> <span style="color:#e6db74">&#34;embedded&#34;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;external&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> <span style="color:#ae81ff">10</span>; i <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span>; i<span style="color:#f92672">--</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Restarting in %d seconds...</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>, i);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">vTaskDelay</span>(<span style="color:#ae81ff">1000</span> <span style="color:#f92672">/</span> portTICK_PERIOD_MS);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Restarting now.</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fflush</span>(stdout);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">esp_restart</span>();
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Let&rsquo;s take this code and modify it to do the same thing, but instead of just counting down and rebooting, let&rsquo;s report the temperature and humidity in the countdown.</p>
+<p>In order to do that we first need to add a few header files. Before the declaration of the <code>void app_main[ ]</code> function, add the following code:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;esp_log.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;sht31.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;sdkconfig.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">static</span> <span style="color:#66d9ef">char</span> tag[] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sht-demo&#34;</span>;
+</span></span></code></pre></div><p>Next, let&rsquo;s add the code to initialize the SHT31. After we print <em>Hello World</em>, add the following:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#a6e22e">ESP_LOGI</span>(tag, <span style="color:#e6db74">&#34;sht31 initialize&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">sht31_init</span>();
+</span></span></code></pre></div><p>We initialize the logger with our tag, and then we initialize the SHT31 device. Now that it&rsquo;s initialized, let&rsquo;s add the following code to our for-loop to read the sensor:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">sht31_readTempHum</span>()) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">float</span> h <span style="color:#f92672">=</span> <span style="color:#a6e22e">sht31_readHumidity</span>();
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">float</span> t <span style="color:#f92672">=</span> <span style="color:#a6e22e">sht31_readTemperature</span>();
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">ESP_LOGI</span>(tag, <span style="color:#e6db74">&#34;Humidity, Temp(c) : %.f, %.f&#34;</span>, h, t);
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">ESP_LOGI</span>(tag, <span style="color:#e6db74">&#34;sht31_readTempHum : failed&#34;</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span></code></pre></div><p>That&rsquo;s it!  We&rsquo;re now ready to configure, build, and flash the code:</p>
+<h3 id="step-3-configure-build-and-flash">STEP 3: Configure, Build, and Flash</h3>
+<p>Let&rsquo;s follow the steps from our previous post to configure our project - specifically, setting the USB device, setting the clock speeds for both the ESP32 and the UART. Then we make the project, <code>make -j4 all</code>, and flash the device <code>make flash</code></p>
+<p>If all works, bring up your serial terminal  app and take a look. We should see output similar to the following:</p>
+<pre tabindex="0"><code>...
+I (18) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+Hello world!
+I (20) sht-demo: sht31 initialize
+This is ESP32 chip with 2 CPU cores, WiFi/BT/BLE, silicon revision 0, 4MB external flash
+I (730) sht-demo: Humidity, Temp(c) : 39, 22
+Restarting in 10 seconds...
+I (2230) sht-demo: Humidity, Temp(c) : 39, 22
+Restarting in 9 seconds...
+I (3730) sht-demo: Humidity, Temp(c) : 39, 22
+Restarting in 8 seconds...
+I (5230) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 7 seconds...
+I (6730) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 6 seconds...
+I (8230) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 5 seconds...
+I (9730) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 4 seconds...
+I (11230) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 3 seconds...
+I (12730) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 2 seconds...
+I (14230) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 1 seconds...
+I (15730) sht-demo: Humidity, Temp(c) : 39, 21
+Restarting in 0 seconds...
+Restarting now.
+...
+</code></pre><h3 id="incorporating-our-sensor-with-the-web">Incorporating our Sensor with the Web</h3>
+<p>Okay. We&rsquo;ve demonstrated that we can incorporate our sensor into our basic application, build and flash the program and see the values on the terminal display. Let&rsquo;s move a step further and turn our device into a web server that publishes the values using a REST GET verb.</p>
+<p>In order to do that, let&rsquo;s take a look at the example program that shows us how to turn our ESP32 device into a web server. In the <code>examples</code> directory there is a <code>https_server</code> directory that demonstrates how to write a secure http server and serve a route. Let&rsquo;s dive into the example  and see what&rsquo;s going on. Next, we&rsquo;ll take our example above and and integrate the SHT31 sensor to serve up the data.</p>
+<p>Below, here&rsquo;s the code to turn our device into a secure web-server:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>     <span style="color:#ae81ff">1</span>	<span style="color:#75715e">/* Simple HTTP + SSL Server Example
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">      	
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     2	   This example code is in the Public Domain (or CC0 licensed, at your option.)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">      	
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     3	   Unless required by applicable law or agreed to in writing, this
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     4	   software is distributed on an &#34;AS IS&#34; BASIS, WITHOUT WARRANTIES OR
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     5	   CONDITIONS OF ANY KIND, either express or implied.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">     6	*/</span>
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>     <span style="color:#ae81ff">7</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>esp_wifi.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>     <span style="color:#ae81ff">8</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>esp_event_loop.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>     <span style="color:#ae81ff">9</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>esp_log.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">10</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>esp_system.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">11</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>nvs_flash.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">12</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>sys<span style="color:#f92672">/</span>param.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">13</span>	<span style="color:#960050;background-color:#1e0010">#</span>include <span style="color:#f92672">&lt;</span>esp_https_server.h<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">14</span>	<span style="color:#75715e">/* A simple example that demonstrates how to create GET and POST
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    15	 * handlers for the web server.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    16	 * The examples use simple WiFi configuration that you can set via
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    17	 * &#39;make menuconfig&#39;.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    18	 * If you&#39;d rather not, just change the below entries to strings
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    19	 * with the config you want -
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    20	 * ie. #define EXAMPLE_WIFI_SSID &#34;mywifissid&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">    21	*/</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">22</span>	<span style="color:#960050;background-color:#1e0010">#</span>define EXAMPLE_WIFI_SSID CONFIG_WIFI_SSID
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">23</span>	<span style="color:#960050;background-color:#1e0010">#</span>define EXAMPLE_WIFI_PASS CONFIG_WIFI_PASSWORD
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">24</span>	<span style="color:#66d9ef">static</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span> <span style="color:#f92672">*</span>TAG<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;APP&#34;</span>;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">25</span>	<span style="color:#75715e">/* An HTTP GET handler */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">26</span>	<span style="color:#66d9ef">esp_err_t</span> <span style="color:#a6e22e">root_get_handler</span>(<span style="color:#66d9ef">httpd_req_t</span> <span style="color:#f92672">*</span>req)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">27</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">28</span>	    <span style="color:#a6e22e">httpd_resp_set_type</span>(req, <span style="color:#e6db74">&#34;text/html&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">29</span>	    <span style="color:#a6e22e">httpd_resp_send</span>(req, <span style="color:#e6db74">&#34;&lt;h1&gt;Hello Secure World!&lt;/h1&gt;&#34;</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>); <span style="color:#75715e">// -1 = use strlen()
+</span></span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">30</span>	    <span style="color:#66d9ef">return</span> ESP_OK;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">31</span>	}
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">32</span>	<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">httpd_uri_t</span> root <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">33</span>	    .uri       <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">34</span>	    .method    <span style="color:#f92672">=</span> HTTP_GET,
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">35</span>	    .handler   <span style="color:#f92672">=</span> root_get_handler
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">36</span>	};
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">37</span>	<span style="color:#66d9ef">httpd_handle_t</span> <span style="color:#a6e22e">start_webserver</span>(<span style="color:#66d9ef">void</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">38</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">39</span>	    <span style="color:#66d9ef">httpd_handle_t</span> server <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">40</span>	    <span style="color:#75715e">// Start the httpd server
+</span></span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">41</span>	    <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Starting server&#34;</span>);
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">42</span>	    <span style="color:#66d9ef">httpd_ssl_config_t</span> conf <span style="color:#f92672">=</span> <span style="color:#a6e22e">HTTPD_SSL_CONFIG_DEFAULT</span>();
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">43</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> cacert_pem_start[] <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_cacert_pem_start&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">44</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> cacert_pem_end[]   <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_cacert_pem_end&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">45</span>	    conf.cacert_pem <span style="color:#f92672">=</span> cacert_pem_start;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">46</span>	    conf.cacert_len <span style="color:#f92672">=</span> cacert_pem_end <span style="color:#f92672">-</span> cacert_pem_start;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">47</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> prvtkey_pem_start[] <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_prvtkey_pem_start&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">48</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> prvtkey_pem_end[]   <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_prvtkey_pem_end&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">49</span>	    conf.prvtkey_pem <span style="color:#f92672">=</span> prvtkey_pem_start;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">50</span>	    conf.prvtkey_len <span style="color:#f92672">=</span> prvtkey_pem_end <span style="color:#f92672">-</span> prvtkey_pem_start;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">51</span>	    <span style="color:#66d9ef">esp_err_t</span> ret <span style="color:#f92672">=</span> <span style="color:#a6e22e">httpd_ssl_start</span>(<span style="color:#f92672">&amp;</span>server, <span style="color:#f92672">&amp;</span>conf);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">52</span>	    <span style="color:#66d9ef">if</span> (ESP_OK <span style="color:#f92672">!=</span> ret) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">53</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Error starting server!&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">54</span>	        <span style="color:#66d9ef">return</span> NULL;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">55</span>	    }
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">56</span>	    <span style="color:#75715e">// Set URI handlers
+</span></span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">57</span>	    <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Registering URI handlers&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">58</span>	    <span style="color:#a6e22e">httpd_register_uri_handler</span>(server, <span style="color:#f92672">&amp;</span>root);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">59</span>	    <span style="color:#66d9ef">return</span> server;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">60</span>	}
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">61</span>	<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">stop_webserver</span>(<span style="color:#66d9ef">httpd_handle_t</span> server)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">62</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">63</span>	    <span style="color:#75715e">// Stop the httpd server
+</span></span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">64</span>	    <span style="color:#a6e22e">httpd_ssl_stop</span>(server);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">65</span>	}
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">66</span>	<span style="color:#75715e">// ------------------------- application boilerplate ------------------------
+</span></span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">67</span>	<span style="color:#66d9ef">static</span> <span style="color:#66d9ef">esp_err_t</span> <span style="color:#a6e22e">event_handler</span>(<span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>ctx, <span style="color:#66d9ef">system_event_t</span> <span style="color:#f92672">*</span>event)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">68</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">69</span>	    <span style="color:#66d9ef">httpd_handle_t</span> <span style="color:#f92672">*</span>server <span style="color:#f92672">=</span> (<span style="color:#66d9ef">httpd_handle_t</span> <span style="color:#f92672">*</span>) ctx;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">70</span>	    <span style="color:#a6e22e">switch</span>(event<span style="color:#f92672">-&gt;</span>event_id) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">71</span>	    <span style="color:#66d9ef">case</span> SYSTEM_EVENT_STA_START:
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">72</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;SYSTEM_EVENT_STA_START&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">73</span>	        <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_connect</span>());
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">74</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">75</span>	    <span style="color:#66d9ef">case</span> SYSTEM_EVENT_STA_GOT_IP:
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">76</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;SYSTEM_EVENT_STA_GOT_IP&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">77</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Got IP: &#39;%s&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">78</span>	                <span style="color:#a6e22e">ip4addr_ntoa</span>(<span style="color:#f92672">&amp;</span>event<span style="color:#f92672">-&gt;</span>event_info.got_ip.ip_info.ip));
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">79</span>	        <span style="color:#75715e">/* Start the web server */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">80</span>	        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">*</span>server <span style="color:#f92672">==</span> NULL) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">81</span>	            <span style="color:#f92672">*</span>server <span style="color:#f92672">=</span> <span style="color:#a6e22e">start_webserver</span>();
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">82</span>	        }
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">83</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">84</span>	    <span style="color:#66d9ef">case</span> SYSTEM_EVENT_STA_DISCONNECTED:
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">85</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;SYSTEM_EVENT_STA_DISCONNECTED&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">86</span>	        <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_connect</span>());
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">87</span>	        <span style="color:#75715e">/* Stop the web server */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">88</span>	        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">*</span>server) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">89</span>	            <span style="color:#a6e22e">stop_webserver</span>(<span style="color:#f92672">*</span>server);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">90</span>	            <span style="color:#f92672">*</span>server <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">91</span>	        }
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">92</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">93</span>	    <span style="color:#66d9ef">default</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">94</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">95</span>	    }
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">96</span>	    <span style="color:#66d9ef">return</span> ESP_OK;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">97</span>	}
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">98</span>	<span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">initialise_wifi</span>(<span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>arg)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">99</span>	{
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">100</span>	    <span style="color:#a6e22e">tcpip_adapter_init</span>();
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">101</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_event_loop_init</span>(event_handler, arg));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">102</span>	    <span style="color:#66d9ef">wifi_init_config_t</span> cfg <span style="color:#f92672">=</span> <span style="color:#a6e22e">WIFI_INIT_CONFIG_DEFAULT</span>();
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">103</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_init</span>(<span style="color:#f92672">&amp;</span>cfg));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">104</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_set_storage</span>(WIFI_STORAGE_RAM));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">105</span>	    <span style="color:#66d9ef">wifi_config_t</span> wifi_config <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">106</span>	        .sta <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">107</span>	            .ssid <span style="color:#f92672">=</span> EXAMPLE_WIFI_SSID,
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">108</span>	            .password <span style="color:#f92672">=</span> EXAMPLE_WIFI_PASS,
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">109</span>	        },
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">110</span>	    };
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">111</span>	    <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Setting WiFi configuration SSID %s...&#34;</span>, wifi_config.sta.ssid);
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">112</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_set_mode</span>(WIFI_MODE_STA));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">113</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_set_config</span>(ESP_IF_WIFI_STA, <span style="color:#f92672">&amp;</span>wifi_config));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">114</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_start</span>());
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">115</span>	}
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">116</span>	<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">app_main</span>()
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">117</span>	{
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">118</span>	    <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">httpd_handle_t</span> server <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">119</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">nvs_flash_init</span>());
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">120</span>	    <span style="color:#a6e22e">initialise_wifi</span>(<span style="color:#f92672">&amp;</span>server);
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">121</span>	}
+</span></span></code></pre></div><p>Let&rsquo;s start from the bottom and work our way back up. The entry point for our application begins on line 116 with the <code>void app_main()</code> function. In our function we create an instance of <code>httpd_handle_t</code> and pass a reference of that to the <code>initialise_wifi()</code> function.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>   <span style="color:#ae81ff">116</span>	<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">app_main</span>()
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">117</span>	{
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">118</span>	    <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">httpd_handle_t</span> server <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">119</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">nvs_flash_init</span>());
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">120</span>	    <span style="color:#a6e22e">initialise_wifi</span>(<span style="color:#f92672">&amp;</span>server);
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">121</span>	}
+</span></span></code></pre></div><p>Next, let&rsquo;s see what&rsquo;s going on in <code>initialise_wifi()</code> starting on line 98.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#ae81ff">98</span>	<span style="color:#66d9ef">static</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">initialise_wifi</span>(<span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>arg)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">99</span>	{
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">100</span>	    <span style="color:#a6e22e">tcpip_adapter_init</span>();
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">101</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_event_loop_init</span>(event_handler, arg));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">102</span>	    <span style="color:#66d9ef">wifi_init_config_t</span> cfg <span style="color:#f92672">=</span> <span style="color:#a6e22e">WIFI_INIT_CONFIG_DEFAULT</span>();
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">103</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_init</span>(<span style="color:#f92672">&amp;</span>cfg));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">104</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_set_storage</span>(WIFI_STORAGE_RAM));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">105</span>	    <span style="color:#66d9ef">wifi_config_t</span> wifi_config <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">106</span>	        .sta <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">107</span>	            .ssid <span style="color:#f92672">=</span> EXAMPLE_WIFI_SSID,
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">108</span>	            .password <span style="color:#f92672">=</span> EXAMPLE_WIFI_PASS,
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">109</span>	        },
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">110</span>	    };
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">111</span>	    <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Setting WiFi configuration SSID %s...&#34;</span>, wifi_config.sta.ssid);
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">112</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_set_mode</span>(WIFI_MODE_STA));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">113</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_set_config</span>(ESP_IF_WIFI_STA, <span style="color:#f92672">&amp;</span>wifi_config));
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">114</span>	    <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_start</span>());
+</span></span><span style="display:flex;"><span>   <span style="color:#ae81ff">115</span>	}
+</span></span></code></pre></div><p>This function starts by initalizing the TCP/IP protocol on line 100. Next we start the event loop and check for any errors on line 101. On lines 102-114 we set the values for our SSID and PASSWORD extracted from our build configuration parameters and initialize the wifi in Station Mode.</p>
+<p>The event hander that we set on line 101 will do all the work responding to events. Let&rsquo;s look closer at this function on lines 67-97:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#ae81ff">67</span>	<span style="color:#66d9ef">static</span> <span style="color:#66d9ef">esp_err_t</span> <span style="color:#a6e22e">event_handler</span>(<span style="color:#66d9ef">void</span> <span style="color:#f92672">*</span>ctx, <span style="color:#66d9ef">system_event_t</span> <span style="color:#f92672">*</span>event)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">68</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">69</span>	    <span style="color:#66d9ef">httpd_handle_t</span> <span style="color:#f92672">*</span>server <span style="color:#f92672">=</span> (<span style="color:#66d9ef">httpd_handle_t</span> <span style="color:#f92672">*</span>) ctx;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">70</span>	    <span style="color:#66d9ef">switch</span>(event<span style="color:#f92672">-&gt;</span>event_id) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">71</span>	    <span style="color:#66d9ef">case</span> SYSTEM_EVENT_STA_START:
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">72</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;SYSTEM_EVENT_STA_START&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">73</span>	        <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_connect</span>());
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">74</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">75</span>	    <span style="color:#66d9ef">case</span> SYSTEM_EVENT_STA_GOT_IP:
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">76</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;SYSTEM_EVENT_STA_GOT_IP&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">77</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Got IP: &#39;%s&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">78</span>	                <span style="color:#a6e22e">ip4addr_ntoa</span>(<span style="color:#f92672">&amp;</span>event<span style="color:#f92672">-&gt;</span>event_info.got_ip.ip_info.ip));
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">79</span>	        <span style="color:#75715e">/* Start the web server */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">80</span>	        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">*</span>server <span style="color:#f92672">==</span> NULL) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">81</span>	            <span style="color:#f92672">*</span>server <span style="color:#f92672">=</span> <span style="color:#a6e22e">start_webserver</span>();
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">82</span>	        }
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">83</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">84</span>	    <span style="color:#66d9ef">case</span> SYSTEM_EVENT_STA_DISCONNECTED:
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">85</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;SYSTEM_EVENT_STA_DISCONNECTED&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">86</span>	        <span style="color:#a6e22e">ESP_ERROR_CHECK</span>(<span style="color:#a6e22e">esp_wifi_connect</span>());
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">87</span>	        <span style="color:#75715e">/* Stop the web server */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">88</span>	        <span style="color:#66d9ef">if</span> (<span style="color:#f92672">*</span>server) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">89</span>	            <span style="color:#a6e22e">stop_webserver</span>(<span style="color:#f92672">*</span>server);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">90</span>	            <span style="color:#f92672">*</span>server <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">91</span>	        }
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">92</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">93</span>	    <span style="color:#66d9ef">default</span><span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">94</span>	        <span style="color:#66d9ef">break</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">95</span>	    }
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">96</span>	    <span style="color:#66d9ef">return</span> ESP_OK;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">97</span>	}
+</span></span></code></pre></div><p>The event processing in this section of code responds to wifi events and enumerates through starting the station mode, getting an IP address,  and disconnecting.</p>
+<p>Looking at the <code>SYSTEM_EVENT_STA_GOT_IP</code> case we see that we start the server if it&rsquo;s not yet been started by calling the <code>start_webserver()</code>. Similarly, when we receive a <code>SYSTEM_EVENT_STA_DISCONNECT</code> event,  we see if we&rsquo;ve started a webserver (<code>*server</code>) and if so, we call the <code>stop_server()</code> function and reinistialize our <code>server</code> to <code>NULL</code>.</p>
+<p>Next, let&rsquo;s look at the web-server start and stop functions. On lines 37-60 we define our <code>start_webserver()</code> function:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#ae81ff">37</span>	<span style="color:#66d9ef">httpd_handle_t</span> <span style="color:#a6e22e">start_webserver</span>(<span style="color:#66d9ef">void</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">38</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">39</span>	    <span style="color:#66d9ef">httpd_handle_t</span> server <span style="color:#f92672">=</span> NULL;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">40</span>	    <span style="color:#75715e">// Start the httpd server
+</span></span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">41</span>	    <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Starting server&#34;</span>);
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">42</span>	    <span style="color:#66d9ef">httpd_ssl_config_t</span> conf <span style="color:#f92672">=</span> <span style="color:#a6e22e">HTTPD_SSL_CONFIG_DEFAULT</span>();
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">43</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> cacert_pem_start[] <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_cacert_pem_start&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">44</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> cacert_pem_end[]   <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_cacert_pem_end&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">45</span>	    conf.cacert_pem <span style="color:#f92672">=</span> cacert_pem_start;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">46</span>	    conf.cacert_len <span style="color:#f92672">=</span> cacert_pem_end <span style="color:#f92672">-</span> cacert_pem_start;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">47</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> prvtkey_pem_start[] <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_prvtkey_pem_start&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">48</span>	    <span style="color:#66d9ef">extern</span> <span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">char</span> prvtkey_pem_end[]   <span style="color:#66d9ef">asm</span>(<span style="color:#e6db74">&#34;_binary_prvtkey_pem_end&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">49</span>	    conf.prvtkey_pem <span style="color:#f92672">=</span> prvtkey_pem_start;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">50</span>	    conf.prvtkey_len <span style="color:#f92672">=</span> prvtkey_pem_end <span style="color:#f92672">-</span> prvtkey_pem_start;
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">51</span>	    <span style="color:#66d9ef">esp_err_t</span> ret <span style="color:#f92672">=</span> <span style="color:#a6e22e">httpd_ssl_start</span>(<span style="color:#f92672">&amp;</span>server, <span style="color:#f92672">&amp;</span>conf);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">52</span>	    <span style="color:#66d9ef">if</span> (ESP_OK <span style="color:#f92672">!=</span> ret) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">53</span>	        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Error starting server!&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">54</span>	        <span style="color:#66d9ef">return</span> NULL;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">55</span>	    }
+</span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">56</span>	    <span style="color:#75715e">// Set URI handlers
+</span></span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">57</span>	    <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Registering URI handlers&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">58</span>	    <span style="color:#a6e22e">httpd_register_uri_handler</span>(server, <span style="color:#f92672">&amp;</span>root);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">59</span>	    <span style="color:#66d9ef">return</span> server;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">60</span>	}
+</span></span></code></pre></div><p>This function will read the certificate and key required to start the secure server. We&rsquo;ll talk more about how to generate cerificate and keys using <code>openssl</code> later. On line 51, we call the ESP-IDF function, <code>httpd_ssl_start()</code> to start our server, and on line 58, we set the routes that our server will respond to by calling the ESP-IDF function, <code>httpd_register_uri_handlers()</code> passing in the <code>root</code> defined on lines 32-36:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#ae81ff">32</span>	<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">httpd_uri_t</span> root <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">33</span>	    .uri       <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">34</span>	    .method    <span style="color:#f92672">=</span> HTTP_GET,
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">35</span>	    .handler   <span style="color:#f92672">=</span> root_get_handler
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">36</span>	};
+</span></span></code></pre></div><p>When our server receives a REST GET request for <code>/</code>, it will call the <code>root_get_handler()</code> that we define on lines  25-31:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#ae81ff">25</span>	<span style="color:#75715e">/* An HTTP GET handler */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">26</span>	<span style="color:#66d9ef">esp_err_t</span> <span style="color:#a6e22e">root_get_handler</span>(<span style="color:#66d9ef">httpd_req_t</span> <span style="color:#f92672">*</span>req)
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">27</span>	{
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">28</span>	    <span style="color:#a6e22e">httpd_resp_set_type</span>(req, <span style="color:#e6db74">&#34;text/html&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">29</span>	    <span style="color:#a6e22e">httpd_resp_send</span>(req, <span style="color:#e6db74">&#34;&lt;h1&gt;Hello Secure World!&lt;/h1&gt;&#34;</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>); <span style="color:#75715e">// -1 = use strlen()
+</span></span></span><span style="display:flex;"><span>      	
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">30</span>	    <span style="color:#66d9ef">return</span> ESP_OK;
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">31</span>	}
+</span></span></code></pre></div><p>This function sets the MIME type of the data being returned to the client from our server, and then sends the data of that type by calling the ESP-IDF function, <code>httpd_resp_send()</code>.</p>
+<p>And that&rsquo;s it! With that we&rsquo;ve successfully defined a web server that returns data to the client.</p>
+<h3 id="putting-it-all-together---temphumidity-web-server">Putting it All Together - Temp/Humidity Web Server</h3>
+<p>So, let&rsquo;s repeat what we did in our first example, but this time let&rsquo;s copy the https_sever code above into a new project called <code>sht31-server</code>.</p>
+<pre tabindex="0"><code>$ cp -r $IDF_PATH//examples/protocols/https_server sht31-demo
+$ cd sht31-demo
+</code></pre><p>Next, repeat the modifications that we made in our trivial example to incorporate the SHT31 sensor. Specifically, add the header files, and initialize the device.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;esp_log.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;sht31.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;sdkconfig.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">static</span> <span style="color:#66d9ef">char</span> tag[] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sht31-server&#34;</span>;
+</span></span></code></pre></div><p>and the initialization in our <code>app_main()</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#a6e22e">ESP_LOGI</span>(tag, <span style="color:#e6db74">&#34;sht31 initialize&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">sht31_init</span>();
+</span></span></code></pre></div><p>Now, let&rsquo;s modify the handler to grab the data and send it back to the client. Here&rsquo;s the example handler and uri:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#66d9ef">esp_err_t</span> <span style="color:#a6e22e">root_get_handler</span>(<span style="color:#66d9ef">httpd_req_t</span> <span style="color:#f92672">*</span>req)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">httpd_resp_set_type</span>(req, <span style="color:#e6db74">&#34;text/html&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">httpd_resp_send</span>(req, <span style="color:#e6db74">&#34;&lt;h1&gt;Hello Secure World!&lt;/h1&gt;&#34;</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>); <span style="color:#75715e">// -1 = use strlen()
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> ESP_OK;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">httpd_uri_t</span> root <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    .uri       <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/&#34;</span>,
+</span></span><span style="display:flex;"><span>    .method    <span style="color:#f92672">=</span> HTTP_GET,
+</span></span><span style="display:flex;"><span>    .handler   <span style="color:#f92672">=</span> root_get_handler
+</span></span><span style="display:flex;"><span>};
+</span></span></code></pre></div><p>Let&rsquo;s modify  ours slightly. Instead of returning <code>text/html</code>, let&rsquo;s return <code>text/json</code>. And instead of using the root path, <code>/</code>, let&rsquo;s make it more readable. <code>/sht31</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">/* An HTTP GET handler */</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">esp_err_t</span> <span style="color:#a6e22e">root_get_handler</span>(<span style="color:#66d9ef">httpd_req_t</span> <span style="color:#f92672">*</span>req)
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">char</span> buffer[<span style="color:#ae81ff">100</span>];
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">httpd_resp_set_type</span>(req, <span style="color:#e6db74">&#34;text/json&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#a6e22e">sht31_readTempHum</span>()) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">float</span> h <span style="color:#f92672">=</span> <span style="color:#a6e22e">sht31_readHumidity</span>();
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">float</span> t <span style="color:#f92672">=</span> <span style="color:#a6e22e">sht31_readTemperature</span>();
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;Humidity, Temp(c) : %.f, %.f&#34;</span>, h, t);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">sprintf</span>(buffer, <span style="color:#e6db74">&#34;{</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">sensor</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">: </span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">sht31</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">, </span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">values</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">: { </span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">humidity</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">: %f, </span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">temp</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">: %f, </span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">units</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">: </span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">celsius</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74"> } }&#34;</span>, h, t);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">httpd_resp_send</span>(req, buffer, <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>);
+</span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">ESP_LOGI</span>(TAG, <span style="color:#e6db74">&#34;sht31_readTempHum : failed&#34;</span>);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">httpd_resp_send</span>(req, <span style="color:#e6db74">&#34;{</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">error</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">:</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">failed to read sensor</span><span style="color:#ae81ff">\&#34;</span><span style="color:#e6db74">}&#34;</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> ESP_OK;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">httpd_uri_t</span> root <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    .uri       <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/sht31&#34;</span>,
+</span></span><span style="display:flex;"><span>    .method    <span style="color:#f92672">=</span> HTTP_GET,
+</span></span><span style="display:flex;"><span>    .handler   <span style="color:#f92672">=</span> root_get_handler
+</span></span><span style="display:flex;"><span>};
+</span></span></code></pre></div><p>Now let&rsquo;s build, flash, and run our code:</p>
+<pre tabindex="0"><code>I (412) cpu_start: Pro cpu start user code
+I (57) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+I (59) sht31-server: sht31 initialize
+I (319) wifi: wifi driver task: 3ffc066c, prio:23, stack:3584, core=0
+I (319) wifi: wifi firmware version: 44ce2e2
+I (319) wifi: config NVS flash: enabled
+I (319) wifi: config nano formating: disabled
+I (329) system_api: Base MAC address is not set, read default base MAC address from BLK0 of EFUSE
+I (339) system_api: Base MAC address is not set, read default base MAC address from BLK0 of EFUSE
+I (359) wifi: Init dynamic tx buffer num: 32
+I (359) wifi: Init data frame dynamic rx buffer num: 32
+I (359) wifi: Init management frame dynamic rx buffer num: 32
+I (359) wifi: Init static rx buffer size: 1600
+I (369) wifi: Init static rx buffer num: 10
+I (369) wifi: Init dynamic rx buffer num: 32
+I (379) sht31-server: Setting WiFi configuration SSID EWAPkids...
+I (459) phy: phy_version: 4006, e540b8e, Dec 17 2018, 11:53:06, 1, 0
+I (459) wifi: mode : sta (24:0a:c4:00:97:40)
+I (459) sht31-server: SYSTEM_EVENT_STA_START
+I (579) wifi: new:&lt;1,0&gt;, old:&lt;1,0&gt;, ap:&lt;255,255&gt;, sta:&lt;1,0&gt;, prof:1
+I (1239) wifi: state: init -&gt; auth (b0)
+I (1239) wifi: state: auth -&gt; assoc (0)
+I (1249) wifi: state: assoc -&gt; run (10)
+I (1259) wifi: connected with EWAPkids, channel 1, bssid = f8:1e:df:fd:2a:29
+I (1259) wifi: pm start, type: 1
+
+I (5299) event: sta ip: 192.168.1.69, mask: 255.255.255.0, gw: 192.168.1.1
+I (5299) sht31-server: SYSTEM_EVENT_STA_GOT_IP
+I (5299) sht31-server: Got IP: &#39;192.168.1.69&#39;
+I (5299) sht31-server: Starting server
+I (5309) esp_https_server: Starting server
+I (5389) esp_https_server: Server listening on port 443
+I (5389) sht31-server: Registering URI handlers
+</code></pre><p>From our output, we can see that our server is on <em>192.168.1.69</em> so if we visit the route, <em>https://192.168.1.69/sht31</em> using <a href="https://curl.haxx.se">curl</a>, we&rsquo;ll see the following output from our server:</p>
+<pre tabindex="0"><code>$  curl -k https://192.168.1.69/sht31 | pp
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    96  100    96    0     0     43      0  0:00:02  0:00:02 --:--:--    43
+{
+    &#34;sensor&#34;: &#34;sht31&#34;,
+    &#34;values&#34;: {
+        &#34;humidity&#34;: 39.549858,
+        &#34;temp&#34;: 21.192112,
+        &#34;units&#34;: &#34;celsius&#34;
+    }
+}
+</code></pre><p>Note, <code>pp</code> is just a pretty json printer filter. The json we return is less pretty and indented than what we see, so <code>pp</code>, makes it easier to read. <code>pp</code> is just a simple alias that uses python: <code>alias pp='cat ${1} | python -m json.tool'</code>.</p>
+<h3 id="next-steps">Next Steps</h3>
+<p>Although our server responds to the browser and returns the temperature and humidity values, a nicer solution would incorporate a gui component to visualize the data. I&rsquo;ll leave that as an exercise for the reader. Lots of ways to do it! Regardless of the UI, hopefully the example above gives you enough insights to build bigger and better embedded server applications!</p>
+<pre><code>-- rob
+</code></pre>
+<p>Note: To generate certificats in the above example, use the <code>openssl</code> function as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>$ cd sht31-server/main/certs
+</span></span><span style="display:flex;"><span>$ openssl req -x509 -sha256 -newkey rsa:4096 -keyout prvkey.pem -out cacert.pem -days <span style="color:#ae81ff">365</span>
+</span></span></code></pre></div>
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/esp32/">Esp32</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/sht31/">Sht31</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/esp-idf/">Esp-Idf</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/c/">C</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

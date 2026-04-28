@@ -1,0 +1,484 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.90.1" />
+    <title>
+        
+           
+               Brew up some Elixir recursion &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Brew up some Elixir recursion - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Brew up some Elixir recursion">
+    <meta itemprop="description" content="Brew up some Elixir recursion - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Brew up some Elixir recursion">
+    <meta property="og:description" content="Brew up some Elixir recursion - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-11-17t220309-0500-brew-up-some-elixir-recursion/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-11-17t220309-0500-brew-up-some-elixir-recursion/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-11-17t220309-0500-brew-up-some-elixir-recursion/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-11-17t220309-0500-brew-up-some-elixir-recursion/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-11-17t220309-0500-brew-up-some-elixir-recursion/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-17t220309-0500-brew-up-some-elixir-recursion/">
+            Brew up some Elixir recursion
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-17</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">programming</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h3 id="recursion-is-recursion-is-recursion-is-recursion">Recursion is recursion is recursion is recursion&hellip;.</h3>
+<p>So how hard is it to go back to a programming <a href="https://elixir-lang.org/docs.html">language</a> that you haven&rsquo;t used for months that you only used for less than a
+year? Well, it took me a few more minutes than I anticipated, but in the end, I was succesful!</p>
+<p>Tonight, I thought I&rsquo;d take the simple idea of creating <a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle">Pascal&rsquo;s Triangle</a>. A simple construction that
+creates a table of binomial coefficients for the binomial $(x+y)^n = x^4+4x^3y+6x^2y^2+4xy^3+y^4$. Notice the coefficients in our expanded binomial:</p>
+<p>$$1, 4, 6, 4, 1$$</p>
+<p>These numbers correspond to the 5th line of our triangle (See the pretty picture above). How do we calculate the lines in the triangle? Well, using
+combinatorics, we can use the following combination:</p>
+<p>$\dbinom{n}{k}$, where $n\ge{k}\ge0$.</p>
+<p>But what if we wanted to compute the coefficients recusively? Looking at the diagram, we quickly see that the following is true:</p>
+<ul>
+<li>the beginning of a row is always 1, $k=0$</li>
+<li>the end of a row is always 1, $k=n$</li>
+<li>otherwise, each interior row element equals the sum of the row directly above, and the column to the left, added to the row directly above at the same column position of the row
+as the one being calculated.</li>
+</ul>
+<p>We can rewrite that wordy sentence above into a recurrence relation:</p>
+<p><strong>line(column, row) -&gt; 1</strong>
+<em>when column is zero</em></p>
+<p><strong>line(column, row) -&gt; 1</strong>
+<em>when column equals row</em></p>
+<p><em>for all others</em> <strong>line(column, row) -&gt; line(column  -1 , row - 1) + line (column, row -1)</strong></p>
+<p>So, now that we see how to define the base case and the recurrence relation, let&rsquo;s write some code. But instead of writing in a
+procedural language like Python, let&rsquo;s give it a go in a Functional language like Elixir!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-elixir" data-lang="elixir"><span style="color:#66d9ef">defmodule</span> <span style="color:#a6e22e">Pascal</span> <span style="color:#66d9ef">do</span>
+
+        <span style="color:#66d9ef">def</span> line(col, row) <span style="color:#66d9ef">do</span>
+                <span style="color:#66d9ef">cond</span> <span style="color:#66d9ef">do</span>
+                        col <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">-&gt;</span> <span style="color:#ae81ff">1</span>
+                        col <span style="color:#f92672">==</span> row <span style="color:#f92672">-&gt;</span> <span style="color:#ae81ff">1</span>
+                        <span style="color:#66d9ef">true</span> <span style="color:#f92672">-&gt;</span> line(col <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>, row <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">+</span> line(col, row <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>)
+                <span style="color:#66d9ef">end</span>
+
+        <span style="color:#66d9ef">end</span>
+
+        <span style="color:#66d9ef">def</span> tree(n) <span style="color:#f92672">when</span> n <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">do</span>
+                <span style="color:#a6e22e">Enum</span><span style="color:#f92672">.</span>reduce(<span style="color:#ae81ff">0</span><span style="color:#f92672">..</span> n,[<span style="color:#ae81ff">1</span>], <span style="color:#66d9ef">fn</span>(r, ra) <span style="color:#f92672">-&gt;</span> ra <span style="color:#f92672">++</span>
+                        [<span style="color:#a6e22e">Enum</span><span style="color:#f92672">.</span>reduce(<span style="color:#ae81ff">0</span><span style="color:#f92672">..</span>r, [], <span style="color:#66d9ef">fn</span>(c,ca) <span style="color:#f92672">-&gt;</span>
+                                ca <span style="color:#f92672">++</span> [<span style="color:#a6e22e">Pascal</span><span style="color:#f92672">.</span>line(c, r)]
+                        <span style="color:#66d9ef">end</span>)]
+                <span style="color:#66d9ef">end</span>)
+        <span style="color:#66d9ef">end</span>
+
+        <span style="color:#66d9ef">def</span> print(tree_list) <span style="color:#66d9ef">do</span>
+                <span style="color:#a6e22e">Enum</span><span style="color:#f92672">.</span>reduce(tree_list, <span style="color:#66d9ef">fn</span>(t, _) <span style="color:#f92672">-&gt;</span>
+                        <span style="color:#a6e22e">IO</span><span style="color:#f92672">.</span>puts <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">#{</span>inspect t<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+                <span style="color:#66d9ef">end</span>)
+        <span style="color:#66d9ef">end</span>
+
+<span style="color:#66d9ef">end</span>
+</code></pre></div><p>A quick look at the code reveals three functions: <code>line/2</code>, <code>tree/1</code>, and <code>print/1</code> all defined in our <code>Pascal</code> module.</p>
+<p>The first function, <code>line</code> is our recursive function. To be fair, I didn&rsquo;t write this idiomatically. In Elixir, a more idiomatic
+way of writing it would have been to write multiple signature functions for <code>line</code>. But I wanted to make the example as
+straight-forward as possible for the noob looking at elixir for the very first time.</p>
+<p>The <code>tree/1</code> function takes a single parameter, <code>n</code>, and constructs a tree of lists of height <code>n+1</code>.</p>
+<p>Lastly, we define <code>print/1</code> that takes our list and prints it out for all to see.</p>
+<p>Running our program in <code>iex</code> we see the following output when we call our function for a height of $n=5$:</p>
+<pre tabindex="0"><code>Pascal.print(Pascal.tree(5))
+[1]
+[1, 1]
+[1, 2, 1]
+[1, 3, 3, 1]
+[1, 4, 6, 4, 1]
+[1, 5, 10, 10, 5, 1]
+</code></pre><p>And there you have it! A recursively defined function in Elixir that creates Pascal&rsquo;s Triangle!</p>
+<p>For those interested in the idiomatic solution, I included it below:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-elixir" data-lang="elixir"><span style="color:#66d9ef">defmodule</span> <span style="color:#a6e22e">Pascal</span> <span style="color:#66d9ef">do</span>
+
+        <span style="color:#66d9ef">def</span> line(<span style="color:#ae81ff">0</span>, _), <span style="color:#e6db74">do</span>: <span style="color:#ae81ff">1</span>
+        <span style="color:#66d9ef">def</span> line(col, row) <span style="color:#f92672">when</span> col <span style="color:#f92672">==</span> row, <span style="color:#e6db74">do</span>: <span style="color:#ae81ff">1</span>
+        <span style="color:#66d9ef">def</span> line(col, row) <span style="color:#66d9ef">do</span>
+                line(col <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>, row <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">+</span> line(col, row <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>)
+        <span style="color:#66d9ef">end</span>
+
+        <span style="color:#66d9ef">def</span> tree(n) <span style="color:#f92672">when</span> n <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">do</span>
+                <span style="color:#a6e22e">Enum</span><span style="color:#f92672">.</span>reduce(<span style="color:#ae81ff">0</span><span style="color:#f92672">..</span> n,[<span style="color:#ae81ff">1</span>], <span style="color:#66d9ef">fn</span>(r, ra) <span style="color:#f92672">-&gt;</span> ra <span style="color:#f92672">++</span>
+                        [<span style="color:#a6e22e">Enum</span><span style="color:#f92672">.</span>reduce(<span style="color:#ae81ff">0</span><span style="color:#f92672">..</span>r, [], <span style="color:#66d9ef">fn</span>(c,ca) <span style="color:#f92672">-&gt;</span>
+                                ca <span style="color:#f92672">++</span> [<span style="color:#a6e22e">Pascal</span><span style="color:#f92672">.</span>line(c, r)]
+                        <span style="color:#66d9ef">end</span>)]
+                <span style="color:#66d9ef">end</span>)
+        <span style="color:#66d9ef">end</span>
+
+        <span style="color:#66d9ef">def</span> print(tree_list) <span style="color:#66d9ef">do</span>
+                <span style="color:#a6e22e">Enum</span><span style="color:#f92672">.</span>reduce(tree_list, <span style="color:#66d9ef">fn</span>(t, _) <span style="color:#f92672">-&gt;</span>
+                        <span style="color:#a6e22e">IO</span><span style="color:#f92672">.</span>puts <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">#{</span>inspect t<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+                <span style="color:#66d9ef">end</span>)
+        <span style="color:#66d9ef">end</span>
+
+<span style="color:#66d9ef">end</span>
+</code></pre></div>
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/elixir/">elixir</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/recursion/">recursion</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/pascal/">pascal</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/math/">math</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/esp32-on-osx/">Program the Esp32 with ESP-IDF on Mac OS X</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/gqrx-usrp-dsd/">Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+    
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

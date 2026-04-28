@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>L-Systems on CyberSpy</title>
+    <link>https://cyberspy.io/tags/l-systems/</link>
+    <description>Recent content in L-Systems on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 29 Oct 2017 15:02:50 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/l-systems/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Maestro Cue the Music!</title>
+      <link>https://cyberspy.io/articles/2017-10-29t150250-0400--maestro-cue-the-music/</link>
+      <pubDate>Sun, 29 Oct 2017 15:02:50 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-29t150250-0400--maestro-cue-the-music/</guid>
+      <description>&lt;h2 id=&#34;now-its-time-to-get-conducting&#34;&gt;Now it&amp;rsquo;s time to get conducting.&lt;/h2&gt;&#xA;&lt;p&gt;We&amp;rsquo;ve learned all about L-systems, midi magic, tools like MISEP that generates musical patterns. Now we can take it all together and generate some algorithmically inspired music!&lt;/p&gt;&#xA;&lt;p&gt;To do this, I&amp;rsquo;mg going to reach for the &lt;a href=&#34;https://github.com/ideoforms/isobar&#34;&gt;isobar&lt;/a&gt; kit I mentioned in the first&#xA;post. Rather than spend time writing the tedious algorithms to perform the mappings, this fine python library offers&#xA;a rich collection of algorithmic generators and mappings - for chromatic, velocity, and rhythmic elements.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

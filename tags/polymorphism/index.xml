@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Polymorphism on CyberSpy</title>
+    <link>https://cyberspy.io/tags/polymorphism/</link>
+    <description>Recent content in Polymorphism on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 19 Mar 2018 20:21:13 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/polymorphism/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Pathocaml - Getting Wacky with Functions And Polymorphism</title>
+      <link>https://cyberspy.io/code/pathocaml/</link>
+      <pubDate>Mon, 19 Mar 2018 20:21:13 -0400</pubDate>
+      <guid>https://cyberspy.io/code/pathocaml/</guid>
+      <description>&lt;h3 id=&#34;ocaml-on-the-fringes---you-can-do-that&#34;&gt;OCaml on the Fringes - You &lt;em&gt;can&lt;/em&gt; do that??&lt;/h3&gt;&#xA;&lt;p&gt;So, I got bored this afternoon and was contemplating why I was enjoying diving into OCaml more than say Elixir/Erlang for functional programming. The quality of the language that&amp;rsquo;s most captured my attention is the type system.&lt;/p&gt;&#xA;&lt;p&gt;When you start playing around with the type system in OCaml you can go from some basic definitions of user-defined types to some pretty cool looking constructs. Let&amp;rsquo;s start of with something pretty transparent and move into something that might actually melt your brain.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

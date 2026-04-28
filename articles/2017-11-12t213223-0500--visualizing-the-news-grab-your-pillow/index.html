@@ -1,0 +1,501 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Visualizing the News: Grab your PILlow &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Visualizing the News: Grab your PILlow - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Visualizing the News: Grab your PILlow">
+    <meta itemprop="description" content="Visualizing the News: Grab your PILlow - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Visualizing the News: Grab your PILlow">
+    <meta property="og:description" content="Visualizing the News: Grab your PILlow - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/">
+            Visualizing the News: Grab your PILlow
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-12</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h3 id="a-pictures-worth-a-gazillion-bits">A Picture&rsquo;s Worth a Gazillion Bits</h3>
+<h2 id="newsapi">newsapi</h2>
+<p>This weekend, I tripped over a neat news REST-ful api called <a href="https://newsapi.org">newsapi</a>. Grab an API key and you&rsquo;re off to the
+races.</p>
+<p>There are tons of live headlines - <strong>News API can provide headlines from 70 worldwide sources.</strong></p>
+<p>There are basically two api endpoints:</p>
+<ul>
+<li>GET <a href="https://newsapi.org/v1/articles">https://newsapi.org/v1/articles</a></li>
+<li>GET <a href="https://newsapi.org/v1/sources">https://newsapi.org/v1/sources</a></li>
+</ul>
+<p>Register for an <a href="https://newsapi.org/register">account</a> and generate an api-key and let&rsquo;s get started.</p>
+<h2 id="accessing-the-api-with-python">Accessing the API with Python</h2>
+<p><strong>newsapi</strong> can easily be accessed using a browser since the REST-ful method used is a <strong>GET</strong> method. But, accessing the api
+from the browser is limiting.</p>
+<p>Accessing the api programmatically with python isn&rsquo;t difficult to do. There are libraries that we can use to make the task
+a breeze!</p>
+<p>Two libraries are essential for accessing a REST-ful api:</p>
+<ul>
+<li><strong>urllib3</strong> - a librarly to formulate requests and process the resulting return from the request.</li>
+<li><strong>json</strong> - a library to marshall and unmarshal JSON data structures.</li>
+</ul>
+<p>Let&rsquo;s walk through the basics of using our library to interact with the api.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> urllib3
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>h <span style="color:#f92672">=</span> urllib3<span style="color:#f92672">.</span>PoolManager()
+</span></span><span style="display:flex;"><span>r <span style="color:#f92672">=</span> h<span style="color:#f92672">.</span>request(<span style="color:#e6db74">&#39;GET&#39;</span>, <span style="color:#e6db74">&#39;https://newsapi.org/v1/articles?source=abc-news-au&amp;sortBy=top&amp;apiKey=e8612ef18bcb4b9c932680026f6b6d42&#39;</span>)
+</span></span></code></pre></div><p>(note - you may need to use <code>pip3 install urllib3 certifi</code> if your imports fail to load)</p>
+<p>That&rsquo;s it - you just made a request to the <strong>ABC News (AU)</strong> source and sorted by <strong>top</strong> with our <strong>apiKey</strong> that you received
+when you registered</p>
+<p>How do we know if this request actually worked? We assigned the results of the request to a variable, <code>r</code>, and contained
+within that variable are members. The member, <code>status</code> lets us know the result of the HTTP request. Result codes are well defined
+and the value can be inspected to determine the validity of the results returned from the request.</p>
+<p>If the request status is valid (i.e. equals $200$), then we can examine the data, located in <code>r.data</code>. Examining the data shows
+a string of JSON-encoded information. In order to access the information, we want to decode the JSON string into a JSON data
+structure.</p>
+<p>Using the <code>json</code> library, we can use <code>loads</code> and input the JSON string and return a python dictionary of json key-value pairs.</p>
+<pre tabindex="0"><code>json_ds = json.loads(r.data)
+</code></pre><p>Now that we have the data in a json-encoded data structure, we can inspect it and see that there are the following keys:</p>
+<ul>
+<li><code>status</code> -&gt; 200, indicating an &lsquo;OK&rsquo; result</li>
+<li><code>source</code> -&gt; &lsquo;abc-news-au&rsquo;, the name of the source requested in the GET request</li>
+<li><code>sortBy</code> -&gt; &rsquo;top&rsquo;, the value of the sortBy value passed to the GET request</li>
+<li><code>articles</code> -&gt; a list of json-encoded articles, itself a dictionary of json-encoded key-value pairs.
+<ul>
+<li><code>author</code></li>
+<li><code>title</code></li>
+<li><code>description</code></li>
+<li><code>url</code></li>
+<li><code>urlToImage</code></li>
+<li><code>publishedAt</code></li>
+</ul>
+</li>
+</ul>
+<p>Accessing any of these values is as simple as using the key in quotes as the index to the <code>json_ds</code> dictionary. For example, to
+retrieve the list of articles, <code>json_ds['articles']</code>, retrieves the list. Using <code>len()</code> to determine how many articles are returned
+from the request.</p>
+<p>We an iterate through all the articles, and print out the author and title as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> _, a <span style="color:#f92672">in</span> enumerate(json_ds[<span style="color:#e6db74">&#39;articles&#39;</span>]):
+</span></span><span style="display:flex;"><span>  print(a[<span style="color:#e6db74">&#39;author&#39;</span>],a[<span style="color:#e6db74">&#39;title&#39;</span>])
+</span></span></code></pre></div><p>A brief note on the <code>enumerate</code> function. Rather than use <code>range</code> where we would have to wrap our dictionary with <code>len</code> to
+produce a valid integer-based range, we use <code>enumerate</code> and pass the dictionary, <code>json_ds['articles']</code> directly to the
+function. The function returns a tuple, <code>(index, value)</code>. Since we don&rsquo;t need to use the index, an underscore, <code>_</code>, ignores
+the return of the value and the variable, <code>a</code>, received the article enumerated over the list.</p>
+<p>We can now programmatically, access, manipulate, and do whatever we want with the data returned from the request. Far more
+useful than just returning the requested data in your browser.</p>
+<h2 id="so-what-about-that-urltoimage-field">So what about that <code>urlToImage</code> field?</h2>
+<p>The curious reader likely noticed that there are two urls in our list of articles. One of them (url) is a link to the full
+article. The other is a link to an image associated with the article. Let&rsquo;s continue our programmatic quest and grab this image and
+create a thumbnail image for each image we retrieve.</p>
+<p>In order to manipulate images, we need to do a couple of things:</p>
+<ul>
+<li>issue a request to retrieve the image link data.</li>
+<li>use the <code>PIL</code> library to save our image and create and save our thumbnail image.</li>
+</ul>
+<p>Just like every other library, we must <code>import PIL</code> library components before we can access them. Specifically, to import the Image
+library from <code>PIL</code>, add the following: <code>from PIL import Image</code>.</p>
+<p>Here&rsquo;s some code to retrieve the image and then create thumbnails.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">saveImage</span>(h, url, filename):
+</span></span><span style="display:flex;"><span>    r <span style="color:#f92672">=</span> h<span style="color:#f92672">.</span>request(<span style="color:#e6db74">&#39;GET&#39;</span>, url)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> r<span style="color:#f92672">.</span>status <span style="color:#f92672">==</span> OK:
+</span></span><span style="display:flex;"><span>        f <span style="color:#f92672">=</span> open(filename, <span style="color:#e6db74">&#34;wb&#34;</span>)
+</span></span><span style="display:flex;"><span>        raw <span style="color:#f92672">=</span> bytearray(r<span style="color:#f92672">.</span>data)
+</span></span><span style="display:flex;"><span>        f<span style="color:#f92672">.</span>write(raw)
+</span></span><span style="display:flex;"><span>        f<span style="color:#f92672">.</span>close()
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">thumb</span>(filename, thumbFilename):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        im <span style="color:#f92672">=</span> Image<span style="color:#f92672">.</span>open(filename)
+</span></span><span style="display:flex;"><span>        im<span style="color:#f92672">.</span>thumbnail(THUMB_SIZE)
+</span></span><span style="display:flex;"><span>        im<span style="color:#f92672">.</span>save(thumbFilename, <span style="color:#e6db74">&#34;JPEG&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">IOError</span>:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">&#34;cannot create thumbnail for&#34;</span>, filename, thumbFilename)
+</span></span></code></pre></div><p>We can wrap both of these function together to produce a program that retrieves the articles from multiple sources, retrieves the
+images from each article, and creates an associated thumbnail from each image. Here&rsquo;s a gist the complete program:</p>
+<!-- raw HTML omitted -->
+<p>From the above code, you can see how easy it is to use the <code>urllib3</code> to grab the articles of interest from the newsapi, and then
+for each article, grab the image url and save it to a file. Now that you have these tools in your possession, the ability to
+create fun and interesting applications outside of the browser await!</p>
+<h2 id="bonus-question">Bonus Question</h2>
+<p>For fun, how would you create a collage image from the thumbprints? Can you use the <code>Image</code> library to construct a new image
+that is a composition of blocks of thumbprint images? Give it a try, and email me if you get stuck!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/pil/">PIL</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/newsapi/">Newsapi</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

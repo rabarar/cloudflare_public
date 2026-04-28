@@ -1,0 +1,819 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               NFC Tagboard - Using NFC Tags, Grafana, and Docker &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="NFC Tagboard - Using NFC Tags, Grafana, and Docker - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="NFC Tagboard - Using NFC Tags, Grafana, and Docker">
+    <meta itemprop="description" content="NFC Tagboard - Using NFC Tags, Grafana, and Docker - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="NFC Tagboard - Using NFC Tags, Grafana, and Docker">
+    <meta property="og:description" content="NFC Tagboard - Using NFC Tags, Grafana, and Docker - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/nfc.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/nfctag/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/nfctag/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/nfctag/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/nfctag/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/nfctag/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/nfctag/">
+            <img src="/images/nfc.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/nfctag/">
+            NFC Tagboard - Using NFC Tags, Grafana, and Docker
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2021-12-05</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h2 id="nfc-tags---tracking--tasks-last-completed">NFC Tags - Tracking  tasks last completed</h2>
+<p>Trying to track when you last completed a long-dated task can be challenging. Writing them on a calendar makes for difficult searching. Heavy apps are overkill. So what&rsquo;s a person to do? A simple soltution - use NFC tags which are pre-loaded with custom JSON, drop a little golang server, and Docker persistance with MySQL, along with a Grafana UI to easily manage tracking of tasks.</p>
+<h3 id="the-setup---six-easy-steps">The setup - Six Easy Steps!</h3>
+<p>So what do we need to do?</p>
+<ul>
+<li>setup a Docker environment for our App and Database</li>
+<li>write a golang application server to receive and procedss REST POST requests</li>
+<li>configure Grafana Data Source, Panels, and Queries to visual our data</li>
+<li>write database migrations for our application</li>
+<li>configure the iPhone NFC App to communicate with our golang app</li>
+<li>write our JSON data to our NFC tags</li>
+</ul>
+<h3 id="docker">Docker</h3>
+<p>We need to setup a docker environment, both for our application as well as our persistant store. In this case, we&rsquo;re going to use MySQL. Additionally, we&rsquo;re going to use the hot-loading application <code>air</code> that lets of modify and reload our application dynamically into our container. Below is the <code>Dockerfile</code> and <code>docker-compose.yml</code> file for our app and database:</p>
+<p><code>Dockerfile</code>:</p>
+<pre tabindex="0"><code>FROM golang:1.17 as base
+
+FROM base as dev
+
+RUN curl -sSfL https://raw.githubusercontent.com/cosmtrek/air/master/install.sh | sh -s -- -b $(go env GOPATH)/bin
+
+WORKDIR /opt/app/api
+CMD [&#34;air&#34;]
+</code></pre><p><code>docker-compose.yml</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span>version: <span style="color:#e6db74">&#34;3.9&#34;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>services:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  app:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    build:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      dockerfile: Dockerfile<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      context: .<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      target: dev<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    volumes:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      - .:/opt/app/api<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    environment:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      API_SERVER_ADDR: <span style="color:#e6db74">&#34;:7777&#34;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    ports:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    - <span style="color:#e6db74">&#34;7777:7777&#34;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    <span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  mysql:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    image: mysql/mysql-server:latest-aarch64<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    ports:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      - 3306:3306<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    volumes:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      - mysql-data:/var/lib/mysql<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>    environment: <span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_ROOT_PASSWORD: <span style="color:#e6db74">&#39;secret&#39;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_DATABASE: <span style="color:#e6db74">&#39;db&#39;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_USER: <span style="color:#e6db74">&#39;user&#39;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_PASSWORD: <span style="color:#e6db74">&#39;pass&#39;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e"># be sure to -&gt; GRANT ALL ON *.* TO &#39;user&#39;@&#39;%&#39;;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>volumes:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  mysql-data:<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><p>To kick things off, we will need to execute the following in <code>bash</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>docker compose build
+</span></span><span style="display:flex;"><span>docker compose run --rm app go mod init github.com/rabarar/server
+</span></span><span style="display:flex;"><span>docker compose run --rm app air init
+</span></span><span style="display:flex;"><span>docker compose run --rm app go mod tidy
+</span></span></code></pre></div><p>Once completed, we&rsquo;ll have our containers for both our app as well as our  MySQL instance.  One thing to keep in mind, I was a bit lazy here. I should have added an additional section in our <code>services.app:</code> section, namely <code>environment</code>. Instead, I hard-coded these values in my golang application.</p>
+<p>Two approaches to solve this: first, add the environment variables in the <code>docker-compose.yml</code> file like such:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span>    environment:<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_HOST: mysql<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_USER: root<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_PASSWORD: secret<span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>      MYSQL_DB: todos<span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div><p>But that also should leave a sour taste in your mouth - these values are exposed! A better solution is to place these into an environments file and make that file read-only, and then reference the file in our <code>docker-compose.yml</code> file. I&rsquo;ll leave that as an exercise to the reader. Regardless of which solution you chose, you&rsquo;ll also need to <strong>read</strong> those environment variables in our golang app to access the database information and establish the connection to the database.</p>
+<h3 id="golang-app">Golang App</h3>
+<p>Our application is quite simple. It needs to:</p>
+<ul>
+<li>establish a connection to the database</li>
+<li>start an http server and register a callback to handle the <strong>POST</strong> RESTfull method</li>
+<li>write the data received in the <strong>POST</strong> to the MySQL database</li>
+</ul>
+<p>The code to do all that is below:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;database/sql&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;os&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;os/signal&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;syscall&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;time&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;context&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;encoding/json&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;errors&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;net/http&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;github.com/gorilla/mux&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">_</span> <span style="color:#e6db74">&#34;github.com/go-sql-driver/mysql&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;github.com/sirupsen/logrus&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;github.com/urfave/cli/v2&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">apiServerAddrFlagName</span> <span style="color:#66d9ef">string</span> = <span style="color:#e6db74">&#34;addr&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> <span style="color:#a6e22e">defaultStopTimeout</span> = <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Second</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">APIServer</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">addr</span> <span style="color:#66d9ef">string</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">NewAPIServer</span>(<span style="color:#a6e22e">addr</span> <span style="color:#66d9ef">string</span>) (<span style="color:#f92672">*</span><span style="color:#a6e22e">APIServer</span>, <span style="color:#66d9ef">error</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">addr</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;&#34;</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">errors</span>.<span style="color:#a6e22e">New</span>(<span style="color:#e6db74">&#34;addr cannot be blank&#34;</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">APIServer</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">addr</span>: <span style="color:#a6e22e">addr</span>,
+</span></span><span style="display:flex;"><span>        }, <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Start starts a server with a stop channel</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">s</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">APIServer</span>) <span style="color:#a6e22e">Start</span>(<span style="color:#a6e22e">stop</span> <span style="color:#f92672">&lt;-</span><span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">struct</span>{}) <span style="color:#66d9ef">error</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">srv</span> <span style="color:#f92672">:=</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">Server</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Addr</span>:    <span style="color:#a6e22e">s</span>.<span style="color:#a6e22e">addr</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Handler</span>: <span style="color:#a6e22e">s</span>.<span style="color:#a6e22e">router</span>(),
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>() {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">logrus</span>.<span style="color:#a6e22e">WithField</span>(<span style="color:#e6db74">&#34;addr&#34;</span>, <span style="color:#a6e22e">srv</span>.<span style="color:#a6e22e">Addr</span>).<span style="color:#a6e22e">Info</span>(<span style="color:#e6db74">&#34;starting server&#34;</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">srv</span>.<span style="color:#a6e22e">ListenAndServe</span>(); <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">ErrServerClosed</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">logrus</span>.<span style="color:#a6e22e">Fatalf</span>(<span style="color:#e6db74">&#34;listen: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">stop</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">ctx</span>, <span style="color:#a6e22e">cancel</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">context</span>.<span style="color:#a6e22e">WithTimeout</span>(<span style="color:#a6e22e">context</span>.<span style="color:#a6e22e">Background</span>(), <span style="color:#a6e22e">defaultStopTimeout</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">defer</span> <span style="color:#a6e22e">cancel</span>()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">logrus</span>.<span style="color:#a6e22e">WithField</span>(<span style="color:#e6db74">&#34;timeout&#34;</span>, <span style="color:#a6e22e">defaultStopTimeout</span>).<span style="color:#a6e22e">Info</span>(<span style="color:#e6db74">&#34;stopping server&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">srv</span>.<span style="color:#a6e22e">Shutdown</span>(<span style="color:#a6e22e">ctx</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">s</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">APIServer</span>) <span style="color:#a6e22e">router</span>() <span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">Handler</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">router</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">mux</span>.<span style="color:#a6e22e">NewRouter</span>()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">router</span>.<span style="color:#a6e22e">HandleFunc</span>(<span style="color:#e6db74">&#34;/&#34;</span>, <span style="color:#a6e22e">s</span>.<span style="color:#a6e22e">defaultRoute</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">router</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">s</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">APIServer</span>) <span style="color:#a6e22e">defaultRoute</span>(<span style="color:#a6e22e">w</span> <span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">ResponseWriter</span>, <span style="color:#a6e22e">r</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">Request</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">w</span>.<span style="color:#a6e22e">WriteHeader</span>(<span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">StatusOK</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">Header</span>.<span style="color:#a6e22e">Get</span>(<span style="color:#e6db74">&#34;Content-type&#34;</span>) <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;application/x-www-form-urlencoded&#34;</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">ParseForm</span>()
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;\nrequest.PostForm::&#34;</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">value</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">PostForm</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Key:%s, Value:%s\n&#34;</span>, <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">value</span>[<span style="color:#ae81ff">0</span>])
+</span></span><span style="display:flex;"><span>                        <span style="color:#75715e">// NFC Key will be  the user and the Value will be a JSON object containging</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#75715e">// nfc_id and default notes</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">nfc_task</span> <span style="color:#a6e22e">Nfc_task</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">json</span>.<span style="color:#a6e22e">Unmarshal</span>([]byte(<span style="color:#a6e22e">value</span>[<span style="color:#ae81ff">0</span>]), <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">nfc_task</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Error json.Unmarshall: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;NFC_Id = %s, NFC_Desc = %s\n&#34;</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Nfc_Id</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Default_desc</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">sqlStatement</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">db</span>.<span style="color:#a6e22e">Prepare</span>(<span style="color:#e6db74">&#34;INSERT INTO nfc_task (nfc_id, owner, notes, date) VALUES (?, ?, ?, ?);&#34;</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#75715e">//
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">                                        fmt.Printf(&#34;error in db Prepare: %s\n&#34;, err)</span>
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">res</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">sqlStatement</span>.<span style="color:#a6e22e">Exec</span>(<span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Nfc_Id</span>, <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Default_desc</span>, <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Now</span>())
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;error in db Exec: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">rowCount</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">RowsAffected</span>()
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;error in db RowsAffected: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Inserted %d row(s) of data.\n&#34;</span>, <span style="color:#a6e22e">rowCount</span>)
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">w</span>.<span style="color:#a6e22e">WriteHeader</span>(<span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">StatusUnsupportedMediaType</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">w</span>.<span style="color:#a6e22e">Write</span>([]byte(<span style="color:#e6db74">&#34;415 - Unsupported Media Type. Only JSON files are allowed&#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">Header</span>.<span style="color:#a6e22e">Get</span>(<span style="color:#e6db74">&#34;Content-type&#34;</span>)))
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">Nfc_task</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">Nfc_Id</span>       <span style="color:#66d9ef">string</span> <span style="color:#e6db74">`json:&#34;id&#34;`</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">Default_desc</span> <span style="color:#66d9ef">string</span> <span style="color:#e6db74">`json:&#34;desc&#34;`</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> <span style="color:#a6e22e">db</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">sql</span>.<span style="color:#a6e22e">DB</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">dbConn</span>() (<span style="color:#a6e22e">db</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">sql</span>.<span style="color:#a6e22e">DB</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">dbDriver</span> <span style="color:#f92672">:=</span> <span style="color:#e6db74">&#34;mysql&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">user</span> <span style="color:#f92672">:=</span> <span style="color:#e6db74">&#34;robert&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">password</span> <span style="color:#f92672">:=</span> <span style="color:#e6db74">&#34;foobar&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">host</span> <span style="color:#f92672">:=</span> <span style="color:#e6db74">&#34;192.168.1.156&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">database</span> <span style="color:#f92672">:=</span> <span style="color:#e6db74">&#34;maint10402&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">connectionString</span> = <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Sprintf</span>(<span style="color:#e6db74">&#34;%s:%s@tcp(%s:3306)/%s?allowNativePasswords=true&#34;</span>, <span style="color:#a6e22e">user</span>, <span style="color:#a6e22e">password</span>, <span style="color:#a6e22e">host</span>, <span style="color:#a6e22e">database</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">db</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">sql</span>.<span style="color:#a6e22e">Open</span>(<span style="color:#a6e22e">dbDriver</span>, <span style="color:#a6e22e">connectionString</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">db</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">db</span> = <span style="color:#a6e22e">dbConn</span>()
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">defer</span> <span style="color:#a6e22e">db</span>.<span style="color:#a6e22e">Close</span>()
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">logrus</span>.<span style="color:#a6e22e">WithField</span>(<span style="color:#e6db74">&#34;addr&#34;</span>, <span style="color:#e6db74">&#34;:0&#34;</span>).<span style="color:#a6e22e">Info</span>(<span style="color:#e6db74">&#34;opened DB connection&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">app</span>().<span style="color:#a6e22e">Run</span>(<span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Args</span>); <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">logrus</span>.<span style="color:#a6e22e">WithError</span>(<span style="color:#a6e22e">err</span>).<span style="color:#a6e22e">Fatal</span>(<span style="color:#e6db74">&#34;could not run application&#34;</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">app</span>() <span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">App</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">App</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Name</span>:  <span style="color:#e6db74">&#34;api-server&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Usage</span>: <span style="color:#e6db74">&#34;The API&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Commands</span>: []<span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Command</span>{
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">apiServerCmd</span>(),
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">apiServerCmd</span>() <span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Command</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Command</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Name</span>:  <span style="color:#e6db74">&#34;start&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Usage</span>: <span style="color:#e6db74">&#34;starts the API server&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Flags</span>: []<span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Flag</span>{
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">StringFlag</span>{<span style="color:#a6e22e">Name</span>: <span style="color:#a6e22e">apiServerAddrFlagName</span>, <span style="color:#a6e22e">EnvVars</span>: []<span style="color:#66d9ef">string</span>{<span style="color:#e6db74">&#34;API_SERVER_ADDR&#34;</span>}},
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Action</span>: <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">c</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Context</span>) <span style="color:#66d9ef">error</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">done</span> <span style="color:#f92672">:=</span> make(<span style="color:#66d9ef">chan</span> <span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Signal</span>, <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">signal</span>.<span style="color:#a6e22e">Notify</span>(<span style="color:#a6e22e">done</span>, <span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Interrupt</span>, <span style="color:#a6e22e">syscall</span>.<span style="color:#a6e22e">SIGINT</span>, <span style="color:#a6e22e">syscall</span>.<span style="color:#a6e22e">SIGTERM</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">stopper</span> <span style="color:#f92672">:=</span> make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">struct</span>{})
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>() {
+</span></span><span style="display:flex;"><span>                                <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">done</span>
+</span></span><span style="display:flex;"><span>                                close(<span style="color:#a6e22e">stopper</span>)
+</span></span><span style="display:flex;"><span>                        }()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">addr</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">c</span>.<span style="color:#a6e22e">String</span>(<span style="color:#a6e22e">apiServerAddrFlagName</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">server</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">NewAPIServer</span>(<span style="color:#a6e22e">addr</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">err</span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">server</span>.<span style="color:#a6e22e">Start</span>(<span style="color:#a6e22e">stopper</span>)
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Let&rsquo;s disect the code in sections giving some insight as to what&rsquo;s going on. Take a look at the main and work backwards:</p>
+<pre tabindex="0"><code>func main() {
+
+    db = dbConn()
+    defer db.Close()
+    logrus.WithField(&#34;addr&#34;, &#34;:0&#34;).Info(&#34;opened DB connection&#34;)
+    if err := app().Run(os.Args); err != nil {
+        logrus.WithError(err).Fatal(&#34;could not run application&#34;)
+    }   
+}
+</code></pre><p>Here we make use of <code>github.com/urfave/cli/v2</code> cli to wrap our app, its arguments, enviornment, and commands. We also use <code>&quot;github.com/sirupsen/logrus&quot;</code> for logging. For our server, we need to import a multiplexor handler for our server requests, so we include <code>    &quot;github.com/gorilla/mux&quot;</code> in addition to the stock <code>&quot;net/http&quot;</code>.</p>
+<p>Lastly, we need two other imports to access MySQL from our program:</p>
+<ul>
+<li><code>&quot;github.com/go-sql-driver/mysql&quot;</code></li>
+<li><code> &quot;database/sql&quot;</code></li>
+</ul>
+<p>With these packages, we simply conenct to the database and start the application. If you&rsquo;re interested in learning more, read the <code>godocs</code> for these packages and take a look at some example applications.</p>
+<p>Let&rsquo;s dive into the application:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">app</span>() <span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">App</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">App</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Name</span>:  <span style="color:#e6db74">&#34;api-server&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Usage</span>: <span style="color:#e6db74">&#34;The API&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Commands</span>: []<span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Command</span>{
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">apiServerCmd</span>(),
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Again, using the <code>cli</code>package we can create an <code>App</code> that will have one command: <code>apiServerCmd()</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">apiServerCmd</span>() <span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Command</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Command</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Name</span>:  <span style="color:#e6db74">&#34;start&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Usage</span>: <span style="color:#e6db74">&#34;starts the API server&#34;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Flags</span>: []<span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Flag</span>{
+</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">StringFlag</span>{<span style="color:#a6e22e">Name</span>: <span style="color:#a6e22e">apiServerAddrFlagName</span>, <span style="color:#a6e22e">EnvVars</span>: []<span style="color:#66d9ef">string</span>{<span style="color:#e6db74">&#34;API_SERVER_ADDR&#34;</span>}},
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">Action</span>: <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">c</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">cli</span>.<span style="color:#a6e22e">Context</span>) <span style="color:#66d9ef">error</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">done</span> <span style="color:#f92672">:=</span> make(<span style="color:#66d9ef">chan</span> <span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Signal</span>, <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">signal</span>.<span style="color:#a6e22e">Notify</span>(<span style="color:#a6e22e">done</span>, <span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Interrupt</span>, <span style="color:#a6e22e">syscall</span>.<span style="color:#a6e22e">SIGINT</span>, <span style="color:#a6e22e">syscall</span>.<span style="color:#a6e22e">SIGTERM</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">stopper</span> <span style="color:#f92672">:=</span> make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">struct</span>{})
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>() {
+</span></span><span style="display:flex;"><span>                                <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">done</span>
+</span></span><span style="display:flex;"><span>                                close(<span style="color:#a6e22e">stopper</span>)
+</span></span><span style="display:flex;"><span>                        }()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">addr</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">c</span>.<span style="color:#a6e22e">String</span>(<span style="color:#a6e22e">apiServerAddrFlagName</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">server</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">NewAPIServer</span>(<span style="color:#a6e22e">addr</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">err</span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">server</span>.<span style="color:#a6e22e">Start</span>(<span style="color:#a6e22e">stopper</span>)
+</span></span><span style="display:flex;"><span>                },
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Again, more scaffolding to make our app production-ready. You can follow all of this scaffolding back to the handler.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">s</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">APIServer</span>) <span style="color:#a6e22e">defaultRoute</span>(<span style="color:#a6e22e">w</span> <span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">ResponseWriter</span>, <span style="color:#a6e22e">r</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">Request</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">w</span>.<span style="color:#a6e22e">WriteHeader</span>(<span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">StatusOK</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">Header</span>.<span style="color:#a6e22e">Get</span>(<span style="color:#e6db74">&#34;Content-type&#34;</span>) <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;application/x-www-form-urlencoded&#34;</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">ParseForm</span>()
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;\nrequest.PostForm::&#34;</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">value</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">PostForm</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Key:%s, Value:%s\n&#34;</span>, <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">value</span>[<span style="color:#ae81ff">0</span>])
+</span></span><span style="display:flex;"><span>                        <span style="color:#75715e">// NFC Key will be  the user and the Value will be a JSON object containging</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#75715e">// nfc_id and default notes</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">nfc_task</span> <span style="color:#a6e22e">Nfc_task</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">json</span>.<span style="color:#a6e22e">Unmarshal</span>([]byte(<span style="color:#a6e22e">value</span>[<span style="color:#ae81ff">0</span>]), <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">nfc_task</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Error json.Unmarshall: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;NFC_Id = %s, NFC_Desc = %s\n&#34;</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Nfc_Id</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Default_desc</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">sqlStatement</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">db</span>.<span style="color:#a6e22e">Prepare</span>(<span style="color:#e6db74">&#34;INSERT INTO nfc_task (nfc_id, owner, notes, date) VALUES (?, ?, ?, ?);&#34;</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#75715e">//
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">                                        fmt.Printf(&#34;error in db Prepare: %s\n&#34;, err)</span>
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">res</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">sqlStatement</span>.<span style="color:#a6e22e">Exec</span>(<span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Nfc_Id</span>, <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Default_desc</span>, <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Now</span>())
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;error in db Exec: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">rowCount</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">res</span>.<span style="color:#a6e22e">RowsAffected</span>()
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;error in db RowsAffected: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Inserted %d row(s) of data.\n&#34;</span>, <span style="color:#a6e22e">rowCount</span>)
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">w</span>.<span style="color:#a6e22e">WriteHeader</span>(<span style="color:#a6e22e">http</span>.<span style="color:#a6e22e">StatusUnsupportedMediaType</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">w</span>.<span style="color:#a6e22e">Write</span>([]byte(<span style="color:#e6db74">&#34;415 - Unsupported Media Type. Only JSON files are allowed&#34;</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">r</span>.<span style="color:#a6e22e">Header</span>.<span style="color:#a6e22e">Get</span>(<span style="color:#e6db74">&#34;Content-type&#34;</span>)))
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Out handler processes a <code>&quot;application/x-www-form-urlencoded&quot;</code>. The handler <code>ParseForm</code> and ranges through to get the key and value from the forms that is being sent from the iPhone <strong>POST</strong>. The key interestingly enough is whatever you&rsquo;d like to specify. And the value is the body of the NFC tag. So, I decided to make the key a user&rsquo;s name, and the value would be a JSON structure specifying the tag information, like the following:</p>
+<pre tabindex="0"><code>{
+&#34;nfc_id&#34;:&#34;1&#34;,
+&#34;desc&#34;: &#34;successfully changed the water filter&#34;
+}
+</code></pre><p>Keep in mind, that the golang datastructure names use tags which aren&rsquo;t the same names as the MySQL database table names:</p>
+<pre tabindex="0"><code>type Nfc_task struct {
+        Nfc_Id       string `json:&#34;id&#34;`
+        Default_desc string `json:&#34;desc&#34;`
+}
+</code></pre><p>We&rsquo;ll insert our values as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span> <span style="color:#a6e22e">sqlStatement</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">db</span>.<span style="color:#a6e22e">Prepare</span>(<span style="color:#e6db74">&#34;INSERT INTO nfc_task (nfc_id, owner, notes, date) VALUES (?, ?, ?, ?);&#34;</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#75715e">//
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">                                        fmt.Printf(&#34;error in db Prepare: %s\n&#34;, err)</span>
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">res</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">sqlStatement</span>.<span style="color:#a6e22e">Exec</span>(<span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Nfc_Id</span>, <span style="color:#a6e22e">key</span>, <span style="color:#a6e22e">nfc_task</span>.<span style="color:#a6e22e">Default_desc</span>, <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Now</span>())
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;error in db Exec: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span></code></pre></div><p>Again, there should be more error processing, validation of <strong>POST</strong> data, and appropriate response codes back to the app on error or success, but given that the app is shoot-fire-forget, and this is a <strong>complete and utter hack</strong> it is what it is!</p>
+<h3 id="grafana-integration">Grafana Integration</h3>
+<p>Our grafana integration will require that we add a plugin. Grafana doesn&rsquo;t support the needed <code>datatable</code> panel out of the box. In order to use it, we need to add it from the command line. Here I am assuming you have a Grafana instance (hopefully in a docker compose service container!).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>$grafana-cli plugins install datatable
+</span></span></code></pre></div><p>Create a new Dashboard, add a panel and then make the visualizastion <code>datatable</code>. Now we need to configure the panel&rsquo;s data source. Here again, we&rsquo;re going to assume you&rsquo;ve already added the MySQL data source to Grafana. If not, plenty of guides online to do that.  We modify our panel&rsquo;s datasource by adding a query and formatting as <code>Table</code>.  We&rsquo;ll have to panels. One showing tasking, and one showing all of our defined tags.</p>
+<p>Here&rsquo;s the query for the Tasking panel:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">select</span> nfc_tag.tag_name <span style="color:#66d9ef">as</span> tag,
+</span></span><span style="display:flex;"><span>	nfc_task.<span style="color:#66d9ef">owner</span>,
+</span></span><span style="display:flex;"><span>	nfc_task.notes,
+</span></span><span style="display:flex;"><span>	nfc_task.date
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">FROM</span> nfc_tag <span style="color:#66d9ef">inner</span> <span style="color:#66d9ef">join</span>
+</span></span><span style="display:flex;"><span>		nfc_task <span style="color:#66d9ef">on</span> nfc_tag.id <span style="color:#f92672">=</span> nfc_task.nfc_id
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">order</span> <span style="color:#66d9ef">by</span> date 
+</span></span></code></pre></div><p>And here&rsquo;s the rendering of the Task Table once the query&rsquo;s loaded:</p>
+<p><img src="/images/last_task.png" alt="task table"></p>
+<p>And the Tags Table:</p>
+<p><img src="/images/tags.jpg" alt="tags"></p>
+<h3 id="iphone-setup">iPhone Setup</h3>
+<p>Setting up the iPhone is quite simple. Download the <strong>Simply NFC</strong> app from the app store. Although there are serveral apps that you can use to read and write NFC tags, this app lets us send REST API requests thereby allowing us to send data to a server of our choosing.  The app also lets us write NFC tags with different record formats. For our applications, we&rsquo;ll simply write a text record containing a JSON string.</p>
+<p><img src="/images/nfc_api.png" alt="IMG_09798C41145E-1"></p>
+<p>Notice we can toggle sending the API with the button at the top of the screen. The endpoint is a URL of our server. And for HTTP Method, I chose to send a POST. Lastly, the Content Parameter Name is the key in the Form Post. I set this to the user who&rsquo;s sending the POST request. And the value will be the contents of the JSON string in the tag. This way, if multiple users each specify their name, we can easily distiguish between users posting tasks to our server. The interface for reading and writing tags is very straight-forward so I won&rsquo;t belabor the point here.</p>
+<h3 id="mysql-migration-with--dbmate">MySQL Migration with  dbmate</h3>
+<p>Lastly, we need to discuss how we prepare the database for our application. Aftert we stand up the database, we&rsquo;ll need to create roles, tables, accesses, and load default values into tables to initialize our application. Instead of writing a script, or worse still, doing it by hand, we can use a nice tool that automates the creation (and rollback) of database entities. Enter <a href="https://github.com/amacneil/dbmate">dbmate</a>. Dbmate is a database migration tool, to keep your database schema in sync across multiple developers and your production servers.</p>
+<p>It is a standalone command line tool, which can be used with Go, Node.js, Python, Ruby, PHP, or any other language or framework you are using to write database-backed applications. This is especially helpful if you are writing many services in different languages, and want to maintain some sanity with consistent development tools.</p>
+<p>We can install it using brew. Or you can run it out of a Docekr container. I think using it locally is the best bet.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>$brew install dbmate
+</span></span></code></pre></div><p>Here are some of the commands available</p>
+<pre tabindex="0"><code>dbmate --help    # print usage help
+dbmate new       # generate a new migration file
+dbmate up        # create the database (if it does not already exist) and run any pending migrations
+dbmate create    # create the database
+dbmate drop      # drop the database
+dbmate migrate   # run any pending migrations
+dbmate rollback  # roll back the most recent migration
+dbmate down      # alias for rollback
+dbmate status    # show the status of all migrations (supports --exit-code and --quiet)
+dbmate dump      # write the database schema.sql file
+dbmate wait      # wait for the database server to become available
+</code></pre><p>Unless we specify a URL for the database connection string, <code>dbmate</code> assumes the environment variable <code>DATABASE_URL</code> is set. The URL should fully specify the database connection and look like:</p>
+<p><code>protocol://username:password@host:port/database_name?options</code></p>
+<p>So, with this tool, we can create our database, tables, etc. Good luck! Go Task!</p>
+<h3></h3>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/nfc/">Nfc</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/code/">Code</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

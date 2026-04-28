@@ -1,0 +1,492 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Exercism - Get your Code Deamons Out! Heal Your Body! &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Exercism - Get your Code Deamons Out! Heal Your Body! - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Exercism - Get your Code Deamons Out! Heal Your Body!">
+    <meta itemprop="description" content="Exercism - Get your Code Deamons Out! Heal Your Body! - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Exercism - Get your Code Deamons Out! Heal Your Body!">
+    <meta property="og:description" content="Exercism - Get your Code Deamons Out! Heal Your Body! - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/deamon.jpg">
+    <meta property="og:url" content="https://cyberspy.io/code/exercism/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/code/exercism/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/code/exercism/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/code/exercism/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/code/exercism/">
+    <i class="fas fa-fw fa-code"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/code/exercism/">
+            <img src="/images/deamon.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/code/exercism/">
+            Exercism - Get your Code Deamons Out! Heal Your Body!
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-02-28</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h2 id="exercism">Exercis(m)</h2>
+<p>The best way to keep the mind, body, and soul sharp is to <strong>exercise</strong>! No better way to learn new programming paradigms than following this same precept when learning new concepts in an unfamiliar programming language. There are several sites online that afford noobs practice problems - <a href="https://www.hackerrank.com">Hackerrank</a>, <a href="https://www.kaggle.com">kaggle</a> to name a few. But one that I recently  came across, <a href="http://exercism.io">exercism.io</a>, aims to provide not just programming exercises, but a community of folks committed to commenting and sharing both code and criticism on implementations to problem sets across many languages.</p>
+<p>As an example, I&rsquo;ve been addicted to solving <strong>OCaml</strong> problems this week allowing me to better understand many of the less-subtle aspects of the language in a more practical context - not just the two-line pathological examples found in trivial introductory documentation that typcially accompanies language reference materials.</p>
+<p>Take a look at the problem that I tackled last night - on the surface it&rsquo;s pretty straight forward, but making the problem set more interesting, each one comes complete with a test unit that typically contains quirky test-cases which you&rsquo;re not expecting.</p>
+<p>In this challenge, the problem is a simple checksum for things like credit cards and social security cards complying to the <a href="https://en.wikipedia.org/wiki/Luhn_algorithm">Luhn</a> standard.</p>
+<p>Here&rsquo;s my implementation below:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">open</span> <span style="color:#a6e22e">Core</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">(* Returns true if the input is a valid Luhn string *)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> valid_digits card <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span>        String.to_list card
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|&gt;</span> List.for_all <span style="color:#f92672">~</span>f<span style="color:#f92672">:(</span><span style="color:#66d9ef">fun</span> c <span style="color:#f92672">-&gt;</span> Char.is_digit c <span style="color:#f92672">||</span> Char.is_whitespace c<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> valid_length card <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>        List.length card <span style="color:#f92672">&gt;</span> 1  
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> double_adj d <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">let</span> dd <span style="color:#f92672">=</span> d <span style="color:#f92672">*</span> 2 <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">match</span> dd <span style="color:#f92672">&gt;</span>  9 <span style="color:#66d9ef">with</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> true <span style="color:#f92672">-&gt;</span> dd <span style="color:#f92672">-</span> 9
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> <span style="color:#f92672">_</span> <span style="color:#f92672">-&gt;</span> dd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> flip_over_two <span style="color:#f92672">(</span>l<span style="color:#f92672">:</span><span style="color:#66d9ef">int</span> <span style="color:#66d9ef">list</span><span style="color:#f92672">):</span> <span style="color:#f92672">(</span><span style="color:#66d9ef">int</span> <span style="color:#66d9ef">list</span><span style="color:#f92672">)</span> <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">match</span> <span style="color:#f92672">(</span>List.length l <span style="color:#f92672">&gt;</span> 2<span style="color:#f92672">)</span> <span style="color:#66d9ef">with</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> true <span style="color:#f92672">-&gt;</span> List.rev l
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> false <span style="color:#f92672">-&gt;</span> l
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> valid <span style="color:#f92672">(</span>card<span style="color:#f92672">:</span><span style="color:#66d9ef">string</span><span style="color:#f92672">):</span> <span style="color:#66d9ef">bool</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">match</span> valid_digits card <span style="color:#66d9ef">with</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> false <span style="color:#f92672">-&gt;</span> false
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> true <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">let</span> digits <span style="color:#f92672">=</span> String.strip <span style="color:#f92672">~</span>drop<span style="color:#f92672">:</span>Char.is_whitespace card
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|&gt;</span> String.filter <span style="color:#f92672">~</span>f<span style="color:#f92672">:</span>Char.is_digit
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|&gt;</span> String.to_list
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|&gt;</span> List.map <span style="color:#f92672">~</span>f<span style="color:#f92672">:(</span><span style="color:#66d9ef">fun</span> c <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span>int_of_char c<span style="color:#f92672">)</span> <span style="color:#f92672">-</span> <span style="color:#f92672">(</span>int_of_char <span style="color:#e6db74">&#39;0&#39;</span><span style="color:#f92672">))</span> 
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|&gt;</span> flip_over_two <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">match</span> valid_length digits <span style="color:#66d9ef">with</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> false <span style="color:#f92672">-&gt;</span> false
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">|</span> true <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">let</span> <span style="color:#f92672">(</span>dd<span style="color:#f92672">,</span> <span style="color:#f92672">_)</span> <span style="color:#f92672">=</span> List.fold_right digits <span style="color:#f92672">~</span>init<span style="color:#f92672">:(</span>[]<span style="color:#f92672">,</span>0<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>f<span style="color:#f92672">:(</span><span style="color:#66d9ef">fun</span> d <span style="color:#f92672">(</span>a<span style="color:#f92672">,</span>i<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">match</span> <span style="color:#f92672">(</span>i <span style="color:#f92672">mod</span> 2<span style="color:#f92672">)</span> <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">with</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">|</span> true <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span>d<span style="color:#f92672">::</span>a<span style="color:#f92672">,</span>i<span style="color:#f92672">+</span>1<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">|</span> false <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span>double_adj<span style="color:#f92672">(</span>d<span style="color:#f92672">)::</span>a<span style="color:#f92672">,</span>i<span style="color:#f92672">+</span>1<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">)</span> <span style="color:#66d9ef">in</span> 
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">let</span> sum <span style="color:#f92672">=</span> List.fold_right dd <span style="color:#f92672">~</span>init<span style="color:#f92672">:</span>0 <span style="color:#f92672">~</span>f<span style="color:#f92672">:(</span><span style="color:#66d9ef">fun</span> d a <span style="color:#f92672">-&gt;</span> d <span style="color:#f92672">+</span>a <span style="color:#f92672">)</span> <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span>                sum <span style="color:#f92672">mod</span> 10 <span style="color:#f92672">=</span> 0
+</span></span></code></pre></div><p>Take a look at the test cases. The site uses <a href="http://ounit.forge.ocamlcore.org/api-ounit/OUnit2.html">OUnit2</a> testing feature and each problem comes with a <code>makefile</code> and associated test harness.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#75715e">(* Test/exercise version: &#34;1.1.0&#34; *)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">open</span> <span style="color:#a6e22e">Core</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">open</span> <span style="color:#a6e22e">OUnit2</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">open</span> <span style="color:#a6e22e">Luhn</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> assert_valid expected input <span style="color:#f92672">_</span>test_ctxt <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span>  assert_equal <span style="color:#f92672">~</span>printer<span style="color:#f92672">:</span>Bool.to_string expected <span style="color:#f92672">(</span>valid input<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> tests <span style="color:#f92672">=</span> <span style="color:#f92672">[</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;single digit strings can not be valid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;1&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;a single zero is invalid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;0&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;a simple valid SIN that remains valid if reversed&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid true <span style="color:#e6db74">&#34;059&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;a simple valid SIN that becomes invalid if reversed&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid true <span style="color:#e6db74">&#34;59&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;a valid Canadian SIN&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid true <span style="color:#e6db74">&#34;055 444 285&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;invalid Canadian SIN&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;055 444 286&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;invalid credit card&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;8273 1232 7352 0569&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;valid strings with a non-digit included become invalid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;055a 444 285&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;valid strings with punctuation included become invalid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;055-444-285&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;valid strings with symbols included become invalid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34;055</span><span style="color:#ae81ff">\194\163</span><span style="color:#e6db74"> 444$ 285&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;single zero with space is invalid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid false <span style="color:#e6db74">&#34; 0&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;more than a single zero is valid&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid true <span style="color:#e6db74">&#34;0000 0&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;input digit 9 is correctly converted to output digit 9&#34;</span> <span style="color:#f92672">&gt;::</span>
+</span></span><span style="display:flex;"><span>    assert_valid true <span style="color:#e6db74">&#34;091&#34;</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> () <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  run_test_tt_main <span style="color:#f92672">(</span><span style="color:#e6db74">&#34;luhn tests&#34;</span> <span style="color:#f92672">&gt;:::</span> tests<span style="color:#f92672">)</span>
+</span></span></code></pre></div><p>Not only does the testing framework make for a more challenging problem, it makes for a more disciplined development process. Perusing the test cases prior to writing the solution affords better decision making for algorithms and data representations.</p>
+<p>I&rsquo;ve written nearly two-dozen solutions and have found the site both enjoyable and engaging! Regardless of the language that interests you, I highly recommend taking a crack at the challenge problems - you&rsquo;ll be better for having put in the time!</p>
+<p>&ndash; rob</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/functional/">Functional</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/self-help/">Self-Help</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

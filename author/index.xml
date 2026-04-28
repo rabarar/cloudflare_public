@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Author on CyberSpy</title>
+    <link>https://cyberspy.io/author/</link>
+    <description>Recent content in Author on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 29 Dec 2025 09:00:00 +0000</lastBuildDate>
+    <atom:link href="https://cyberspy.io/author/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rob Baruch</title>
+      <link>https://cyberspy.io/author/rob-baruch/</link>
+      <pubDate>Mon, 29 Dec 2025 09:00:00 +0000</pubDate>
+      <guid>https://cyberspy.io/author/rob-baruch/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Robert Baruch</title>
+      <link>https://cyberspy.io/author/robert-baruch/</link>
+      <pubDate>Wed, 07 Nov 2018 11:00:19 -0500</pubDate>
+      <guid>https://cyberspy.io/author/robert-baruch/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rob</title>
+      <link>https://cyberspy.io/author/rob/</link>
+      <pubDate>Sat, 02 Dec 2017 10:36:00 -0500</pubDate>
+      <guid>https://cyberspy.io/author/rob/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

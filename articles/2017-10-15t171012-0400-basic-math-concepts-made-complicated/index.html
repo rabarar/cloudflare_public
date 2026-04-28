@@ -1,0 +1,472 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.90.1" />
+    <title>
+        
+           
+               Basic Math Concepts made Complicated Quickly &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Basic Math Concepts made Complicated Quickly - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Basic Math Concepts made Complicated Quickly">
+    <meta itemprop="description" content="Basic Math Concepts made Complicated Quickly - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Basic Math Concepts made Complicated Quickly">
+    <meta property="og:description" content="Basic Math Concepts made Complicated Quickly - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-10-15t171012-0400-basic-math-concepts-made-complicated/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-10-15t171012-0400-basic-math-concepts-made-complicated/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-10-15t171012-0400-basic-math-concepts-made-complicated/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-10-15t171012-0400-basic-math-concepts-made-complicated/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-10-15t171012-0400-basic-math-concepts-made-complicated/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-10-15t171012-0400-basic-math-concepts-made-complicated/">
+            Basic Math Concepts made Complicated Quickly
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-10-15</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/math/">math</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h1 id="fibonacci---whats-in-a-name">Fibonacci - What&rsquo;s in a Name&hellip;</h1>
+<h3 id="the-man-the-myth">The man, the myth</h3>
+<p><a href="https://en.wikipedia.org/wiki/Fibonacci">Leonardo Fibonacci</a> was a mathematician who
+lived in the middle ages and was held in high esteem for his prowess as a talented
+mathematician. Best known for his <a href="https://en.wikipedia.org/wiki/Fibonacci_number">Fibonacci Sequence</a> which
+seemingly is simple to define, yet it&rsquo;s limit point (of the ratio of the last two elements of the sequence)
+(also known as the Greek letter Phi). The mysticism around the Golden ratio abounds due to its correlation with many
+natural element - both living things as well as dynamic processes.</p>
+<h3 id="the-sequence-is-easy-as-one-one-two--okay-not-one-two-three">The Sequence is easy as one, one, two, &hellip; (okay, not one, two, three!)</h3>
+<p>So, you may already know that the sequence is defined using a recursive relationship. We define the first fibonacci
+number in the sequence, $F_1 = 1$, and the second fibonacci number in the sequence, $F_2 = 1$. From there, we can generate
+the subsequent numbers in the sequence using the recursive formula:</p>
+<p><em>$$ F_n = F_{n-1} + F_{n-2} $$</em></p>
+<p>And we can define  $ \Phi $ as the limit of the ratio of the two last terms in the sequence.</p>
+<p>$$\Phi = \lim\limits_{x \to \infty} \frac{F_{n-1}}{F_{n-2}}$$</p>
+<p>So, the question becomes, how do we evaluate the limit and compute the value for $\Phi$?
+A quick numerical investigation reveals an <strong>approximation</strong> for $\Phi$.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fib</span>(n):
+  <span style="color:#66d9ef">if</span> n <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">2</span>:
+      <span style="color:#66d9ef">return</span> fib(n<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>) <span style="color:#f92672">+</span> fib(n<span style="color:#f92672">-</span><span style="color:#ae81ff">2</span>)
+  <span style="color:#66d9ef">elif</span> n <span style="color:#f92672">==</span> <span style="color:#ae81ff">2</span>:
+      <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
+  <span style="color:#66d9ef">elif</span> n <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span>:
+      <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
+
+<span style="color:#66d9ef">def</span> <span style="color:#a6e22e">phi</span>(n):
+    <span style="color:#66d9ef">if</span> n <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">2</span>:
+        <span style="color:#66d9ef">return</span> fib(n<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>)<span style="color:#f92672">/</span>fib(n<span style="color:#f92672">-</span><span style="color:#ae81ff">2</span>)
+    <span style="color:#66d9ef">else</span>:
+        <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
+
+</code></pre></div><p>If we were to call <code>phi(25)</code> for example, we could approximate $\Phi$ to 1.618033988205325. Not a bad approximation, but what
+if we wanted to compute an algebraic answer for $\Phi$? Here&rsquo;s where thinking like a mathematician comes in.</p>
+<p>We need to reason about what $\Phi$ actually is, and then we can construct an equation that we can solve for $\Phi$.</p>
+<p>Let&rsquo;s see if we can reason our way through a solution. We know that $\Phi$ is the ratio, but how can we describe the terms of the last two
+elements of the sequence? It seems counter-intuitive to &ldquo;find&rdquo; the last two elements of the infinite sequence.
+But, we can &ldquo;describe&rdquo; them without knowing what the infinitely last two elements are (which would be impossible to do).</p>
+<p>Suppose we know that the first element in the sequence is length 1. And let&rsquo;s use $x$ for the length of the second element.</p>
+<p>We can use these two pieces to construct an equation. It turns out that we can make three terms from this information:</p>
+<ul>
+<li>$F_1 = 1$</li>
+<li>$F_2 = x$</li>
+<li>$F_3 = x + 1$</li>
+</ul>
+<p>From this we can create two ratios and we know that they must be equal, as they are both $\Phi$ .</p>
+<p>$$\frac{F_3}{F_2} = \Phi = \frac{F_2}{F_1}$$</p>
+<p>Or, said another way,</p>
+<p>$$\frac{x}{1} = \frac{x+1}{x}$$</p>
+<p>This is a simple quadratic equation - which we can solve for $x$ using the <a href="https://en.wikipedia.org/wiki/Quadratic_formula">quadratic formula</a>.</p>
+<p>$$x^2-x-1=0$$</p>
+<p>$$x = \frac{1 + \sqrt{5}}{2}$$
+$$and$$
+$$x = \frac{1 - \sqrt{5}}{2}$$</p>
+<p>But since we are looking for lengths, we select the positive one. And that&rsquo;s how you algebraically calculate $\Phi$.</p>
+<p>Before we leave the topic, let&rsquo;s go back to our python code and look at our fibonacci function. We defined this function recursively,
+meaning that the time required to compute large values of $n$ grows as $n$ grows large. Wouldn&rsquo;t it be nice to compute the $nth$ value
+of the sequence in $O(1)$ time? Before we do that, let&rsquo;s show an implementation of our <code>fib</code> function that is better, but still not $O(1)$.</p>
+<p>Instead of recursion, we use iteration.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fib</span>(m):
+        p<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+        n<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+        <span style="color:#66d9ef">if</span> m <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">2</span>:
+                <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">1</span>
+        <span style="color:#66d9ef">else</span>:
+            <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(m<span style="color:#f92672">-</span><span style="color:#ae81ff">2</span>):
+                    old_n <span style="color:#f92672">=</span> n
+                    n <span style="color:#f92672">=</span> n <span style="color:#f92672">+</span> p
+                    p <span style="color:#f92672">=</span> old_n
+            <span style="color:#66d9ef">return</span> n
+</code></pre></div><p>Using our calculated value of $\Phi$, we can derive (left as an exercise for the reader) a closed-formula for the $nth$ number in the sequence
+using the following formula:</p>
+<p>$$F(n) = \frac{\Phi^n-(-\Phi^{-n})}{\sqrt{5}}$$</p>
+<p>We can rewrite our python code accordingly:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">import</span> math
+
+PHI <span style="color:#f92672">=</span> (<span style="color:#ae81ff">1.0</span> <span style="color:#f92672">+</span> math<span style="color:#f92672">.</span>sqrt(<span style="color:#ae81ff">5</span>))<span style="color:#f92672">/</span><span style="color:#ae81ff">2.0</span>
+
+<span style="color:#66d9ef">def</span> <span style="color:#a6e22e">fib</span>(n):
+    <span style="color:#66d9ef">return</span> int((math<span style="color:#f92672">.</span>pow(PHI,n) <span style="color:#f92672">-</span> math<span style="color:#f92672">.</span>pow(<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span><span style="color:#f92672">*</span>PHI, <span style="color:#f92672">-</span>n))<span style="color:#f92672">/</span>math<span style="color:#f92672">.</span>sqrt(<span style="color:#ae81ff">5</span>))
+
+</code></pre></div><p>Using this implementation to numerically compute $\Phi$ is far more efficent. Calling our <code>phi(n)</code> function for 1000 is instantaneous.
+Try calculating $\Phi$ using the recursive function with the same value of $n$. Be prepared to wait around&hellip; for a long&hellip; long&hellip; time!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/fibonacci/">fibonacci</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/math/">math</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">programming</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/esp32-on-osx/">Program the Esp32 with ESP-IDF on Mac OS X</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/gqrx-usrp-dsd/">Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+    
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

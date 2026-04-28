@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>OpenGL on CyberSpy</title>
+    <link>https://cyberspy.io/tags/opengl/</link>
+    <description>Recent content in OpenGL on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 13 Mar 2018 14:41:15 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/opengl/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>OCaml OpenGL - Get into Gear!</title>
+      <link>https://cyberspy.io/articles/ocamlopengl/</link>
+      <pubDate>Tue, 13 Mar 2018 14:41:15 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/ocamlopengl/</guid>
+      <description>&lt;h2 id=&#34;ocaml-and-opengl---getting-our-functional-programming-into-gear&#34;&gt;OCaml and OpenGL - Getting our Functional Programming into Gear!&lt;/h2&gt;&#xA;&lt;p&gt;In my blog post for this day, I thought I&amp;rsquo;d take a look at the OCaml OpenGL library, &lt;a href=&#34;https://opam.ocaml.org/packages/lablgl/lablgl.1.05/&#34;&gt;lablgl&lt;/a&gt;. If you&amp;rsquo;re not already familair with openGL, I strongly suggest that you take a look at one of the tutorials available online. One that I found to be very informative; although written in &lt;strong&gt;c++&lt;/strong&gt;, is &lt;a href=&#34;http://www.opengl-tutorial.org&#34;&gt;opengl-tutorial&lt;/a&gt;. Nonetheless, in this post, we&amp;rsquo;ll look at some simple, and not so simple examples written in OCaml. But before we can do that, we need to install the requisite &lt;strong&gt;opam&lt;/strong&gt; dependencies. To install &lt;code&gt;lablgl&lt;/code&gt;, simply:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

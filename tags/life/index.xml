@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Life on CyberSpy</title>
+    <link>https://cyberspy.io/tags/life/</link>
+    <description>Recent content in Life on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 03 Nov 2017 22:05:38 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/life/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Conway&#39;s Game of Life</title>
+      <link>https://cyberspy.io/articles/2017-11-03t220538-0400--conways-game-of-life/</link>
+      <pubDate>Fri, 03 Nov 2017 22:05:38 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-11-03t220538-0400--conways-game-of-life/</guid>
+      <description>&lt;h2 id=&#34;conways-game-of-life&#34;&gt;Conway&amp;rsquo;s Game of Life&lt;/h2&gt;&#xA;&lt;p&gt;In 1970, British mathematician &lt;a href=&#34;https://en.wikipedia.org/wiki/John_Horton_Conway&#34;&gt;John Horton Conway&lt;/a&gt; invented&#xA;a &lt;a href=&#34;https://en.wikipedia.org/wiki/Cellular_automaton&#34;&gt;cellular automaton&lt;/a&gt; called &lt;strong&gt;The Game of Life&lt;/strong&gt;. This simple game is&#xA;governed by its initial cellular state and four simple rules:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Any live cell with fewer than two live neighbors dies, as if caused by underpopulation.&lt;/li&gt;&#xA;&lt;li&gt;Any live cell with two or three live neighbors lives on to the next generation.&lt;/li&gt;&#xA;&lt;li&gt;Any live cell with more than three live neighbors dies, as if by overpopulation.&lt;/li&gt;&#xA;&lt;li&gt;Any dead cell with exactly three live neighbors becomes a live cell, as if by reproduction.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The rules are applied to all the cells in the grid, starting with the initial grid populated with the starting &lt;strong&gt;live&lt;/strong&gt;&#xA;cells. After many iterations, the grid comes to an end-state which can be unexpected given the initial seed state.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sdr on CyberSpy</title>
+    <link>https://cyberspy.io/tags/sdr/</link>
+    <description>Recent content in Sdr on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 19 Dec 2018 09:29:38 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/sdr/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind</title>
+      <link>https://cyberspy.io/articles/gqrx-usrp-dsd/</link>
+      <pubDate>Wed, 19 Dec 2018 09:29:38 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/gqrx-usrp-dsd/</guid>
+      <description>&lt;h2 id=&#34;the-problem-homebrew-formula-is-a-rotten-brew&#34;&gt;The Problem: Homebrew formula is a rotten Brew!&lt;/h2&gt;&#xA;&lt;p&gt;Over the last few years, using the &lt;a href=&#34;http://gqrx.dk&#34;&gt;gqrx&lt;/a&gt; package was as simple as using &lt;a href=&#34;https://brew.sh&#34;&gt;homebrew&lt;/a&gt;. However, over late, the keepers of the &lt;a href=&#34;https://github.com/Homebrew/homebrew-cask/blob/master/Casks/gqrx.rb&#34;&gt;brew formula&lt;/a&gt; hasn&amp;rsquo;t maintained the build with the most recent &lt;a href=&#34;https://osmocom.org/projects/gr-osmosdr/wiki&#34;&gt;gr-osmosdr&lt;/a&gt; and &lt;a href=&#34;http://files.ettus.com/manual/page_identification.html&#34;&gt;Ettus Research UHD Library&lt;/a&gt;. So rather than depend on the brew formula, go grab the source and build your own version guaranteed to be up-to-date &amp;ndash; and working on your USRP device!&lt;/p&gt;&#xA;&lt;h2 id=&#34;grab-the-source&#34;&gt;Grab the source&lt;/h2&gt;&#xA;&lt;p&gt;So, the latest source (as of this writing 2.11.5) is &lt;a href=&#34;https://github.com/csete/gqrx/releases/download/v2.11.5/gqrx-sdr-2.11.5-src.tar.xz&#34;&gt;available&lt;/a&gt; on the gqrx download section of their website.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

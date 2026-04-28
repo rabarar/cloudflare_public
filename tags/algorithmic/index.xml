@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title> algorithmic on CyberSpy</title>
+    <link>https://cyberspy.io/tags/algorithmic/</link>
+    <description>Recent content in  algorithmic on CyberSpy</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 19 Oct 2017 09:37:23 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/algorithmic/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Generating Music with Formal Grammars</title>
+      <link>https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/</link>
+      <pubDate>Thu, 19 Oct 2017 09:37:23 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/</guid>
+      <description>What&amp;rsquo;s your Grammar Know about Music? Well, not your Grandma, but grammar, a field of computer science that formalizes language theory. For those unfamiliar with the topic, it&amp;rsquo;s a bit similar to the grammar lessons that tortured you in grade school, except with a twist of math!
+Why do we care about grammars when we are contemplating generating music algorithmically? It turns out using a special type of generative grammar known as an L-system is a great way to programmatically create our compositions.</description>
+    </item>
+  </channel>
+</rss>

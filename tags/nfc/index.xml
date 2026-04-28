@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nfc on CyberSpy</title>
+    <link>https://cyberspy.io/tags/nfc/</link>
+    <description>Recent content in Nfc on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 05 Dec 2021 12:26:21 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/nfc/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>NFC Tagboard - Using NFC Tags, Grafana, and Docker</title>
+      <link>https://cyberspy.io/articles/nfctag/</link>
+      <pubDate>Sun, 05 Dec 2021 12:26:21 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/nfctag/</guid>
+      <description>&lt;h2 id=&#34;nfc-tags---tracking--tasks-last-completed&#34;&gt;NFC Tags - Tracking  tasks last completed&lt;/h2&gt;&#xA;&lt;p&gt;Trying to track when you last completed a long-dated task can be challenging. Writing them on a calendar makes for difficult searching. Heavy apps are overkill. So what&amp;rsquo;s a person to do? A simple soltution - use NFC tags which are pre-loaded with custom JSON, drop a little golang server, and Docker persistance with MySQL, along with a Grafana UI to easily manage tracking of tasks.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

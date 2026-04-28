@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Education on CyberSpy</title>
+    <link>https://cyberspy.io/tags/education/</link>
+    <description>Recent content in Education on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 15 Oct 2017 15:51:42 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/education/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Teaching Python to Beginners.</title>
+      <link>https://cyberspy.io/articles/sat-oct-14-191245-edt-2017--teaching-python-to-beginners./</link>
+      <pubDate>Sun, 15 Oct 2017 15:51:42 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/sat-oct-14-191245-edt-2017--teaching-python-to-beginners./</guid>
+      <description>&lt;h2 id=&#34;teaching-python-to-a-total-noob&#34;&gt;Teaching Python to a total noob&lt;/h2&gt;&#xA;&lt;h3 id=&#34;how-hard-can-it-be&#34;&gt;How hard can it be!&lt;/h3&gt;&#xA;&lt;p&gt;Recently, I had the pleasure of becoming a tutor for someone needing to learn how to&#xA;program for the very first time. Having been a programmer for over four decades (OAF), I&#xA;was quickly reminded of how much accumulated knowledge we who are in the know take for&#xA;granted. Although my knowledge of computer science, and programming languages in general is&#xA;extensive, I used the occasion to revisit aspects of the python language that are less obvious to a&#xA;novice.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

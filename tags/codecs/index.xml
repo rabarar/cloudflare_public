@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Codecs on CyberSpy</title>
+    <link>https://cyberspy.io/tags/codecs/</link>
+    <description>Recent content in Codecs on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 10 Nov 2023 09:00:00 +0000</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/codecs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Liquid Soap better than dirty Ice (DarkIce)</title>
+      <link>https://cyberspy.io/articles/liquidsoap/</link>
+      <pubDate>Fri, 10 Nov 2023 09:00:00 +0000</pubDate>
+      <guid>https://cyberspy.io/articles/liquidsoap/</guid>
+      <description>&lt;h2 id=&#34;darkice-bugs-are-enough-time-to-soap-up&#34;&gt;DarkIce bugs are Enough! Time to Soap Up&lt;/h2&gt;&#xA;&lt;p&gt;So, over the years, I&amp;rsquo;ve maintained a &lt;code&gt;DarkIce&lt;/code&gt; stream for &lt;code&gt;Icecast2&lt;/code&gt; audio server. Mostly, I do this for DMR radio that I want to stream from my &lt;em&gt;Anytone 878&lt;/em&gt; handset. The challenge is the code is not maintained and is buggy. Configuration is less than desirable as well. So after finally deciding enough was enough (one can only restart a failed daemon so many times), I bit the bullet and went on the hunt for alternatives.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

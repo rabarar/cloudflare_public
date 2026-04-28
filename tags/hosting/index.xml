@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hosting on CyberSpy</title>
+    <link>https://cyberspy.io/tags/hosting/</link>
+    <description>Recent content in Hosting on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 07 Nov 2018 11:00:19 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/hosting/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ramnode</title>
+      <link>https://cyberspy.io/articles/ramnode/</link>
+      <pubDate>Wed, 07 Nov 2018 11:00:19 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/ramnode/</guid>
+      <description>&lt;h1 id=&#34;drowning-in-the-digital-ocean&#34;&gt;Drowning in the Digital Ocean&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Not all services are created equal - you get what you pay for.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;I got tired of paying &lt;strong&gt;Digital Ocean&lt;/strong&gt; for a crappy service so I decided to hunt around for a no-frills service that give me a basic instance worthy of hosting a simple blog. Enter &lt;a href=&#34;https://ramnode.com&#34;&gt;&lt;em&gt;ramnode&lt;/em&gt;&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;ramnode&#34;&gt;Ramnode&lt;/h2&gt;&#xA;&lt;p&gt;Ramnode is a basic service that quickly affords the addition of new VPS (virtual private servers) at a whopping $3/month per server. At such a cheap price, I&amp;rsquo;m giddy to add as many as I can think of!!!&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

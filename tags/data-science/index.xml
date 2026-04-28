@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Data-Science on CyberSpy</title>
+    <link>https://cyberspy.io/tags/data-science/</link>
+    <description>Recent content in Data-Science on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 07 Nov 2017 15:36:43 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/data-science/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Do the Numpy</title>
+      <link>https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/</link>
+      <pubDate>Tue, 07 Nov 2017 15:36:43 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/</guid>
+      <description>&lt;h3 id=&#34;do-the-numpy-dance-is-your-chance-to-do-the-nump&#34;&gt;Do the Numpy Dance, Is your Chance to do the Nump!&lt;/h3&gt;&#xA;&lt;p&gt;Sir Numpy says:&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;The Numpy Dance is your chance to do the nump&#xA;Do the Numpy Nump, come on and do the Numpty Nump&#xA;Do the Numpy Nump, just watch me do the Numpty Nump&#xA;Do ya know what I&amp;rsquo;m doin&amp;rsquo;, doin&amp;rsquo; the Numpty Nump&#xA;Do the Numpy Nump, do the Numpty Nump&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h3 id=&#34;start-at-the-beginning-numpy&#34;&gt;Start at the beginning: &lt;a href=&#34;http://www.numpy.org&#34;&gt;&lt;em&gt;&lt;code&gt;NumPy&lt;/code&gt;&lt;/em&gt;&lt;/a&gt;&lt;/h3&gt;&#xA;&lt;p&gt;The first library that we will investigate is &lt;code&gt;numpy&lt;/code&gt;. Simply put, &lt;code&gt;numpy&lt;/code&gt; allows us to represent&#xA;mathematical objects like arrays and matricies of different datatypes and performs operations on those objects thereby&#xA;easing the burden of writing the tedious code within your applications to do the mundane representations and operations.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Data Science with Python: Let there be Light</title>
+      <link>https://cyberspy.io/articles/2017-11-05t174804-0500--data-science-with-python---start-here/</link>
+      <pubDate>Sun, 05 Nov 2017 17:48:04 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/2017-11-05t174804-0500--data-science-with-python---start-here/</guid>
+      <description>&lt;h2 id=&#34;data-science---clueless-no-prob-we-got-you-dude&#34;&gt;Data-Science - Clueless? No prob. We got you dude.&lt;/h2&gt;&#xA;&lt;p&gt;So you&amp;rsquo;ve likely heard all the hype about &lt;em&gt;&amp;ldquo;data-science&amp;rdquo;&lt;/em&gt; - and if you&amp;rsquo;re not among the cool kids, it might&#xA;be a wee-bit overwhelming to you. Where to even start? What does it all mean? How do you even begin to understand what you&#xA;need to know to begin learning more and making progress in the field.&lt;/p&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s start off with a few definitions:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

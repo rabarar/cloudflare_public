@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Categories on CyberSpy</title>
+    <link>https://cyberspy.io/categories/</link>
+    <description>Recent content in Categories on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 29 Dec 2025 09:00:00 +0000</lastBuildDate>
+    <atom:link href="https://cyberspy.io/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rant</title>
+      <link>https://cyberspy.io/categories/rant/</link>
+      <pubDate>Mon, 29 Dec 2025 09:00:00 +0000</pubDate>
+      <guid>https://cyberspy.io/categories/rant/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Audio</title>
+      <link>https://cyberspy.io/categories/audio/</link>
+      <pubDate>Fri, 10 Nov 2023 09:00:00 +0000</pubDate>
+      <guid>https://cyberspy.io/categories/audio/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Programming</title>
+      <link>https://cyberspy.io/categories/programming/</link>
+      <pubDate>Sun, 05 Dec 2021 12:26:21 -0400</pubDate>
+      <guid>https://cyberspy.io/categories/programming/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Golang</title>
+      <link>https://cyberspy.io/categories/golang/</link>
+      <pubDate>Tue, 10 Dec 2019 09:55:44 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/golang/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Devops</title>
+      <link>https://cyberspy.io/categories/devops/</link>
+      <pubDate>Wed, 20 Nov 2019 11:42:17 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/devops/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Sdr</title>
+      <link>https://cyberspy.io/categories/sdr/</link>
+      <pubDate>Wed, 19 Dec 2018 09:29:38 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/sdr/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Music</title>
+      <link>https://cyberspy.io/categories/music/</link>
+      <pubDate>Thu, 25 Jan 2018 16:58:00 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/music/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>References</title>
+      <link>https://cyberspy.io/categories/references/</link>
+      <pubDate>Sat, 02 Dec 2017 10:36:00 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/references/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Etudes</title>
+      <link>https://cyberspy.io/categories/etudes/</link>
+      <pubDate>Tue, 28 Nov 2017 21:49:07 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/etudes/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Guitar</title>
+      <link>https://cyberspy.io/categories/guitar/</link>
+      <pubDate>Tue, 28 Nov 2017 16:22:55 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/guitar/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Elixir</title>
+      <link>https://cyberspy.io/categories/elixir/</link>
+      <pubDate>Tue, 28 Nov 2017 15:23:02 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/elixir/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Python</title>
+      <link>https://cyberspy.io/categories/python/</link>
+      <pubDate>Tue, 28 Nov 2017 15:23:02 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/python/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Recursion</title>
+      <link>https://cyberspy.io/categories/recursion/</link>
+      <pubDate>Tue, 28 Nov 2017 15:23:02 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/recursion/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Video</title>
+      <link>https://cyberspy.io/categories/video/</link>
+      <pubDate>Tue, 21 Nov 2017 20:20:51 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/video/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Math</title>
+      <link>https://cyberspy.io/categories/math/</link>
+      <pubDate>Thu, 09 Nov 2017 21:27:05 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/math/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Data-Science</title>
+      <link>https://cyberspy.io/categories/data-science/</link>
+      <pubDate>Wed, 08 Nov 2017 10:26:20 -0500</pubDate>
+      <guid>https://cyberspy.io/categories/data-science/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Musings</title>
+      <link>https://cyberspy.io/categories/musings/</link>
+      <pubDate>Sun, 29 Oct 2017 15:02:50 -0400</pubDate>
+      <guid>https://cyberspy.io/categories/musings/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

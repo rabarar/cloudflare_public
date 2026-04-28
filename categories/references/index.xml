@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>References on CyberSpy</title>
+    <link>https://cyberspy.io/categories/references/</link>
+    <description>Recent content in References on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 02 Dec 2017 10:36:00 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/categories/references/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shoutout1</title>
+      <link>https://cyberspy.io/quote/shoutout1/</link>
+      <pubDate>Sat, 02 Dec 2017 10:36:00 -0500</pubDate>
+      <guid>https://cyberspy.io/quote/shoutout1/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Wanna &lt;strong&gt;learn&lt;/strong&gt; you some Go? &lt;em&gt;&lt;strong&gt;&lt;a href=&#34;https://golangbot.com/learn-golang-series/&#34;&gt;Tutor&lt;/a&gt;&lt;/strong&gt;&lt;/em&gt; up over here!&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+    </item>
+  </channel>
+</rss>

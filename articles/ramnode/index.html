@@ -1,0 +1,512 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Ramnode &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Ramnode - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Ramnode">
+    <meta itemprop="description" content="Ramnode - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Ramnode">
+    <meta property="og:description" content="Ramnode - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/ramnode.png">
+    <meta property="og:url" content="https://cyberspy.io/articles/ramnode/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/ramnode/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/ramnode/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/ramnode/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/ramnode/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ramnode/">
+            <img src="/images/ramnode.png" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ramnode/">
+            Ramnode
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-11-07</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/devops/">Devops</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/robert-baruch/">Robert Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h1 id="drowning-in-the-digital-ocean">Drowning in the Digital Ocean</h1>
+<blockquote>
+<p>Not all services are created equal - you get what you pay for.</p>
+</blockquote>
+<p>I got tired of paying <strong>Digital Ocean</strong> for a crappy service so I decided to hunt around for a no-frills service that give me a basic instance worthy of hosting a simple blog. Enter <a href="https://ramnode.com"><em>ramnode</em></a>.</p>
+<h2 id="ramnode">Ramnode</h2>
+<p>Ramnode is a basic service that quickly affords the addition of new VPS (virtual private servers) at a whopping $3/month per server. At such a cheap price, I&rsquo;m giddy to add as many as I can think of!!!</p>
+<p>The VNC console to access the instance is HTML5-based and a bit quirky, but once you generate a server instance, you can quickly configure it for access via <strong>ssh</strong>. More on that later. Below, let&rsquo;s look at all the required steps to generate and host a blog.</p>
+<h3 id="recipe-for-a-quick-hugohosted-blog-using-ramnode">Recipe for a quick hugo/hosted blog using ramnode</h3>
+<p>So, how do you start from scratch and gen up a blog using a ramnode server instance? Here&rsquo;s are checklist of things we&rsquo;ll need to install and configure to get there:</p>
+<ul>
+<li>install hugo, select a theme</li>
+<li>register a domain and update DNS after creating VPS instance</li>
+<li>gen up a ramnode ubuntu instance</li>
+<li>configure ssh-keys and public key access</li>
+<li>configure certbot/let&rsquo;s encrypt ssl keys</li>
+<li>deploy our hugo content to our site</li>
+</ul>
+<h3 id="installing-hugo">Installing hugo</h3>
+<p><a href="https://gohugo.io">hugo</a> is a great platform for building static websites. It features a rich collection of *<strong>themes</strong> that afford specific types of sites for all sorts of use-cases.</p>
+<p>Installing hugo on OSX is as simple as <code>$ brew install hugo</code> from the terminal. Once installed we can use the <code>hugo</code> command to generate our new blog.</p>
+<pre tabindex="0"><code>$hugo new site myBlog
+
+Congratulations! Your new Hugo site is created in /Users/robert/hugo/myBlog.
+
+Just a few more steps and you&#39;re ready to go:
+
+1. Download a theme into the same-named folder.
+   Choose a theme from https://themes.gohugo.io/, or
+   create your own with the &#34;hugo new theme &lt;THEMENAME&gt;&#34; command.
+2. Perhaps you want to add some content. You can add single files
+   with &#34;hugo new &lt;SECTIONNAME&gt;/&lt;FILENAME&gt;.&lt;FORMAT&gt;&#34;.
+3. Start the built-in live server via &#34;hugo server&#34;. 
+ 
+Visit https://gohugo.io/ for quickstart guide and full documentation.
+</code></pre><p>And just like that, we have a new site. We can follow the instructions above to add a theme, add content, and then run the server to see our site! And of course, that only scratches the surface - take a look at the quickstart guide to learn more about hugo.</p>
+<h3 id="creating-an-instance-on-ramnode">Creating an instance on Ramnode</h3>
+<p>Next up, we need to create a server instance where we can serve our hugo content. Go to the ramnode site and select the <strong>VPS</strong> to get started. Select the <strong>KVM</strong> option to see a list of standard Virtual Server options.</p>
+<p>For our blog, we only need a the tiny $3/month plan - so select a region to create an instance. I selected <em>NYC</em>. Here&rsquo;s the confusing part. You need to <em><strong>purchase</strong></em> the instance in order to establish an account for the first time. It&rsquo;s a bit awkward.</p>
+<p>Once you create your account and your instance, you&rsquo;ll nee to login to the <a href="https://vpscp.ramnode.com/">VPS Control Panel</a> access and create your server instance.</p>
+<h4 id="select-an-os">Select an OS</h4>
+<p>In order to stand up our VPS, we first need to add an OS to our CD-ROM drive to boot up and install an operating system. At the bottom of the VPS CP screen, you&rsquo;ll see a tabbed-view. Select the <strong>CD-ROM</strong> and mount an OS that you wish to install on your VPS. I select an ubuntu server image. After you mount the CD, reboot the instance and then select the VNC tab above, and launch the VNC Client - either HTML5 or java - whichever works for you. (Keep in mind that you may need to enable pop-ups if you have them blocked in your browser).</p>
+<p>Now that you&rsquo;ve launched the VNC console, we need to boot the box and follow the basic instructions to install Ubuntu. This is standard and straight-forward. After all is done, reboot the box and log into your ubuntu server.</p>
+<h3 id="generate-ssh-keys">Generate ssh keys</h3>
+<p>So, with our server up and running, we can login to our server using the name and password we specified in the installation process. That&rsquo;s great for when we first login, but going forward, we want to use Public Key crypto via ssh to access our instance. To do that we need to generate a public/private ssh keyset.</p>
+<pre tabindex="0"><code>$ ssh-keygen -t rsa -C &#34;myBlog-ramnode&#34; -b 4096
+Generating public/private rsa key pair.
+Enter file in which to save the key (/Users/robert/.ssh/id_rsa): myBlog
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in myBlog.
+Your public key has been saved in myBlog.pub.
+The key fingerprint is:
+SHA256:xiJRC7rBCs6X2JOyO+q9ny+0745TEngh8i2XqCHfVUs myBlog-ramnode
+The key&#39;s randomart image is:
++---[RSA 4096]----+
+|    . .          |
+| o o + .E        |
+|. * * +o .       |
+|=ooBoB...        |
+|o*+B=.o S        |
+| .= o+ +         |
+| .  . +          |
+| .o  +o          |
+|+o.oo+B=         |
++----[SHA256]-----+
+</code></pre><p>A few things to note from our keygen process. First we can omit a password for our private key by bypassing the passphrase prompt  - simply hit return to set no password on your private key.</p>
+<p>Second, once generated, you&rsquo;ll have two files - <code>myBlog</code> and <code>myBlog.pub</code>, the private and public keyfiles, respectively. It goes without saying the we need to protect the privacy of the private key. Make it read-only to you using <code>chmod 400 myBlog</code>.</p>
+<p>Now that we&rsquo;ve got our keys, let&rsquo;s log into our server and install our keys and configure sshd.</p>
+<h3 id="sshd-configuration-for-ssh-pubkey-access">sshd configuration for ssh pubkey access</h3>
+<p>In order to use our newly generated pub/priv keyset to login we need to do two things:</p>
+<ul>
+<li>configure the sshd config file</li>
+<li>install our public key into our <code>~/.ssh/authorized_keys</code> file</li>
+</ul>
+<p>We need to modify the sshd config file and then restart the sshd server to reflect the changes. It&rsquo;s easiest to make these changes via the terminal by ssh-ing into our box using our username and password set for the instance.</p>
+<p>Edit the ```/etc/ssh/sshd_config`` file using <em><strong>vim</strong></em> or whatever editor works for you!! and make the following edits:</p>
+<pre tabindex="0"><code>PermitRootLogin without-password
+AuthorizedKeysFile      .ssh/authorized_keys .ssh/authorized_keys2
+PasswordAuthentication no
+</code></pre><p>These changes allow us to access our server instance solely using our public keys as both root and our user accounts.</p>
+<p>Don&rsquo;t forget to restart the <em><strong>sshd</strong></em> server to have the changes take affect.</p>
+<pre tabindex="0"><code>sudo service ssh restart
+</code></pre><h3 id="add-keys-to-our-user-and-root-accounts">add keys to our user and root accounts.</h3>
+<p>Now that the server is setup to accept logins via public keys, we need to install our public keys into our user and root accounts. To do that, we need to copy the file <code>myBlog.pub</code> and add it to the file <code>~./.ssh/authorized_keys</code> file. For our *<strong>root</strong> account, we do the same thing in the <code>/root/.ssh</code> directory.</p>
+<p>We can now log into our server using the IP address (since we&rsquo;ve yet to configure DNS for our instance). You can find the IP address for your server instance in the VPC Control Panel. Go to the <em>Virtual Servers</em> tab and you&rsquo;ll see a list of your hostnames and their IP addresses in the table to the right of the hostname.</p>
+<p><img src="/images/vps.png" alt="virtual servers"></p>
+<p>We can test our login using our private key:</p>
+<pre tabindex="0"><code>ssh -i ./myBlog robert@168.235.69.217
+</code></pre><h3 id="domain-name-and-dns">Domain name and DNS</h3>
+<p>In order to access our blog, we need to register a domain name and update the DNS records. Specifically, we need to modify the <em>A Record</em> to point to the IP Address of our server instance. Use your fav service <a href="https://www.godaddy.com">godaddy</a> or <a href="https://www.gandi.net/en">gandi</a>. Register your domain, and follow the instructions to edit your domain record. Keep in mind, it may take some time for the change to propagate through the caches. In the mean time, you can use the IP address. Before you move on to the next step, be sure the Domain Name is visible so that the certbot process can validate your domain and issue you certificates.</p>
+<h3 id="certbot---lets-encrypt">Certbot - Let&rsquo;s Encrypt!</h3>
+<p>Today&rsquo;s modern websites are all using certificates to provide secure content. In order for our blog to use <strong>https</strong>, we need to install certificates on our nginx websever. <a href="https://certbot.eff.org">Certbot</a> has support for a variery of operating systems and software webservers. In our case, we&rsquo;re using the ubuntu 18.x server. Here&rsquo;s how we&rsquo;d install and setup the certbot:</p>
+<pre tabindex="0"><code>$ sudo apt-get update
+$ sudo apt-get install software-properties-common
+$ sudo add-apt-repository ppa:certbot/certbot
+$ sudo apt-get update
+$ sudo apt-get install python-certbot-nginx 
+</code></pre><p>And then to generate the certs, run the following script and enter the required information:</p>
+<pre tabindex="0"><code>$ sudo certbot --nginx
+</code></pre><p>And with that, your server will support and redirect to secure http!</p>
+<h3 id="deploying-our-hugo-blog-onto-our-instance">Deploying our hugo blog onto our instance</h3>
+<p>With all of our configuration complete, we&rsquo;re now set to install our published blog onto our instance. Let&rsquo;s write a script to automate the process.</p>
+<pre tabindex="0"><code>#!/bin/sh 
+
+BASE=/Users/robert/hugo/blog
+HOST=&#34;cyberspy.io&#34;
+hugo &amp;&amp; rsync -avz -e &#34;ssh -i $BASE/priv/ramnode/cyberspy-ramnode&#34; &#34;public/&#34; root@$HOST:&#34;/var/www/html&#34;
+</code></pre><p>Our script is pretty basic. We basically run <strong>hugo</strong> to generate our blog, and then use <strong>rsync</strong> to securely (via ssh) copy our public blog files into our instances <em>nginx</em> html directory.</p>
+<p>And that&rsquo;s it!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/devops/">Devops</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ramnode/">Ramnode</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/hosting/">Hosting</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

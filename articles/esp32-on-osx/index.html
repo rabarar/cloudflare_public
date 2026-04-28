@@ -1,0 +1,638 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Program the Esp32 with ESP-IDF on Mac OS X &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Program the Esp32 with ESP-IDF on Mac OS X - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Program the Esp32 with ESP-IDF on Mac OS X">
+    <meta itemprop="description" content="Program the Esp32 with ESP-IDF on Mac OS X - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Program the Esp32 with ESP-IDF on Mac OS X">
+    <meta property="og:description" content="Program the Esp32 with ESP-IDF on Mac OS X - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/esp32.gif">
+    <meta property="og:url" content="https://cyberspy.io/articles/esp32-on-osx/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/esp32-on-osx/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/esp32-on-osx/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/esp32-on-osx/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/esp32-on-osx/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/esp32-on-osx/">
+            <img src="/images/esp32.gif" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/esp32-on-osx/">
+            Program the Esp32 with ESP-IDF on Mac OS X
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2019-01-23</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h2 id="programming-the-esp32-on-your-mac">Programming the ESP32 on your Mac!</h2>
+<p>Go out and buy yourself a cheap little <a href="https://www.espressif.com/en">ESP32 SoC</a> and follow these basic instructions to setup your development environment on your Mac. If you want to do some advanced C-programming to control your ESP32, this is for you. If you&rsquo;d rather use <a href="https://www.arduino.cc">Arduino</a> and play with simple sketches then this is not for you &ndash; google how to use Arduino and off you go!</p>
+<h2 id="what-you-will-need">What you will need</h2>
+<p>So, of course you&rsquo;ll need an ESP32 SoC development board. I recommend the <a href="https://www.sparkfun.com/products/13907">SparkFun Thing</a>. Lots of other choices, but this blog post will address some of the specific configuration considerations that you&rsquo;ll need to be aware of when you select this particular device.</p>
+<p>The other items needed are the software development kit (SDK) from Espressif and a toolchain that will compile, build, and link your code. You can get each of these here:</p>
+<ul>
+<li><a href="https://dl.espressif.com/dl/xtensa-esp32-elf-osx-1.22.0-80-g6c4433a-5.2.0.tar.gz">xtensia gcc toolchain</a></li>
+<li><a href="https://dl.espressif.com/dl/esp-idf/releases/esp-idf-v3.1.2.zip">Espressif IDF SDK</a></li>
+<li><a href="https://virtualenvwrapper.readthedocs.io/en/latest/index.html">virtualenvwrapper</a></li>
+<li>Serial Terminal  Application  such as <code>screen(1)</code>.</li>
+</ul>
+<p>If using <code>screen(1)</code> isn&rsquo;t your cup of tea, another nice alternative is a serial terminal tool available in the Apple Store called <a href="https://itunes.apple.com/us/app/serial/id877615577?mt=12"><em>Serial</em></a>.  This serial terminal tool is <em><strong>polished</strong></em> and makes your terminal experience pain-free.</p>
+<p>So, now that we have all the tools that we need, let&rsquo;s get started. If you&rsquo;re not familiar with <a href="https://virtualenvwrapper.readthedocs.io/en/latest/index.html">virtualenvwrapper</a>, take a look, install it, and let&rsquo;s use it to manage our python environment.  The ESP-IDF tools will leverage python to do some of its tasks.</p>
+<h3 id="step-1">Step 1</h3>
+<p>Install virtualenvwrapper and create a virtual environment named <code>esp32</code>, and activate it</p>
+<pre tabindex="0"><code>$ pip install virtualenvwrapper
+$ mkvirtualenv -p `which python3` esp32
+
+...
+
+$ workon esp32
+(esp32)  $
+
+...
+</code></pre><h3 id="step-2">Step 2</h3>
+<p>Install the xtensia gcc toolchain</p>
+<p>Before installing the toolchain, let&rsquo;s create a working directory where we&rsquo;ll install everything. For example, in your home directory, create a directory called <code>esp32</code>. Change into that directory and let&rsquo;s go!</p>
+<p>Download the toolchain from the link above and untar irt:</p>
+<pre tabindex="0"><code>tar -xzf ~/Downloads/xtensa-esp32-elf-osx-1.22.0-80-g6c4433a-5.2.0.tar.gz
+</code></pre><p>Next, we need to add the path to the tools to our <code>PATH</code>.</p>
+<pre tabindex="0"><code>export PATH=$HOME/esp32/xtensa-esp32-elf/bin:$PATH
+</code></pre><p>Next, let&rsquo;s install the ESP-IDF (Software Development Environment). We can install it from the link above. Or if you&rsquo;d prefer, we can install it from the Github repo:</p>
+<pre tabindex="0"><code>$ cd ~/esp32
+$ git clone --recursive https://github.com/espressif/esp-idf.git
+$ export IDF_PATH=$HOME/esp32/esp-idf
+</code></pre><p>You may want to add both of the <code>exports</code> to your shell&rsquo;s profile so that your terminal will have the environment variables set when you&rsquo;re going to build your projects. Forgetting to set one or both is gonna make for a bad day!</p>
+<p>Finally, with the toolchain and the SDK installed,  and in our <em>virtualenv</em>, let&rsquo;s install the required python components:</p>
+<pre tabindex="0"><code>(esp32) $ python -m pip install --user -r $IDF_PATH/requirements.txt
+</code></pre><h2 id="lets-take-it-for-a-spin">Let&rsquo;s Take it for a Spin!</h2>
+<p>Okay, we&rsquo;ve installed and configured our environment and now we&rsquo;re ready to give it a try! Plug in your ESP32 device into your USB port and let&rsquo;s look at the most basic example. Change into the following directory:</p>
+<pre tabindex="0"><code>(esp32) $ cd $IDF_PATH/examples/get-started/hello_world
+</code></pre><p>Looking around, we see the following files:</p>
+<pre tabindex="0"><code>(esp32) $ ls
+CMakeLists.txt Makefile       README.md      build          main           sdkconfig
+</code></pre><p>Inside the <code>main</code> directory you will find the source file, <code>hello_world_main.c</code> with the following code:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#75715e">/* Hello World Example
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   This example code is in the Public Domain (or CC0 licensed, at your option.)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   Unless required by applicable law or agreed to in writing, this
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   software is distributed on an &#34;AS IS&#34; BASIS, WITHOUT WARRANTIES OR
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">   CONDITIONS OF ANY KIND, either express or implied.
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">*/</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;stdio.h&gt;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;freertos/FreeRTOS.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;freertos/task.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;esp_system.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;esp_spi_flash.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">app_main</span>()
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Hello world!</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* Print chip information */</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">esp_chip_info_t</span> chip_info;
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">esp_chip_info</span>(<span style="color:#f92672">&amp;</span>chip_info);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;This is ESP32 chip with %d CPU cores, WiFi%s%s, &#34;</span>,
+</span></span><span style="display:flex;"><span>            chip_info.cores,
+</span></span><span style="display:flex;"><span>            (chip_info.features <span style="color:#f92672">&amp;</span> CHIP_FEATURE_BT) <span style="color:#f92672">?</span> <span style="color:#e6db74">&#34;/BT&#34;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>            (chip_info.features <span style="color:#f92672">&amp;</span> CHIP_FEATURE_BLE) <span style="color:#f92672">?</span> <span style="color:#e6db74">&#34;/BLE&#34;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;silicon revision %d, &#34;</span>, chip_info.revision);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;%dMB %s flash</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>, <span style="color:#a6e22e">spi_flash_get_chip_size</span>() <span style="color:#f92672">/</span> (<span style="color:#ae81ff">1024</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">1024</span>),
+</span></span><span style="display:flex;"><span>            (chip_info.features <span style="color:#f92672">&amp;</span> CHIP_FEATURE_EMB_FLASH) <span style="color:#f92672">?</span> <span style="color:#e6db74">&#34;embedded&#34;</span> <span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;external&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> (<span style="color:#66d9ef">int</span> i <span style="color:#f92672">=</span> <span style="color:#ae81ff">10</span>; i <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">0</span>; i<span style="color:#f92672">--</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Restarting in %d seconds...</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>, i);
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">vTaskDelay</span>(<span style="color:#ae81ff">1000</span> <span style="color:#f92672">/</span> portTICK_PERIOD_MS);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">printf</span>(<span style="color:#e6db74">&#34;Restarting now.</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fflush</span>(stdout);
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">esp_restart</span>();
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>A quick look at the code reveals the behavior. We display information about our ESP32 chip, it&rsquo;s revision, and the amount of Flash. Finally we countdown and reboot. The code will do this repeatedly until we reload our device with a new program.</p>
+<p>So, how do we get this, or any other program, into our device?  We need to follow these three basic steps:</p>
+<ul>
+<li><code>make menuconfig</code> &ndash; configure the build environment that will set values for our compilation, build, and flash</li>
+<li><code>make -j4 all</code> &ndash; build the source code in our project directory</li>
+<li><code>make flash</code> &ndash; install the built executable onto our device</li>
+</ul>
+<p>Let&rsquo;s walk through each of these steps one at a time. First we&rsquo;ll configure the build environment using <code>make menuconfig</code>. If you&rsquo;ve installed all of the tools correctly, you should see something like this when you execute the command:</p>
+<p><img src="/images/menuconfig.png" alt="screen"></p>
+<p>If you&rsquo;re using the SparkFun Thing, we need to make the following changes to correctly configure the build:</p>
+<ul>
+<li>Serial flasher config &ndash;&gt; Default Serial Port</li>
+<li>Component config &ndash;&gt;  ESP32-specific &ndash;&gt;  CPU frequency</li>
+<li>Component config &ndash;&gt;  ESP32-specific &ndash;&gt; Main XTAL frequency</li>
+</ul>
+<p>When you plug in your device, look in the <code>/dev</code> directory, and you&rsquo;ll see a device filename like <code>/dev//tty.usbserial-DN028GCB</code> which is the USB-Serial interface to your ESP32 device. Keep in mind, this device name will change when you plug your device into a different USB port.  Place that name into the <em>Default Serial Port</em> configuration input.</p>
+<p>Next, change the CPU frequency to <em>240 Mhz</em>  for your SparkFun Thing. Lastly, and MOST IMPORTANTLY, set the <code>XTAL frequency to Autodetect</code>. If you fail to do this, the clock divisors will be incorrect and baud rates and wifi clocks will be wrong resulting in code that won&rsquo;t work!!!</p>
+<p>After you&rsquo;ve made the configuration changes, <em>save</em> your changes in the default <em>sdkconfig</em> (as specified by the filename in the dialog box) and exit the <code>menuconfig</code> back to the shell.</p>
+<p>Now that we&rsquo;ve configured the build, let er rip! You&rsquo;ll see a ton of compiling, linking, generating, etc&hellip;</p>
+<pre tabindex="0"><code>(eps32) $ make -j4 all
+Toolchain path: /Users/robert/src/esp32/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+Toolchain version: crosstool-ng-1.22.0-80-g6c4433a
+Compiler version: 5.2.0
+GENCONFIG
+App &#34;hello-world&#34; version: v3.3-beta1-223-ga62cbfec9-dirty
+CC build/app_trace/app_trace.o
+App &#34;hello-world&#34; version: v3.3-beta1-223-ga62cbfec9-dirty
+CC build/app_update/esp_app_desc.o
+CC build/app_trace/app_trace_util.o
+CC build/app_update/esp_ota_ops.o
+Python requirements from /Users/robert/src/esp32/esp-idf/requirements.txt are satisfied.
+CC build/app_trace/host_file_io.o
+CXX build/asio/asio/asio/src/asio.o
+CC build/app_trace/gcov/gcov_rtio.o
+AR build/app_update/libapp_update.a
+AR build/aws_iot/libaws_iot.a
+AR build/app_trace/libapp_trace.a
+CC build/bootloader_support/src/bootloader_clock.o
+CC build/bootloader_support/src/bootloader_common.o
+CC build/bt/bt.o
+
+...
+
+Generating libwifi_provisioning.a.sections_info
+Generating libxtensa-debug-module.a.sections_info
+AR build/wpa_supplicant/libwpa_supplicant.a
+Generating libwpa_supplicant.a.sections_info
+Generating esp32.common.ld
+LD build/hello-world.elf
+esptool.py v2.6-beta1
+To flash all build output, run &#39;make flash&#39; or:
+python /Users/robert/src/esp32/esp-idf/components/esptool_py/esptool/esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 115200 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size detect 0x1000 /Users/robert/src/esp32/esp-idf/examples/get-started/hello_world/build/bootloader/bootloader.bin 0x10000 /Users/robert/src/esp32/esp-idf/examples/get-started/hello_world/build/hello-world.bin 0x8000 /Users/robert/src/esp32/esp-idf/examples/get-started/hello_world/build/partitions_singleapp.bin
+</code></pre><p>If everything built successfully, you&rsquo;ll see the build products in the project <code>build</code> directory. With your device plugged into your USB port, flash the code you built using the <code>make flash</code> command:</p>
+<pre tabindex="0"><code>(esp32) $ make flash
+Toolchain path: /Users/robert/src/esp32/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+Toolchain version: crosstool-ng-1.22.0-80-g6c4433a
+Compiler version: 5.2.0
+Python requirements from /Users/robert/src/esp32/esp-idf/requirements.txt are satisfied.
+App &#34;hello-world&#34; version: v3.3-beta1-223-ga62cbfec9-dirty
+Flashing binaries to serial port /dev/tty.usbserial-DN028GCB (app at offset 0x10000)...
+esptool.py v2.6-beta1
+Serial port /dev/tty.usbserial-DN028GCB
+Connecting........_
+Chip is ESP32D0WDQ6 (revision 0)
+Features: WiFi, BT, Dual Core, Coding Scheme None
+MAC: 24:0a:c4:00:97:40
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Auto-detected Flash size: 4MB
+Flash params set to 0x0220
+Compressed 24304 bytes to 14537...
+Wrote 24304 bytes (14537 compressed) at 0x00001000 in 1.3 seconds (effective 150.0 kbit/s)...
+Hash of data verified.
+Compressed 145904 bytes to 70051...
+Wrote 145904 bytes (70051 compressed) at 0x00010000 in 6.2 seconds (effective 187.0 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 1524.2 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+</code></pre><p>Let&rsquo;s look at our program running. Using our terminal program, connect to our USB device (using the baud rate that we defined in the build, the default rate is 115200). You should output similar to the listing below:</p>
+<pre tabindex="0"><code>rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0018,len:4
+load:0x3fff001c,len:6364
+load:0x40078000,len:11152
+load:0x40080400,len:6692
+entry 0x40080764
+I (31) boot: ESP-IDF v3.3-beta1-223-ga62cbfec9-dirty 2nd stage bootloader
+I (31) boot: compile time 23:19:50
+I (43) boot: Enabling RNG early entropy source...
+I (43) boot: SPI Speed      : 40MHz
+I (43) boot: SPI Mode       : DIO
+I (46) boot: SPI Flash Size : 4MB
+I (50) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (68) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (76) boot:  2 factory          factory app      00 00 00010000 00100000
+I (83) boot: End of partition table
+I (88) esp_image: segment 0: paddr=0x00010020 vaddr=0x3f400020 size=0x075d4 ( 30164) map
+I (102) esp_image: segment 1: paddr=0x000175fc vaddr=0x3ff80000 size=0x00000 (     0) load
+I (105) esp_image: segment 2: paddr=0x00017604 vaddr=0x3ff80000 size=0x00000 (     0) load
+I (114) esp_image: segment 3: paddr=0x0001760c vaddr=0x3ffb0000 size=0x01e94 (  7828) load
+I (125) esp_image: segment 4: paddr=0x000194a8 vaddr=0x3ffb1e94 size=0x00000 (     0) load
+I (132) esp_image: segment 5: paddr=0x000194b0 vaddr=0x40080000 size=0x00400 (  1024) load
+I (141) esp_image: segment 6: paddr=0x000198b8 vaddr=0x40080400 size=0x06758 ( 26456) load
+I (156) esp_image: segment 7: paddr=0x00020018 vaddr=0x400d0018 size=0x1258c ( 75148) map
+I (174) esp_image: segment 8: paddr=0x000325ac vaddr=0x40086b58 size=0x01400 (  5120) load
+I (175) esp_image: segment 9: paddr=0x000339b4 vaddr=0x400c0000 size=0x00000 (     0) load
+I (180) esp_image: segment 10: paddr=0x000339bc vaddr=0x50000000 size=0x00000 (     0) load
+I (189) esp_image: segment 11: paddr=0x000339c4 vaddr=0x50000000 size=0x00000 (     0) load
+I (200) boot: Loaded app from partition at offset 0x10000
+I (204) boot: Disabling RNG early entropy source...
+I (210) cpu_start: Pro cpu up.
+I (214) cpu_start: Application information:
+I (219) cpu_start: Project name:     hello-world
+I (224) cpu_start: App version:      v3.3-beta1-223-ga62cbfec9-dirty
+I (231) cpu_start: Compile time:     23:19:53
+I (236) cpu_start: Compile date:     Jan 23 2019
+I (241) cpu_start: ESP-IDF:          v3.3-beta1-223-ga62cbfec9-dirty
+I (248) cpu_start: Starting app cpu, entry point is 0x40080e00
+I (227) cpu_start: App cpu up.
+I (259) heap_init: Initializing. RAM available for dynamic allocation:
+I (266) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (272) heap_init: At 3FFB2EE0 len 0002D120 (180 KiB): DRAM
+I (278) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (284) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (291) heap_init: At 40087F58 len 000180A8 (96 KiB): IRAM
+I (297) cpu_start: Pro cpu start user code
+I (17) cpu_start: Starting scheduler on PRO CPU.
+I (0) cpu_start: Starting scheduler on APP CPU.
+Hello world!
+This is ESP32 chip with 2 CPU cores, WiFi/BT/BLE, silicon revision 0, 4MB external flash
+Restarting in 10 seconds...
+</code></pre><p>That&rsquo;s it! You&rsquo;ve successfully installed, built, and flashed your C-program to your ESP32 device! One last tip. Be sure to disconnect your serial terminal program from the device when you want to reflash. Failing to do so will cause your flashing to fail as the device will be <em>busy</em>.</p>
+<h2 id="next-steps">Next Steps</h2>
+<p>Now that you know how to build projects, go take a look at a more advanced project found in the ESP-IDF examples directory. Be sure to follow the three steps above. In more complicated examples, you may need to configure project-specific items (such as SSID and passwords for wifi). Read the <em>README.md</em> file for project-specific details.</p>
+<p>Finally, all that you want to know about the API can be found <a href="https://docs.espressif.com/projects/esp-idf/en/latest/index.html"><strong>here</strong></a>.</p>
+<p>Go have fun!!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/embedded/">Embedded</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/esp32/">Esp32</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/esp-idf/">Esp-Idf</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

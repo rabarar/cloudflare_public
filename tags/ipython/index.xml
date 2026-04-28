@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ipython on CyberSpy</title>
+    <link>https://cyberspy.io/tags/ipython/</link>
+    <description>Recent content in Ipython on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 05 Nov 2017 17:48:04 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/ipython/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Data Science with Python: Let there be Light</title>
+      <link>https://cyberspy.io/articles/2017-11-05t174804-0500--data-science-with-python---start-here/</link>
+      <pubDate>Sun, 05 Nov 2017 17:48:04 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/2017-11-05t174804-0500--data-science-with-python---start-here/</guid>
+      <description>&lt;h2 id=&#34;data-science---clueless-no-prob-we-got-you-dude&#34;&gt;Data-Science - Clueless? No prob. We got you dude.&lt;/h2&gt;&#xA;&lt;p&gt;So you&amp;rsquo;ve likely heard all the hype about &lt;em&gt;&amp;ldquo;data-science&amp;rdquo;&lt;/em&gt; - and if you&amp;rsquo;re not among the cool kids, it might&#xA;be a wee-bit overwhelming to you. Where to even start? What does it all mean? How do you even begin to understand what you&#xA;need to know to begin learning more and making progress in the field.&lt;/p&gt;&#xA;&lt;p&gt;Let&amp;rsquo;s start off with a few definitions:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

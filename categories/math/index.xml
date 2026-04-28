@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Math on CyberSpy</title>
+    <link>https://cyberspy.io/categories/math/</link>
+    <description>Recent content in Math on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 09 Nov 2017 21:27:05 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/categories/math/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Making Heads or Tails out of Recursion and Combinatorial Math</title>
+      <link>https://cyberspy.io/articles/2017-11-09t212705-0500--tail-recursion-and-combinatorial-math/</link>
+      <pubDate>Thu, 09 Nov 2017 21:27:05 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/2017-11-09t212705-0500--tail-recursion-and-combinatorial-math/</guid>
+      <description>&lt;h3 id=&#34;gnu--gnu&#34;&gt;GNU — &lt;a href=&#34;https://en.wikipedia.org/wiki/Recursive_acronym&#34;&gt;GNU&amp;rsquo;s Not Unix&lt;/a&gt;&lt;/h3&gt;&#xA;&lt;p&gt;I thought I&amp;rsquo;d take a look at two topics at once and make some fun by mashing them together. Today&amp;rsquo;s topic&#xA;is &lt;a href=&#34;https://en.wikipedia.org/wiki/Recursion&#34;&gt;&lt;strong&gt;recursion&lt;/strong&gt;&lt;/a&gt;. In computer science (and in math, although we call the equation a&#xA;&lt;a href=&#34;https://en.wikipedia.org/wiki/Recurrence_relation&#34;&gt;recurrence relation&lt;/a&gt;) recursion is an often misunderstood concept causing lots of&#xA;panic and anxiety. In reality - it&amp;rsquo;s pretty easy once you wrap you head around the idiom.&lt;/p&gt;&#xA;&lt;h2 id=&#34;what-is-recursion&#34;&gt;What is recursion?&lt;/h2&gt;&#xA;&lt;p&gt;When we define a function in such a way that it calls itself, we&amp;rsquo;ve defined a recusive function. The most basic example is the&#xA;&lt;a href=&#34;https://en.wikipedia.org/wiki/Factorial&#34;&gt;Factorial&lt;/a&gt; function, $f(n)=n!$. We define the function &lt;em&gt;recursively&lt;/em&gt; by defining it&#xA;in reference to itself. So, recursively, we define $f(n)$ as:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Basic Math Concepts made Complicated Quickly</title>
+      <link>https://cyberspy.io/articles/2017-10-15t171012-0400--basic-math-concepts-made-complicated/</link>
+      <pubDate>Sun, 15 Oct 2017 17:10:12 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-15t171012-0400--basic-math-concepts-made-complicated/</guid>
+      <description>&lt;h1 id=&#34;fibonacci---whats-in-a-name&#34;&gt;Fibonacci - What&amp;rsquo;s in a Name&amp;hellip;&lt;/h1&gt;&#xA;&lt;h3 id=&#34;the-man-the-myth&#34;&gt;The man, the myth&lt;/h3&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Fibonacci&#34;&gt;Leonardo Fibonacci&lt;/a&gt; was a mathematician who&#xA;lived in the middle ages and was held in high esteem for his prowess as a talented&#xA;mathematician. Best known for his &lt;a href=&#34;https://en.wikipedia.org/wiki/Fibonacci_number&#34;&gt;Fibonacci Sequence&lt;/a&gt; which&#xA;seemingly is simple to define, yet it&amp;rsquo;s limit point (of the ratio of the last two elements of the sequence)&#xA;(also known as the Greek letter Phi). The mysticism around the Golden ratio abounds due to its correlation with many&#xA;natural element - both living things as well as dynamic processes.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Midi on CyberSpy</title>
+    <link>https://cyberspy.io/tags/midi/</link>
+    <description>Recent content in Midi on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 04 May 2018 10:34:07 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/midi/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Making some Noise - Teensy, TGA-Pro, and MIDI</title>
+      <link>https://cyberspy.io/articles/teensy-tgapro-midi/</link>
+      <pubDate>Fri, 04 May 2018 10:34:07 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/teensy-tgapro-midi/</guid>
+      <description>&lt;h2 id=&#34;making-some-noise-and-maybe-even-music&#34;&gt;Making Some Noise (and maybe even Music)!&lt;/h2&gt;&#xA;&lt;p&gt;In this blog post, I&amp;rsquo;ll share my experiences using the &lt;a href=&#34;https://www.pjrc.com/store/teensy36.html&#34;&gt;Teensy&lt;/a&gt; and &lt;a href=&#34;https://www.tindie.com/products/Blackaddr/arduino-teensy-guitar-audio-shield/&#34;&gt;TGA-Pro Guitar Audio Shield&lt;/a&gt; to process audio - both using an audio processing codec as well as MIDI. I&amp;rsquo;ve also included the Yamaha UX16 USB-to-MIDI controller to aid in patching my MIDI channels into the inputs of the Guitar Audio shield.&lt;/p&gt;&#xA;&lt;h3 id=&#34;teensy---yet-antother-cheap-usb-ucontroller-board&#34;&gt;Teensy - Yet antother cheap USB uController board.&lt;/h3&gt;&#xA;&lt;p&gt;At the hear of this project is the Teensy 3.6 USB Microcontroller development board. This sub-$30 board is a feature-rich micro-controller using the Cortex M4, floating-point unit, digital and analog pins, and lots of communication protocols (USB, i2C, SPI, Serial, Ethernet). What makes this little USB-attached board so useful are the accompanying software elements:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Maestro Cue the Music!</title>
+      <link>https://cyberspy.io/articles/2017-10-29t150250-0400--maestro-cue-the-music/</link>
+      <pubDate>Sun, 29 Oct 2017 15:02:50 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-29t150250-0400--maestro-cue-the-music/</guid>
+      <description>&lt;h2 id=&#34;now-its-time-to-get-conducting&#34;&gt;Now it&amp;rsquo;s time to get conducting.&lt;/h2&gt;&#xA;&lt;p&gt;We&amp;rsquo;ve learned all about L-systems, midi magic, tools like MISEP that generates musical patterns. Now we can take it all together and generate some algorithmically inspired music!&lt;/p&gt;&#xA;&lt;p&gt;To do this, I&amp;rsquo;mg going to reach for the &lt;a href=&#34;https://github.com/ideoforms/isobar&#34;&gt;isobar&lt;/a&gt; kit I mentioned in the first&#xA;post. Rather than spend time writing the tedious algorithms to perform the mappings, this fine python library offers&#xA;a rich collection of algorithmic generators and mappings - for chromatic, velocity, and rhythmic elements.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Listen to my MISPELling</title>
+      <link>https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/</link>
+      <pubDate>Mon, 23 Oct 2017 20:52:41 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-23t205241-0400--listen-to-my-mispelling/</guid>
+      <description>&lt;h2 id=&#34;expremigen---a-lesson-in-mispel&#34;&gt;expremigen - a lesson in MISPEL&lt;/h2&gt;&#xA;&lt;p&gt;Expremigen is an expressive midi generation library written in python by &lt;a href=&#34;https://github.com/shimpe&#34;&gt;shimpe&lt;/a&gt;. It&amp;rsquo;s an exceptional&#xA;tool to create musical compositions which can be rendered into MIDI and played out to an audio device.&lt;/p&gt;&#xA;&lt;p&gt;In this post, we&amp;rsquo;re going to cover how to setup your OSX-based computer to play a midi file and then dive into using the python&#xA;library, expremigen and it&amp;rsquo;s MIDI Specification Language (MISPEL) to generate some midi compositions.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,502 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Do the Numpy &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Do the Numpy - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Do the Numpy">
+    <meta itemprop="description" content="Do the Numpy - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Do the Numpy">
+    <meta property="og:description" content="Do the Numpy - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-11-07t153643-0500--do-the-numpy/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-11-07t153643-0500--do-the-numpy/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/">
+            Do the Numpy
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-07</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h3 id="do-the-numpy-dance-is-your-chance-to-do-the-nump">Do the Numpy Dance, Is your Chance to do the Nump!</h3>
+<p>Sir Numpy says:</p>
+<blockquote>
+<p>The Numpy Dance is your chance to do the nump
+Do the Numpy Nump, come on and do the Numpty Nump
+Do the Numpy Nump, just watch me do the Numpty Nump
+Do ya know what I&rsquo;m doin&rsquo;, doin&rsquo; the Numpty Nump
+Do the Numpy Nump, do the Numpty Nump</p>
+</blockquote>
+<h3 id="start-at-the-beginning-numpy">Start at the beginning: <a href="http://www.numpy.org"><em><code>NumPy</code></em></a></h3>
+<p>The first library that we will investigate is <code>numpy</code>. Simply put, <code>numpy</code> allows us to represent
+mathematical objects like arrays and matricies of different datatypes and performs operations on those objects thereby
+easing the burden of writing the tedious code within your applications to do the mundane representations and operations.</p>
+<p>Diving right in, let&rsquo;s look at some examples of types of objects we can create and how we can operate on them using the
+library.</p>
+<h4 id="creation-of-arrays">creation of arrays</h4>
+<p>The most basic thing we can do is create a one-dimensional array (also known as a vector):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>v <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">2</span>,<span style="color:#ae81ff">3</span>,<span style="color:#ae81ff">4</span>])
+</span></span></code></pre></div><p>Here we&rsquo;ve created a row vector containing for elements. Numpy objects are typed and implicitly, we&rsquo;ve created an <code>int64</code> type by
+passing in the integers. We can verify the type of our array:</p>
+<pre tabindex="0"><code>&gt;&gt;&gt; v.dtype
+dtype(&#39;int64&#39;)
+</code></pre><p>We can also verify the dimensions of our array (i.e. the <strong>shape</strong>):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> v<span style="color:#f92672">.</span>shape
+</span></span><span style="display:flex;"><span>(<span style="color:#ae81ff">4</span>,)
+</span></span></code></pre></div><p>Rather than implicitly typing our array object, we can explicitly specify it when we create or array:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>v <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">2</span>,<span style="color:#ae81ff">3</span>,<span style="color:#ae81ff">4</span>], dtype<span style="color:#f92672">=</span>float)
+</span></span></code></pre></div><p>We can also turn a list into an array by <strong>shaping</strong> it from an array <strong>range</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> v <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(<span style="color:#ae81ff">16</span>)<span style="color:#f92672">.</span>reshape(<span style="color:#ae81ff">4</span>,<span style="color:#ae81ff">4</span>)
+</span></span><span style="display:flex;"><span>array([[ <span style="color:#ae81ff">0</span>,  <span style="color:#ae81ff">1</span>,  <span style="color:#ae81ff">2</span>,  <span style="color:#ae81ff">3</span>],
+</span></span><span style="display:flex;"><span>       [ <span style="color:#ae81ff">4</span>,  <span style="color:#ae81ff">5</span>,  <span style="color:#ae81ff">6</span>,  <span style="color:#ae81ff">7</span>],
+</span></span><span style="display:flex;"><span>       [ <span style="color:#ae81ff">8</span>,  <span style="color:#ae81ff">9</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">11</span>],
+</span></span><span style="display:flex;"><span>       [<span style="color:#ae81ff">12</span>, <span style="color:#ae81ff">13</span>, <span style="color:#ae81ff">14</span>, <span style="color:#ae81ff">15</span>]])
+</span></span></code></pre></div><p><code>arange</code> works semantically like our built-in  <code>range</code> function, creating an array ranging over the given value. So long as the reshaping
+integers, <code>n</code> and <code>m</code> are factors of the <code>len(arange(a,b,c))</code>, then we can <code>reshape</code> our range into an <code>n</code> by <code>m</code> array. For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> v <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">32</span>,<span style="color:#ae81ff">2</span>)<span style="color:#f92672">.</span>reshape(<span style="color:#ae81ff">4</span>,<span style="color:#ae81ff">4</span>)
+</span></span><span style="display:flex;"><span>array([[ <span style="color:#ae81ff">0</span>,  <span style="color:#ae81ff">2</span>,  <span style="color:#ae81ff">4</span>,  <span style="color:#ae81ff">6</span>],
+</span></span><span style="display:flex;"><span>       [ <span style="color:#ae81ff">8</span>, <span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">12</span>, <span style="color:#ae81ff">14</span>],
+</span></span><span style="display:flex;"><span>       [<span style="color:#ae81ff">16</span>, <span style="color:#ae81ff">18</span>, <span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">22</span>],
+</span></span><span style="display:flex;"><span>       [<span style="color:#ae81ff">24</span>, <span style="color:#ae81ff">26</span>, <span style="color:#ae81ff">28</span>, <span style="color:#ae81ff">30</span>]])
+</span></span></code></pre></div><p>We can even create <em>complex-valued</em> arrays:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span> <span style="color:#f92672">&gt;&gt;&gt;</span> c <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array( [ [<span style="color:#ae81ff">1</span><span style="color:#f92672">+</span><span style="color:#ae81ff">2.</span>j,<span style="color:#ae81ff">2</span><span style="color:#f92672">+</span><span style="color:#ae81ff">1.</span>j], [<span style="color:#ae81ff">3</span><span style="color:#f92672">+</span><span style="color:#ae81ff">5.</span>j,<span style="color:#ae81ff">4</span><span style="color:#f92672">+</span><span style="color:#ae81ff">1.</span>j] ], dtype<span style="color:#f92672">=</span>complex )
+</span></span><span style="display:flex;"><span> array([[ <span style="color:#ae81ff">1.</span><span style="color:#f92672">+</span><span style="color:#ae81ff">2.</span>j,  <span style="color:#ae81ff">2.</span><span style="color:#f92672">+</span><span style="color:#ae81ff">1.</span>j],
+</span></span><span style="display:flex;"><span>       [ <span style="color:#ae81ff">3.</span><span style="color:#f92672">+</span><span style="color:#ae81ff">5.</span>j,  <span style="color:#ae81ff">4.</span><span style="color:#f92672">+</span><span style="color:#ae81ff">1.</span>j]])
+</span></span></code></pre></div><h4 id="operations-on-arrays">operations on arrays</h4>
+<p>So you created an array, now what? We can perform operations on them that are familair, like addition subtraction, multiplication,
+and division resulting in the expected semantics for arrays. For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># given two arrays, a and b, and vector c</span>
+</span></span><span style="display:flex;"><span>a <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([[<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">2</span>],[<span style="color:#ae81ff">3</span>,<span style="color:#ae81ff">4</span>]])
+</span></span><span style="display:flex;"><span>b <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([[<span style="color:#ae81ff">4</span>,<span style="color:#ae81ff">3</span>],[<span style="color:#ae81ff">2</span>,<span style="color:#ae81ff">1</span>]])
+</span></span><span style="display:flex;"><span>c <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([<span style="color:#ae81ff">0.5</span>,<span style="color:#ae81ff">2</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># add two arrays</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> a <span style="color:#f92672">+</span> b
+</span></span><span style="display:flex;"><span>array([[<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>],
+</span></span><span style="display:flex;"><span>       [<span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>]])
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># multiply two arrays</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> a <span style="color:#f92672">*</span> b
+</span></span><span style="display:flex;"><span>array([[<span style="color:#ae81ff">4</span>, <span style="color:#ae81ff">6</span>],
+</span></span><span style="display:flex;"><span>       [<span style="color:#ae81ff">6</span>, <span style="color:#ae81ff">4</span>]])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># inverse</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">/</span>a
+</span></span><span style="display:flex;"><span>array([[ <span style="color:#ae81ff">1.</span>        ,  <span style="color:#ae81ff">0.5</span>       ],
+</span></span><span style="display:flex;"><span>       [ <span style="color:#ae81ff">0.33333333</span>,  <span style="color:#ae81ff">0.25</span>      ]])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># sin of all values in array a</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&gt;&gt;&gt;</span> np<span style="color:#f92672">.</span>sin(a)
+</span></span><span style="display:flex;"><span>array([[ <span style="color:#ae81ff">0.84147098</span>,  <span style="color:#ae81ff">0.90929743</span>],
+</span></span><span style="display:flex;"><span>       [ <span style="color:#ae81ff">0.14112001</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">0.7568025</span> ]])
+</span></span></code></pre></div><p>There are nearly 600 functions in the <code>numpy</code> library - this is a brief sample of only the basic ones. Check out the <a href="https://docs.scipy.org/doc/numpy/reference/routines.html">documentation</a>
+to learn more. To give you a sense of how extensive the library is, here are the top-level categories of functions:</p>
+<ul>
+<li>Array creation routines</li>
+<li>Array manipulation routines</li>
+<li>Binary operations</li>
+<li>String operations</li>
+<li>C-Types Foreign Function Interface (numpy.ctypeslib)</li>
+<li>Datetime Support Functions</li>
+<li>Data type routines</li>
+<li>Optionally Scipy-accelerated routines (numpy.dual)</li>
+<li>Mathematical functions with automatic domain (numpy.emath)</li>
+<li>Discrete Fourier Transform (numpy.fft)</li>
+<li>Financial functions</li>
+<li>Functional programming</li>
+<li>NumPy-specific help functions</li>
+<li>Indexing routines</li>
+<li>Input and output</li>
+<li>Linear algebra (numpy.linalg)</li>
+<li>Logic functions</li>
+<li>Masked array operations</li>
+<li>Mathematical functions</li>
+<li>Matrix library (numpy.matlib)</li>
+<li>Miscellaneous routines</li>
+<li>Random sampling (numpy.random)</li>
+<li>Set routines</li>
+<li>Sorting, searching, and counting</li>
+<li>Statistics</li>
+</ul>
+<p>Go experiment with the library and get more familiar with function of interest to you. Now that we have a basic undertanding, let&rsquo;s
+move on to visualizing data representations and transformations within <code>numpy</code> objects.</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/numpy/">Numpy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/data-science/">Data-Science</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

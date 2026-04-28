@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Grammars on CyberSpy</title>
+    <link>https://cyberspy.io/tags/grammars/</link>
+    <description>Recent content in Grammars on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 19 Oct 2017 09:37:23 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/grammars/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Generating Music with Formal Grammars</title>
+      <link>https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/</link>
+      <pubDate>Thu, 19 Oct 2017 09:37:23 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/</guid>
+      <description>&lt;h2 id=&#34;whats-your-grammar-know-about-music&#34;&gt;What&amp;rsquo;s your Grammar Know about Music?&lt;/h2&gt;&#xA;&lt;p&gt;Well, not your Grandma, but &lt;a href=&#34;https://en.wikipedia.org/wiki/Formal_grammar&#34;&gt;grammar&lt;/a&gt;, a field of computer science that formalizes&#xA;language theory. For those unfamiliar with the topic, it&amp;rsquo;s a bit similar to the grammar&#xA;lessons that tortured you in grade school, except with a twist of math!&lt;/p&gt;&#xA;&lt;p&gt;Why do we care about grammars when we are contemplating generating music algorithmically? It&#xA;turns out using a special type of generative grammar known as an L-system is a great way to&#xA;programmatically create our compositions. In the last post, one of the &lt;a href=&#34;http://peterlangston.com/Papers/amc.pdf&#34;&gt;academic papers&lt;/a&gt;&#xA;discussed this technique. Here, I&amp;rsquo;ll summarize some of that discussion and develop examples which we can&#xA;use for our compositions.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

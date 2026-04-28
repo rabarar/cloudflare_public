@@ -1,0 +1,989 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Rob Baruch &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Rob Baruch - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Rob Baruch">
+    <meta itemprop="description" content="Rob Baruch - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Rob Baruch">
+    <meta property="og:description" content="Rob Baruch - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/author/rob-baruch/">
+    <meta property="og:site_name" content="CyberSpy"><meta property="og:type" content="website">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/author/rob-baruch/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/author/rob-baruch/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/author/rob-baruch/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/esp32-on-osx/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/esp32-on-osx/">
+            <img src="/images/esp32.gif" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/esp32-on-osx/">
+            Program the Esp32 with ESP-IDF on Mac OS X
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2019-01-23</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h2 id="programming-the-esp32-on-your-mac">Programming the ESP32 on your Mac!</h2>
+<p>Go out and buy yourself a cheap little <a href="https://www.espressif.com/en">ESP32 SoC</a> and follow these basic instructions to setup your development environment on your Mac. If you want to do some advanced C-programming to control your ESP32, this is for you. If you&rsquo;d rather use <a href="https://www.arduino.cc">Arduino</a> and play with simple sketches then this is not for you &ndash; google how to use Arduino and off you go!</p>
+<h2 id="what-you-will-need">What you will need</h2>
+<p>So, of course you&rsquo;ll need an ESP32 SoC development board. I recommend the <a href="https://www.sparkfun.com/products/13907">SparkFun Thing</a>. Lots of other choices, but this blog post will address some of the specific configuration considerations that you&rsquo;ll need to be aware of when you select this particular device.</p>
+
+        
+            <a href="https://cyberspy.io/articles/esp32-on-osx/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/embedded/">Embedded</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/esp32/">Esp32</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/esp-idf/">Esp-Idf</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+            <img src="/images/teensy36.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+            Making some Noise - Teensy, TGA-Pro, and MIDI
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-05-04</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h2 id="making-some-noise-and-maybe-even-music">Making Some Noise (and maybe even Music)!</h2>
+<p>In this blog post, I&rsquo;ll share my experiences using the <a href="https://www.pjrc.com/store/teensy36.html">Teensy</a> and <a href="https://www.tindie.com/products/Blackaddr/arduino-teensy-guitar-audio-shield/">TGA-Pro Guitar Audio Shield</a> to process audio - both using an audio processing codec as well as MIDI. I&rsquo;ve also included the Yamaha UX16 USB-to-MIDI controller to aid in patching my MIDI channels into the inputs of the Guitar Audio shield.</p>
+<h3 id="teensy---yet-antother-cheap-usb-ucontroller-board">Teensy - Yet antother cheap USB uController board.</h3>
+<p>At the hear of this project is the Teensy 3.6 USB Microcontroller development board. This sub-$30 board is a feature-rich micro-controller using the Cortex M4, floating-point unit, digital and analog pins, and lots of communication protocols (USB, i2C, SPI, Serial, Ethernet). What makes this little USB-attached board so useful are the accompanying software elements:</p>
+
+        
+            <a href="https://cyberspy.io/articles/teensy-tgapro-midi/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/music/">Music</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/audio/">Audio</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/teensy/">Teensy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/midi/">Midi</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/code/pathocaml/">
+    <i class="fas fa-fw fa-code"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/code/pathocaml/">
+            <img src="/images/pathological.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/code/pathocaml/">
+            Pathocaml - Getting Wacky with Functions And Polymorphism
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-03-19</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h3 id="ocaml-on-the-fringes---you-can-do-that">OCaml on the Fringes - You <em>can</em> do that??</h3>
+<p>So, I got bored this afternoon and was contemplating why I was enjoying diving into OCaml more than say Elixir/Erlang for functional programming. The quality of the language that&rsquo;s most captured my attention is the type system.</p>
+<p>When you start playing around with the type system in OCaml you can go from some basic definitions of user-defined types to some pretty cool looking constructs. Let&rsquo;s start of with something pretty transparent and move into something that might actually melt your brain.</p>
+
+        
+            <a href="https://cyberspy.io/code/pathocaml/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/functions/">Functions</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/polymorphism/">Polymorphism</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/pathological/">Pathological</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/ocamlopengl/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ocamlopengl/">
+            <img src="/images/gears.jpeg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ocamlopengl/">
+            OCaml OpenGL - Get into Gear!
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-03-13</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h2 id="ocaml-and-opengl---getting-our-functional-programming-into-gear">OCaml and OpenGL - Getting our Functional Programming into Gear!</h2>
+<p>In my blog post for this day, I thought I&rsquo;d take a look at the OCaml OpenGL library, <a href="https://opam.ocaml.org/packages/lablgl/lablgl.1.05/">lablgl</a>. If you&rsquo;re not already familair with openGL, I strongly suggest that you take a look at one of the tutorials available online. One that I found to be very informative; although written in <strong>c++</strong>, is <a href="http://www.opengl-tutorial.org">opengl-tutorial</a>. Nonetheless, in this post, we&rsquo;ll look at some simple, and not so simple examples written in OCaml. But before we can do that, we need to install the requisite <strong>opam</strong> dependencies. To install <code>lablgl</code>, simply:</p>
+
+        
+            <a href="https://cyberspy.io/articles/ocamlopengl/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/opengl/">OpenGL</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/computer-graphics/">Computer Graphics</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/code/exercism/">
+    <i class="fas fa-fw fa-code"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/code/exercism/">
+            <img src="/images/deamon.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/code/exercism/">
+            Exercism - Get your Code Deamons Out! Heal Your Body!
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-02-28</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h2 id="exercism">Exercis(m)</h2>
+<p>The best way to keep the mind, body, and soul sharp is to <strong>exercise</strong>! No better way to learn new programming paradigms than following this same precept when learning new concepts in an unfamiliar programming language. There are several sites online that afford noobs practice problems - <a href="https://www.hackerrank.com">Hackerrank</a>, <a href="https://www.kaggle.com">kaggle</a> to name a few. But one that I recently  came across, <a href="http://exercism.io">exercism.io</a>, aims to provide not just programming exercises, but a community of folks committed to commenting and sharing both code and criticism on implementations to problem sets across many languages.</p>
+
+        
+            <a href="https://cyberspy.io/code/exercism/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/functional/">Functional</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/self-help/">Self-Help</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/ocaml-rec-var/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ocaml-rec-var/">
+            <img src="/images/desertcamel.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ocaml-rec-var/">
+            Riding the Camel Deeper into the Desert of Code: Records and Variants
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-02-11</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h3 id="extending-and-encapsulating-data---records-and-variants">Extending and Encapsulating Data - Records and Variants</h3>
+<p>Up next on our tour of OCaml are <strong>records</strong> and <strong>variants</strong>. If you are familiar with <code>typedef</code>, <code>struct</code>, and <code>union</code> in <strong>c/c++</strong>, you&rsquo;ll quickly come to understand how to use records and variants in OCaml. We&rsquo;ll start off looking at records, how to define them, use them in functions, and automatically generate common functions from our type definitions. There&rsquo;s more to the eye than what you get in a language like <strong>c</strong>, so pay close attention as we move through the descriptions below. We&rsquo;ll break it down one at a time so you&rsquo;ll have no problems!</p>
+
+        
+            <a href="https://cyberspy.io/articles/ocaml-rec-var/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/ocaml-func/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ocaml-func/">
+            <img src="/images/joecamel.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ocaml-func/">
+            Let&#39;s Get Funky with the Camel
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-02-09</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h2 id="how-many-ways-can-we-get-funky">How many ways can we get Fun(ky)</h2>
+<p>In any programming paradigm, it&rsquo;s critical to understand how we write functions - be they traditional imperative , anonymous , recursive, or functional. In this post, I will break down the different types of functions that you can write in <strong>OCaml</strong>.</p>
+<p>Let&rsquo;s start by examining the imperative function. Here&rsquo;s a simple function that prints out the phrase <em>Hello World!</em> $n$ times, once on each line, and returns the value $n$ as its result.</p>
+
+        
+            <a href="https://cyberspy.io/articles/ocaml-func/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/functions/">Functions</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+
+    
+    <div class="paginator">
+        
+            <a href="/author/rob-baruch/page/3/" class="older"><i class="fa fa-angle-double-left"></i> Older posts</a>
+        
+
+        
+            <a href="/author/rob-baruch/" class="newer">Newer posts <i class="fa fa-angle-double-right"></i></a>
+        
+    </div>
+
+
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            -
+            <a href="https://cyberspy.io/author/rob-baruch/index.xml">rss</a>
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

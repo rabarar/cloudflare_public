@@ -1,0 +1,778 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Making some Noise - Teensy, TGA-Pro, and MIDI &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Making some Noise - Teensy, TGA-Pro, and MIDI - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Making some Noise - Teensy, TGA-Pro, and MIDI">
+    <meta itemprop="description" content="Making some Noise - Teensy, TGA-Pro, and MIDI - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Making some Noise - Teensy, TGA-Pro, and MIDI">
+    <meta property="og:description" content="Making some Noise - Teensy, TGA-Pro, and MIDI - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/teensy36.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/teensy-tgapro-midi/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/teensy-tgapro-midi/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/teensy-tgapro-midi/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+            <img src="/images/teensy36.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/teensy-tgapro-midi/">
+            Making some Noise - Teensy, TGA-Pro, and MIDI
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-05-04</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h2 id="making-some-noise-and-maybe-even-music">Making Some Noise (and maybe even Music)!</h2>
+<p>In this blog post, I&rsquo;ll share my experiences using the <a href="https://www.pjrc.com/store/teensy36.html">Teensy</a> and <a href="https://www.tindie.com/products/Blackaddr/arduino-teensy-guitar-audio-shield/">TGA-Pro Guitar Audio Shield</a> to process audio - both using an audio processing codec as well as MIDI. I&rsquo;ve also included the Yamaha UX16 USB-to-MIDI controller to aid in patching my MIDI channels into the inputs of the Guitar Audio shield.</p>
+<h3 id="teensy---yet-antother-cheap-usb-ucontroller-board">Teensy - Yet antother cheap USB uController board.</h3>
+<p>At the hear of this project is the Teensy 3.6 USB Microcontroller development board. This sub-$30 board is a feature-rich micro-controller using the Cortex M4, floating-point unit, digital and analog pins, and lots of communication protocols (USB, i2C, SPI, Serial, Ethernet). What makes this little USB-attached board so useful are the accompanying software elements:</p>
+<ul>
+<li><a href="https://www.pjrc.com/teensy/teensyduino.html">Teensyduino</a> - An ardiuno-like IDE for the Teensy</li>
+<li><a href="https://www.pjrc.com/teensy/td_libs.html">Extensive code libraries</a> - An Awesome collection of libraries compatible with the Teensy. Additionally, many of the <a href="https://arduino.cc">arduino</a> libraries are compatible (or are easily modified) with the Teensy.</li>
+</ul>
+<p>To get started, be sure to have the latest version of the arduino IDE installed, and then visit the <a href="https://www.pjrc.com/teensy/td_download.html">Teensyduino install</a> page to get setup for Teensyduino.</p>
+<h3 id="tga-pro-guitar-audio-shield">TGA-Pro Guitar Audio Shield</h3>
+<p><img src="/images/tgapro.jpg" alt="TGA-Pro"></p>
+<p>Now that you&rsquo;re all set to rock and roll with your Teensy development, let&rsquo;s add the TGA Pro Guitar Audio shield to the mix. This board allows us to mate our Teensy to the shield, access MIDI and codec audio units and process audio programmatically through the Teensy!</p>
+<p>In addition to the board, the developer also offers a Teensy library just for the board, <a href="https://github.com/Blackaddr/BAGuitar">BAGuitar Library</a>. Before installing the library, be sure to install the dependent <a href="https://github.com/Blackaddr/DmaSpi">Dma-Spi library</a>.</p>
+<h3 id="sanity-check-first-things-first">Sanity Check: First things First.</h3>
+<p>Before moving forward, it&rsquo;s a good idea to verify that your setup works, so I strongly suggest running the BAGuitar <strong>Try Me First</strong> sketch. This sketch verifies that the Teensy 3.6 has been installed properly in the TGA Pro socket and can be programmed. We also test the MIDI ports on the TGA Pro. For this test you&rsquo;ll need a MIDI cable so we can loop the input to the output.</p>
+<pre tabindex="0"><code>
+#include &lt;Wire.h&gt;
+#include &lt;Audio.h&gt;
+#include &lt;MIDI.h&gt;
+
+MIDI_CREATE_DEFAULT_INSTANCE();
+using namespace midi;
+
+AudioInputI2S            i2sIn;
+AudioOutputI2S           i2sOut;
+
+// Audio connections, just connect the I2S input directly to the I2S output.
+AudioConnection      patch0(i2sIn,0, i2sOut, 0);
+AudioConnection      patch1(i2sIn,1, i2sOut, 1);
+
+AudioControlWM8731      codecControl; // needed to enable the codec
+
+unsigned long t=0;
+const int usrLED = 16; // the location of the GTA Pro user LED (not the LED on the Teensy itself)
+int usrLEDState = 0;
+
+void setup() {
+
+  // Configure the user LED pin as output
+  pinMode(usrLED, OUTPUT);
+  digitalWrite(usrLED, usrLEDState);
+
+  // Enable the MIDI to listen on all channels
+  MIDI.begin(MIDI_CHANNEL_OMNI);  
+  Serial.begin(57600); // Enable the serial monitor
+  Wire.begin(); // Enable the I2C bus for controlling the codec
+  delay(5);
+  
+  delay(100);
+  codecControl.disable(); // Turn off the codec first (in case it was in an unknown state)
+  delay(100);
+  AudioMemory(24);
+
+  Serial.println(&#34;Enabling codec...\n&#34;);
+  codecControl.enable(); // Enable the codec
+  delay(100);
+  
+
+}
+
+void loop() {  
+  
+  ///////////////////////////////////////////////////////////////////////
+  // MIDI TESTING
+  // Connect a loopback cable between the MIDI IN and MIDI OUT on the
+  // GTA Pro.  This test code will periodically send MIDI events which
+  // will loop back and get printed in the Serial Monitor.
+  ///////////////////////////////////////////////////////////////////////
+  DataByte note, velocity, channel, d1, d2;
+
+  // Send MIDI OUT
+  int cc, val=0xA, channelSend = 1;
+  for (cc=32; cc&lt;40; cc++) {
+    MIDI.sendControlChange(cc, val, channelSend); val++; channelSend++;
+    delay(100);
+    MIDI.sendNoteOn(10, 100, channelSend);
+    delay(100);
+  }
+  
+  if (MIDI.read()) {                    // Is there a MIDI message incoming ?
+    MidiType type = MIDI.getType();
+    Serial.println(String(&#34;MIDI IS WORKING!!!&#34;));
+    switch (type) {
+      case NoteOn:
+        note = MIDI.getData1();
+        velocity = MIDI.getData2();
+        channel = MIDI.getChannel();
+        if (velocity &gt; 0) {
+          Serial.println(String(&#34;Note On:  ch=&#34;) + channel + &#34;, note=&#34; + note + &#34;, velocity=&#34; + velocity);
+        } else {
+          Serial.println(String(&#34;Note Off: ch=&#34;) + channel + &#34;, note=&#34; + note);
+        }
+        break;
+      case NoteOff:
+        note = MIDI.getData1();
+        velocity = MIDI.getData2();
+        channel = MIDI.getChannel();
+        Serial.println(String(&#34;Note Off: ch=&#34;) + channel + &#34;, note=&#34; + note + &#34;, velocity=&#34; + velocity);
+        break;
+      default:
+        d1 = MIDI.getData1();
+        d2 = MIDI.getData2();
+        Serial.println(String(&#34;Message, type=&#34;) + type + &#34;, data = &#34; + d1 + &#34; &#34; + d2);
+    }
+    t = millis();
+  }
+
+  // If no MIDI IN activity, print a message every 10 seconds
+  if (millis() - t &gt; 10000) {
+    t += 10000;
+    Serial.println(&#34;(no MIDI activity, check cables)&#34;);
+  }
+
+  // Toggle the USR LED state
+  usrLEDState = ~usrLEDState;
+  digitalWrite(usrLED, usrLEDState);
+
+}
+</code></pre><p>If all goes well, the Serial Monitor will display information about the MIDI messages being sent and received on the MIDI I/O ports. Assuming all&rsquo;s well with the sketch above, let&rsquo;s go further into the TGA Pro shield.</p>
+<h3 id="code-library-audio">Code Library: Audio</h3>
+<p>As mentioned there&rsquo;s an extensive collection of libraries for the Teensy. One in particular is of interest to us: <a href="https://github.com/PaulStoffregen/Audio">Audio</a>. Download, compress, and install the library into the Arduino IDE.</p>
+<p>There are lots of Example sketches available with the library. Take a look at them under the File-&gt;Example-&gt;Audio menu. Speifically, let&rsquo;s look at the File-&gt;Example-&gt;Audio-&gt;Synthesis-&gt;Guitar sketch. This sketch will simulate the strumming of guitar chords!!</p>
+<p>Before looking at the code, keep in mind that the Audio library knows nothing about the TGA Pro board. Rather it&rsquo;s written for one of the audio shields sold by the Teensy folks. So you are going to want to modify the code slightly to use the codec that&rsquo;s on the TGA-Pro audio shield. Recall from our <strong>Try Me First</strong> sketch in the BAGuitar Library, the code instantiated our codec using the following line of code:</p>
+<pre tabindex="0"><code>AudioControlWM8731      codecControl; // needed to enable the codec
+</code></pre><p>In the Guitar Sketch, it&rsquo;s assuming that we have a diffent codec:</p>
+<pre tabindex="0"><code>AudioControlSGTL5000     sgtl5000_1;
+</code></pre><p>Replacing our codec instantiations and all instances of <code>sgl5000_1</code> with <code>codeControl</code> should make this sketch compatible with the TGA Pro Guitar shield.</p>
+<p>Now that we&rsquo;re using our codec, let&rsquo;s also discuss the general concepts of the Teensy Audio library. I strongly recommend a visit the the <a href="https://www.pjrc.com/teensy/td_libs_Audio.html">documentation</a>. In general, the Audio library starts by creating Audio objects and linking them in a processing chain. There&rsquo;s even a <a href="https://www.pjrc.com/teensy/gui/index.html">GUI tool</a> that will allow you to draw the flow of objects, link them together, and export the code for your sketch!</p>
+<p>Using the GUI and exporting the sketch, we&rsquo;d get the following code:</p>
+<pre tabindex="0"><code>AudioSynthKarplusStrong  string1;
+AudioSynthKarplusStrong  string2;
+AudioSynthKarplusStrong  string3;
+AudioSynthKarplusStrong  string4;
+AudioSynthKarplusStrong  string5;
+AudioSynthKarplusStrong  string6;
+AudioMixer4              mixer1;
+AudioMixer4              mixer2;
+AudioOutputI2S           i2s1;
+AudioConnection          patchCord1(string1, 0, mixer1, 0);
+AudioConnection          patchCord2(string2, 0, mixer1, 1);
+AudioConnection          patchCord3(string3, 0, mixer1, 2);
+AudioConnection          patchCord4(string4, 0, mixer1, 3);
+AudioConnection          patchCord5(mixer1, 0, mixer2, 0);
+AudioConnection          patchCord6(string5, 0, mixer2, 1);
+AudioConnection          patchCord7(string6, 0, mixer2, 2);
+AudioConnection          patchCord8(mixer2, 0, i2s1, 0);
+AudioConnection          patchCord9(mixer2, 0, i2s1, 1);
+</code></pre><p>The tool also supports importing code and rendering a patch graph (although, I think that may not be working properly).</p>
+<p>Our flow-graph looks like:</p>
+<p><img src="/images/asdt-graph.jpg" alt="Flow"></p>
+<p>The rest of our sketch is just like any ordinary arduino sketch. We define a <strong>setup()</strong> and a <strong>loop()</strong> function and we&rsquo;re done!</p>
+<p>The <strong>setup()</strong> function allocates Audio memory, sets the mixer gains, and initializes the codec.</p>
+<p>The <strong>loop()</strong> function is where the action is. Basically, the loop strums through a chord progression. But what&rsquo;s a chord? Take a look at the <strong>chords.h</strong> header file and you&rsquo;ll demystify what&rsquo;s actually going on. Here&rsquo;s a sample from the header file.</p>
+<pre tabindex="0"><code>const float Cmajor[6] = {      0, NOTE_C3, NOTE_E3, NOTE_G3, NOTE_C4, NOTE_E4};  // C - E - G
+</code></pre><p>and Notes are defined above as:</p>
+<pre tabindex="0"><code>#define NOTE_E2   82.41
+#define NOTE_F2   87.31
+#define NOTE_Fs2  92.50
+#define NOTE_G2   98.00
+#define NOTE_Gs2 103.82
+...
+</code></pre><p>So basically we create an array of audio frequencies that comprise a note! The functions <strong>strum_up</strong> and <strong>strum_down</strong> turn on and off the notes that are defined in the cord with a given delay and velocity to synthesis the guitar strumming sound.</p>
+<p>The full sketch is below:</p>
+<pre tabindex="0"><code>#include &lt;Audio.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;SD.h&gt;
+#include &lt;SPI.h&gt;
+#include &lt;SerialFlash.h&gt;
+
+#include &#34;chords.h&#34;
+
+// Special thanks to Matthew Rahtz - http://amid.fish/karplus-strong/
+
+AudioSynthKarplusStrong  string1;
+AudioSynthKarplusStrong  string2;
+AudioSynthKarplusStrong  string3;
+AudioSynthKarplusStrong  string4;
+AudioSynthKarplusStrong  string5;
+AudioSynthKarplusStrong  string6;
+AudioMixer4              mixer1;
+AudioMixer4              mixer2;
+AudioOutputI2S           i2s1;
+AudioConnection          patchCord1(string1, 0, mixer1, 0);
+AudioConnection          patchCord2(string2, 0, mixer1, 1);
+AudioConnection          patchCord3(string3, 0, mixer1, 2);
+AudioConnection          patchCord4(string4, 0, mixer1, 3);
+AudioConnection          patchCord5(mixer1, 0, mixer2, 0);
+AudioConnection          patchCord6(string5, 0, mixer2, 1);
+AudioConnection          patchCord7(string6, 0, mixer2, 2);
+AudioConnection          patchCord8(mixer2, 0, i2s1, 0);
+AudioConnection          patchCord9(mixer2, 0, i2s1, 1);
+//AudioControlSGTL5000     sgtl5000_1;
+AudioControlWM8731      codecControl; // needed to enable the codec
+
+const int finger_delay = 5;
+const int hand_delay = 220;
+
+int chordnum=0;
+
+void setup() {
+  AudioMemory(15);
+  codecControl.enable();
+  codecControl.volume(0.6);
+  mixer1.gain(0, 0.15);
+  mixer1.gain(1, 0.15);
+  mixer1.gain(2, 0.15);
+  mixer1.gain(3, 0.15);
+  mixer2.gain(1, 0.15);
+  mixer2.gain(2, 0.15);
+  delay(700);
+}
+
+void strum_up(const float *chord, float velocity);
+void strum_dn(const float *chord, float velocity);
+
+void loop() {
+  const float *chord;
+
+  // each time through the loop, play a different chord
+  if (chordnum == 0) {
+    chord = Cmajor;
+    Serial.println(&#34;C major&#34;);
+    chordnum = 1;
+  } else if (chordnum == 1) {
+    chord = Gmajor;
+    Serial.println(&#34;G major&#34;);
+    chordnum = 2;
+  } else if (chordnum == 2) {
+    chord = Aminor;
+    Serial.println(&#34;A minor&#34;);
+    chordnum = 3;
+  } else {
+    chord = Eminor;
+    Serial.println(&#34;E minor&#34;);
+    chordnum = 0;
+  }
+
+  // then strum the 6 string several times
+  strum_up(chord, 1.0);
+  delay(hand_delay);
+  delay(hand_delay);
+  strum_up(chord, 1.0);
+  delay(hand_delay);
+  strum_dn(chord, 0.8);
+  delay(hand_delay);
+  delay(hand_delay);
+  strum_dn(chord, 0.8);
+  delay(hand_delay);
+  strum_up(chord, 1.0);
+  delay(hand_delay);
+  strum_dn(chord, 0.8);
+  delay(hand_delay);
+  strum_up(chord, 1.0);
+  delay(hand_delay);
+  delay(hand_delay);
+  strum_up(chord, 1.0);
+  delay(hand_delay);
+  strum_dn(chord, 0.7);
+  delay(hand_delay);
+  delay(hand_delay);
+  strum_dn(chord, 0.7);
+  delay(hand_delay);
+  strum_up(chord, 1.0);
+  delay(hand_delay);
+  strum_dn(chord, 0.7);
+  delay(hand_delay);
+
+  Serial.print(&#34;Max CPU Usage = &#34;);
+  Serial.print(AudioProcessorUsageMax(), 1);
+  Serial.println(&#34;%&#34;);
+}
+
+void strum_up(const float *chord, float velocity)
+{
+  if (chord[0] &gt; 20.0) string1.noteOn(chord[0], velocity);
+  delay(finger_delay);
+  if (chord[1] &gt; 20.0) string2.noteOn(chord[1], velocity);
+  delay(finger_delay);
+  if (chord[2] &gt; 20.0) string3.noteOn(chord[2], velocity);
+  delay(finger_delay);
+  if (chord[3] &gt; 20.0) string4.noteOn(chord[3], velocity);
+  delay(finger_delay);
+  if (chord[4] &gt; 20.0) string5.noteOn(chord[4], velocity);
+  delay(finger_delay);
+  if (chord[5] &gt; 20.0) string6.noteOn(chord[5], velocity);
+  delay(finger_delay);
+}
+
+void strum_dn(const float *chord, float velocity)
+{
+  if (chord[5] &gt; 20.0) string1.noteOn(chord[5], velocity);
+  delay(finger_delay);
+  if (chord[4] &gt; 20.0) string2.noteOn(chord[4], velocity);
+  delay(finger_delay);
+  if (chord[3] &gt; 20.0) string3.noteOn(chord[3], velocity);
+  delay(finger_delay);
+  if (chord[2] &gt; 20.0) string4.noteOn(chord[2], velocity);
+  delay(finger_delay);
+  if (chord[1] &gt; 20.0) string5.noteOn(chord[1], velocity);
+  delay(finger_delay);
+  if (chord[0] &gt; 20.0) string6.noteOn(chord[0], velocity);
+  delay(finger_delay);
+}
+</code></pre><h3 id="midi-mania">MIDI Mania!</h3>
+<p>All of the processing above was done using the codec. But what if we want to receive or send MIDI messages? How can we use the TGA-Pro to interact with the MIDI protocol?</p>
+<p>First you have to understand that MIDI is nothing more than a serial bus protocol that defines messages that describe musical objects and properties. To actually make sound, we still need to drive frequencies through and audio codec!</p>
+<h3 id="basic-midi-with-the-tga-pro-shield">Basic MIDI with the TGA Pro Shield</h3>
+<p>The most basic MIDI processing to consider using the TGA Pro shield is receiving MIDI messages on the shield through the MIDI input port</p>
+<p>Let&rsquo;s take a look at how we might write a sketch to display incoming MIDI messages.</p>
+<p>Before we describe our <strong>setup</strong> and <strong>loop</strong> functions, we need to first include the <code>MIDI.h</code> header file for the MIDI library, and then create a MIDI instance. <code>MIDI_CREATE_INSTANCE(HardwareSerial, Serial1, MIDI);</code> For more information in the parameters, see the documentation in the MIDI Library.</p>
+<p>Now that we&rsquo;ve established our MIDI instance, we can setup that instance by calling <code>MIDI.begin(MIDI_CHANNEL_OMNI);</code> We&rsquo;re all set to process MIDI on our instance. So let&rsquo;s jump to our <strong>loop</strong> function. Here we check to see if there&rsquo;s a MIDI message ready to be read, and if so we get the message type and extract the MIDI object and property information so we can write it to the Serial Monitor screen.</p>
+<p>So all this does is demonstrate that we&rsquo;re getting MIDI messages from our MIDI device. But wait, where&rsquo;s the sound? There is no sound. That only occurs when you render the messages and process it through and audio processor (like a codec). More on that next.</p>
+<p>But first, even getting this sketch to properly receive MIDI messages may be a challenge depending on how you connect your MIDI devices to the input. If you&rsquo;re using a Mac for example, you may need to use the <strong>Audio MIDI Setup</strong> application. Or, you might be able to simplify things by using an application like <strong>MidiKeys</strong> that allows you to select where to send the MIDI output.</p>
+<p><img src="/images/midikeys.jpg" alt="Midi-Keys"></p>
+<pre tabindex="0"><code>#include &lt;MIDI.h&gt;
+
+MIDI_CREATE_INSTANCE(HardwareSerial, Serial1, MIDI);
+
+void setup() {
+  MIDI.begin(MIDI_CHANNEL_OMNI);
+  Serial.begin(57600);
+  Serial.println(&#34;MIDI Input Test&#34;);
+}
+
+unsigned long t=0;
+
+void loop() {
+  int type, note, velocity, channel, d1, d2;
+  //Serial.println(&#34;waiting for MIDI msg...&#34;);
+  if (MIDI.read()) {                    // Is there a MIDI message incoming ?
+    Serial.println(&#34;got a MIDI msg...&#34;);
+    byte type = MIDI.getType();
+    switch (type) {
+      case midi::NoteOn:
+        note = MIDI.getData1();
+        velocity = MIDI.getData2();
+        channel = MIDI.getChannel();
+        if (velocity &gt; 0) {
+          Serial.println(String(&#34;Note On:  ch=&#34;) + channel + &#34;, note=&#34; + note + &#34;, velocity=&#34; + velocity);
+        } else {
+          Serial.println(String(&#34;Note Off: ch=&#34;) + channel + &#34;, note=&#34; + note);
+        }
+        break;
+      case midi::NoteOff:
+        note = MIDI.getData1();
+        velocity = MIDI.getData2();
+        channel = MIDI.getChannel();
+        Serial.println(String(&#34;Note Off: ch=&#34;) + channel + &#34;, note=&#34; + note + &#34;, velocity=&#34; + velocity);
+        break;
+      default:
+        d1 = MIDI.getData1();
+        d2 = MIDI.getData2();
+        Serial.println(String(&#34;Message, type=&#34;) + type + &#34;, data = &#34; + d1 + &#34; &#34; + d2);
+    }
+    t = millis();
+  }
+  if (millis() - t &gt; 10000) {
+    t += 10000;
+    Serial.println(&#34;(inactivity)&#34;);
+  }
+}
+</code></pre><h3 id="midi--sound">MIDI + Sound</h3>
+<p>We demonstrated how to receive MIDI messages and print the objects and properties of those messages to the Serial Monitor, but that&rsquo;s not too exciting. Let&rsquo;s next look at how we might make some sound from those messages.</p>
+<p>In order to make our MIDI messages render, we&rsquo;ll need to look at yet another library - <a href="https://github.com/TeensyAudio/Wavetable-Synthesis">Wavetable-Synthesis</a>. This library does a lot of cool things that result in producing sound from our MIDI messages. There are two key features of the library:</p>
+<ul>
+<li>Soundfont decoding.</li>
+<li>Wavetable class object.</li>
+</ul>
+<p>What&rsquo;s a soundfont? Just as the name implies, it&rsquo;s a collection of sound samples and properties that describe an instrument and its corresponding sounds at certain notes in the MIDI protocol. We can think of a soundfont no differently than a character font for printing. Depending on the style of the writing, we can select the font that best conveys the tone of our printing (okay, pun intended!!).</p>
+<p>Next, the library defines a <strong>Wavetable</strong> class library that manipulates these objects and lets us render them to an audio processor. In order to understand how to use the <strong>Wavetable</strong> class, it&rsquo;s imperative that you review the <a href="https://teensyaudio.github.io/Wavetable-Synthesis/html/index.html">documentation</a>. It&rsquo;s extensive and well worth the reading!</p>
+<p>Assuming you&rsquo;ve read the docs, take a look at the <a href="https://github.com/rabarar/GeneralMidiSynth-TGAPro">repo</a> I wrote that modifies an example sketch to use it with the TGA-Pro. Program the Teensy with this sketch, connect your MidiKeys application to the input of the TGA-Pro shield, and listen to the sound rendered out of the TGA-Pro OUTPUT port!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/music/">Music</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/audio/">Audio</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/teensy/">Teensy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/midi/">Midi</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

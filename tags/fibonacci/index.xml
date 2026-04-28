@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Fibonacci on CyberSpy</title>
+    <link>https://cyberspy.io/tags/fibonacci/</link>
+    <description>Recent content in Fibonacci on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 15 Oct 2017 17:10:12 -0400</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/fibonacci/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Basic Math Concepts made Complicated Quickly</title>
+      <link>https://cyberspy.io/articles/2017-10-15t171012-0400--basic-math-concepts-made-complicated/</link>
+      <pubDate>Sun, 15 Oct 2017 17:10:12 -0400</pubDate>
+      <guid>https://cyberspy.io/articles/2017-10-15t171012-0400--basic-math-concepts-made-complicated/</guid>
+      <description>&lt;h1 id=&#34;fibonacci---whats-in-a-name&#34;&gt;Fibonacci - What&amp;rsquo;s in a Name&amp;hellip;&lt;/h1&gt;&#xA;&lt;h3 id=&#34;the-man-the-myth&#34;&gt;The man, the myth&lt;/h3&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Fibonacci&#34;&gt;Leonardo Fibonacci&lt;/a&gt; was a mathematician who&#xA;lived in the middle ages and was held in high esteem for his prowess as a talented&#xA;mathematician. Best known for his &lt;a href=&#34;https://en.wikipedia.org/wiki/Fibonacci_number&#34;&gt;Fibonacci Sequence&lt;/a&gt; which&#xA;seemingly is simple to define, yet it&amp;rsquo;s limit point (of the ratio of the last two elements of the sequence)&#xA;(also known as the Greek letter Phi). The mysticism around the Golden ratio abounds due to its correlation with many&#xA;natural element - both living things as well as dynamic processes.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

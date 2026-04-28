@@ -1,0 +1,464 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Generating Music with Formal Grammars &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Generating Music with Formal Grammars - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Generating Music with Formal Grammars">
+    <meta itemprop="description" content="Generating Music with Formal Grammars - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Generating Music with Formal Grammars">
+    <meta property="og:description" content="Generating Music with Formal Grammars - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-10-19t093723-0400--generatig-music-with-formal-grammars/">
+            Generating Music with Formal Grammars
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-10-19</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/musings/">Musings</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h2 id="whats-your-grammar-know-about-music">What&rsquo;s your Grammar Know about Music?</h2>
+<p>Well, not your Grandma, but <a href="https://en.wikipedia.org/wiki/Formal_grammar">grammar</a>, a field of computer science that formalizes
+language theory. For those unfamiliar with the topic, it&rsquo;s a bit similar to the grammar
+lessons that tortured you in grade school, except with a twist of math!</p>
+<p>Why do we care about grammars when we are contemplating generating music algorithmically? It
+turns out using a special type of generative grammar known as an L-system is a great way to
+programmatically create our compositions. In the last post, one of the <a href="http://peterlangston.com/Papers/amc.pdf">academic papers</a>
+discussed this technique. Here, I&rsquo;ll summarize some of that discussion and develop examples which we can
+use for our compositions.</p>
+<h3 id="introduction-to-l-systems">Introduction to L-Systems</h3>
+<p>L-Systems are types of formal grammars known as a parallel rewriting system. We define an alphabet, and production rules
+on that alphabet which transforms our alphabet according to these rules. The rules are typically recursive and
+result in transforming strings from shorter sequences to longer ones through the replacements. Many of these systems
+resemble biological cell growth models in plants and were motivated from such by Aristid Lindenmayer who was a botanist.</p>
+<p>Because of the recursive nature of L-Systems, they tend to have self-similar, or fractal-like, properties. Complexity arises as
+we iterate the number of replacement cycles. Each cycle creates a further dimensioned transformation that adds complexity to
+our sequence.</p>
+<p>Let&rsquo;s look a a simple example to get a feel for how we define an alphabet and a replacement ruleset:</p>
+<ul>
+<li>variable: $A, B$</li>
+<li>axiom: $A$</li>
+<li>rules: $(A \to AB), (B \to A)$</li>
+</ul>
+<p>Our alphabet consists of ${A, B}$. We define $A$ as an axiom. And we define two replacement rules, $(A \to AB), (B \to A)$.</p>
+<p>So if we start out with our axiom, $A$, let&rsquo;s see what we&rsquo;d generate after $n=5$ iterations.</p>
+<ul>
+<li>$n=0:$        $A$</li>
+<li>$n=1:$        $AB$</li>
+<li>$n=2:$        $ABA$</li>
+<li>$n=3:$        $ABAAB$</li>
+<li>$n=4:$        $ABAABABA$</li>
+<li>$n=5:$        $ABAABABAABAAB$</li>
+</ul>
+<p>A few observations. What do you notices about the growth property of this L-System? Turns out it&rsquo;s a Fibonacci sequence. Recall in
+my post on the golden ratio that this sequence often arises in biological and other growth systems.</p>
+<p>Secondly, what does any of this have to do with making music? Well, how we choose to interpret our generated strings and map our alphabet
+to musical structures ultimately results in composition.</p>
+<p>Let&rsquo;s see if we can make this more tangible. Here&rsquo;s a great <a href="http://www.modularbrains.net/support/SteliosManousakis-Musical_L-systems.pdf">paper</a> by
+Stelios Manousakis that describes using many different types of L-systems at length for music generation. Stelios exhaustivly enumerates many
+variations on both L-System grammars as well as interpretation models on those grammars. I will only be superficial here so as to show the
+workflow. I&rsquo;ll leave it up to you (the invisible reader) to experiment with more sophisticated grammars and interpretational overlays.</p>
+<p>So for first crack at an interpretation, let&rsquo;s create the following mappings:</p>
+<p>Melodic Mapping:</p>
+<ul>
+<li>$A$ $a-c-e-g$</li>
+<li>$B$ $g-e-c-d$</li>
+</ul>
+<p>where $a$ through $g$ are the notes in the major scale.</p>
+<p>Rhthmic Mapping:</p>
+<ul>
+<li>$A$ $q,t-t-t,e-e-e-e,q$</li>
+<li>$B$ $t-t-t,e-e-e-e,t-t-t,q$</li>
+</ul>
+<p>where $q$ is a quarter note, $t-t-t$ is a triplet, and $e-e-e-e$ are four eighth notes.</p>
+<p>To implememt our mapping, we could first convert our L-System String into a rhythm, and then map a melody into the generated
+rhythmic string.</p>
+<p>Given the sequence $ABAABABAABAAB$, let&rsquo;s construct an implementation.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>PATTERN1<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;q t t t e e e e q &#34;</span>
+</span></span><span style="display:flex;"><span>PATTERN2<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;t t t e e e e t t t q &#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;</span>$1<span style="color:#e6db74">&#34;</span> | sed -e <span style="color:#e6db74">&#34;s/A/</span>$PATTERN1<span style="color:#e6db74">/g&#34;</span> -e <span style="color:#e6db74">&#34;s/B/</span>$PATTERN2<span style="color:#e6db74">/g&#34;</span>
+</span></span></code></pre></div><p>If we run our script, on our generated string, $ABAABABAABAAB$ we&rsquo;d generate a rhythmic pattern like:</p>
+<pre tabindex="0"><code>sh ./rep.sh ABAABABAABAAB  | fold -60
+q t t t e e e e q t t t e e e e t t t q q t t t e e e e q q
+t t t e e e e q t t t e e e e t t t q q t t t e e e e q t t
+t e e e e t t t q q t t t e e e e q q t t t e e e e q t t t
+e e e e t t t q q t t t e e e e q q t t t e e e e q t t t e
+e e e t t t q
+</code></pre><p>Now that we have a rhythm, we can substitute our rhythmic placeholders with notes from our sequence.</p>
+<p>All of this was notional. The patterns that we would use for both rhythmic and melodic substitutions presupposes an implementation for
+such representations.</p>
+<p>Let&rsquo;s pause now that we know the general ideas and take a look at a specific musical implementation that renders both
+melodic and rhythmic sequences that we can render to an audio device. Specifically, in my next post, we&rsquo;ll look at
+<a href="https://github.com/shimpe/expremigen">expremigen</a>.</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/grammars/">Grammars</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/-music/"> Music</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/-algorithmic/"> Algorithmic</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

@@ -1,0 +1,802 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Channel Your Inner Gopher &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Channel Your Inner Gopher - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Channel Your Inner Gopher">
+    <meta itemprop="description" content="Channel Your Inner Gopher - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Channel Your Inner Gopher">
+    <meta property="og:description" content="Channel Your Inner Gopher - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/channel-inner-gopher.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/channelyourgopher/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/channelyourgopher/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/channelyourgopher/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/channelyourgopher/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/channelyourgopher/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/channelyourgopher/">
+            <img src="/images/channel-inner-gopher.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/channelyourgopher/">
+            Channel Your Inner Gopher
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-12-13</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h3 id="channeling-your-inner-gopher---literally-reflecting-upon-channels">Channeling your Inner Gopher - (Literally) Reflecting upon Channels</h3>
+<p>Many gophers are likely familiar with the communication paradigm, <em>channels</em>. An elegant solution to communicate (uni or bidirectionally) typed information among go-routines. In it&rsquo;s simplest form, we declare as type-valued channel variable, <strong>make</strong> it, and then send and receive data through it. Easy enough!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">simpleChan</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span> = make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">c</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>) {
+</span></span><span style="display:flex;"><span>                <span style="color:#75715e">// send important data to the channel</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">c</span> <span style="color:#f92672">&lt;-</span> <span style="color:#ae81ff">42</span>
+</span></span><span style="display:flex;"><span>                close(<span style="color:#a6e22e">c</span>)
+</span></span><span style="display:flex;"><span>        }(<span style="color:#a6e22e">simpleChan</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// receive data</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">num</span> <span style="color:#f92672">:=</span> <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">simpleChan</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;got %d\n&#34;</span>, <span style="color:#a6e22e">num</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>In our trivial example above, we create an <code>chan int</code> typed-channel and initialize it using <code>make</code>.</p>
+<p>Next, we define a go-routine that will send data to the channel we pass into our function. In our main program, we block on the channel until we receive the data sent from our go-routine and print out out before exiting.</p>
+<h3 id="channels-of-channels">Channels of Channels</h3>
+<p>Simple enough. But what happens when we get more complicated and require a more complex concurrent programming paradigm. Say, for example, we want to create multiple channels, or better still channels that communicate channels among go-routines. Wait, what? We can send a channel down a channel?? Woah! <strong><a href="https://en.wikipedia.org/wiki/Being_John_Malkovich">Malkovich Malkovich</a></strong>.</p>
+<h4 id="slices-of-channels">Slices of Channels</h4>
+<p>First, let&rsquo;s discuss the simple use-case of multiple channels. Envision the use-case where a master process is coordinating messages among a group of go-routines. One approach for implementing this paradigm is to create a channel for each subordinate go-routine and accumulating the channels into an array or a map. Regardless, we need to be able to receive messages for any channel that sends data from our go-routine, and send data to any go-routine that needs a message. For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">MAX_GO</span> = <span style="color:#ae81ff">5</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">magic</span> <span style="color:#66d9ef">int</span> = <span style="color:#ae81ff">42</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">list</span> []<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">simpleChan</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">0</span>; <span style="color:#a6e22e">i</span> &lt; <span style="color:#a6e22e">MAX_GO</span>; <span style="color:#a6e22e">i</span><span style="color:#f92672">++</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">simpleChan</span> = make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">list</span> = append(<span style="color:#a6e22e">list</span>, <span style="color:#a6e22e">simpleChan</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">c</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>) {
+</span></span><span style="display:flex;"><span>                        <span style="color:#75715e">// send important data to the channel</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">c</span> <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">magic</span>
+</span></span><span style="display:flex;"><span>                }(<span style="color:#a6e22e">simpleChan</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// receive data</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">ch</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">list</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">num</span> <span style="color:#f92672">:=</span> <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">list</span>[<span style="color:#a6e22e">ch</span>]
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;got %d\n&#34;</span>, <span style="color:#a6e22e">num</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>But there&rsquo;s a problem in the code above. In this trivial example, we are not taking into account the possibility of one (or more) of our routines blocking the remaining routines from receiving data on their respective channels. Enter keywords <code>select</code> and <code>default</code>. Simply attempting to read from our channel when no data is available will result in our go-routine blocking. By using <code>select</code> and <code>default</code> together, we can avoid blocking and move on to the next execution point in our code when and if there is no data to receive on the current channel.</p>
+<p>Also note in this trivial example, we only look to read from each channel one time as we iterate through the slice. A more realistic solution would iterate until some completion condition is reached. Take a look:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;time&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">MAX_GO</span> = <span style="color:#ae81ff">5</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">magic</span> <span style="color:#66d9ef">int</span> = <span style="color:#ae81ff">42</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">list</span> []<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">simpleChan</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">0</span>; <span style="color:#a6e22e">i</span> &lt; <span style="color:#a6e22e">MAX_GO</span>; <span style="color:#a6e22e">i</span><span style="color:#f92672">++</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">simpleChan</span> = make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">list</span> = append(<span style="color:#a6e22e">list</span>, <span style="color:#a6e22e">simpleChan</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">c</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">int</span>) {
+</span></span><span style="display:flex;"><span>                        <span style="color:#75715e">// send important data to the channel</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">c</span> <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">magic</span>
+</span></span><span style="display:flex;"><span>                }(<span style="color:#a6e22e">simpleChan</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// receive data</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">done</span> <span style="color:#66d9ef">bool</span> = <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">start</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Now</span>()
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">done</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">true</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">ch</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">list</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">num</span> <span style="color:#f92672">:=</span> <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">list</span>[<span style="color:#a6e22e">ch</span>]:
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;got %d\n&#34;</span>, <span style="color:#a6e22e">num</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">t</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Now</span>()
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">t</span>.<span style="color:#a6e22e">Sub</span>(<span style="color:#a6e22e">start</span>) &gt; <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Second</span><span style="color:#f92672">*</span><span style="color:#ae81ff">5</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">done</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>In the example above, we set our <code>done</code> flag after five seconds elapses. Any messages sent during that time are read and then we exit our <code>select</code> loop after the timeout.</p>
+<p>Okay, a better example, but still somewhat contrived. Let&rsquo;s move on to a bidirectional example. Imagine a ping-pong game where there is one player on one side of the table, and $n$ players on the other side. We send a ping to the other side, and they respond with a pong. We can keep score too and stop the routine after we exchange $k$ messages.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">MAX_GO</span> = <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">magic</span> <span style="color:#66d9ef">int</span> = <span style="color:#ae81ff">42</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">TablePlayer</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">score</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">hit</span>   <span style="color:#66d9ef">string</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">list</span> []<span style="color:#66d9ef">chan</span> <span style="color:#a6e22e">TablePlayer</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">player</span> <span style="color:#66d9ef">chan</span> <span style="color:#a6e22e">TablePlayer</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">0</span>; <span style="color:#a6e22e">i</span> &lt; <span style="color:#a6e22e">MAX_GO</span>; <span style="color:#a6e22e">i</span><span style="color:#f92672">++</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">player</span> = make(<span style="color:#66d9ef">chan</span> <span style="color:#a6e22e">TablePlayer</span>, <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">list</span> = append(<span style="color:#a6e22e">list</span>, <span style="color:#a6e22e">simpleChan</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">c</span> <span style="color:#66d9ef">chan</span> <span style="color:#a6e22e">TablePlayer</span>, <span style="color:#a6e22e">id</span> <span style="color:#66d9ef">int</span>) {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">pong</span>, <span style="color:#a6e22e">end</span> <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">hit</span> <span style="color:#a6e22e">TablePlayer</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;[%d] start game\n&#34;</span>, <span style="color:#a6e22e">id</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">for</span> !<span style="color:#a6e22e">end</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">hit</span> = <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">c</span>:
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;\t[%d] recv ping, score=%d!\n&#34;</span>, <span style="color:#a6e22e">id</span>, <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span> &gt; <span style="color:#ae81ff">10</span> {
+</span></span><span style="display:flex;"><span>                                                <span style="color:#a6e22e">end</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>                                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">pong</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">pong</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">c</span> <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">TablePlayer</span>{
+</span></span><span style="display:flex;"><span>                                                <span style="color:#a6e22e">score</span>: <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                                        }:
+</span></span><span style="display:flex;"><span>                                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;\t[%d] sent pong!, score=%d\n&#34;</span>, <span style="color:#a6e22e">id</span>, <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span><span style="color:#f92672">+</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>                                        <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>                                        }
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">pong</span> = <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;[%d] game over\n&#34;</span>, <span style="color:#a6e22e">id</span>)
+</span></span><span style="display:flex;"><span>                }(<span style="color:#a6e22e">list</span>[<span style="color:#a6e22e">i</span>], <span style="color:#a6e22e">i</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%d start game go-routines\n&#34;</span>, len(<span style="color:#a6e22e">list</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// initial serve</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">ch</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">list</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;[%d] serve!\n&#34;</span>, <span style="color:#a6e22e">ch</span>)
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">list</span>[<span style="color:#a6e22e">ch</span>] <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">TablePlayer</span>{
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">score</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">pong</span>, <span style="color:#a6e22e">end</span> <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> !<span style="color:#a6e22e">end</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">hit</span> <span style="color:#a6e22e">TablePlayer</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">ch</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">list</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">hit</span> = <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">list</span>[<span style="color:#a6e22e">ch</span>]:
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;[%d] recv ping, score=%d\n&#34;</span>, <span style="color:#a6e22e">ch</span>, <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span> &gt; <span style="color:#ae81ff">10</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">end</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">pong</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">pong</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">list</span>[<span style="color:#a6e22e">ch</span>] <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">TablePlayer</span>{
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">score</span>: <span style="color:#a6e22e">hit</span>.<span style="color:#a6e22e">score</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>                                }:
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;[%d] sent pong\n&#34;</span>, <span style="color:#a6e22e">ch</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">pong</span> = <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;game over\n&#34;</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h4 id="buffered-verses-un-buffered-channels">Buffered verses Un-buffered Channels</h4>
+<p>CRITICALLY IMPORTANT! Notice how we make the channel:</p>
+<p><code>player = make(chan TablePlayer, 1)</code></p>
+<p>A common source of confusion and error when implementing non-trivial concurrent applications utilizing channels is buffering. Here&rsquo;s what the documents say:</p>
+<blockquote>
+<p>By default channels are unbuffered, meaning that they will only accept sends (chan &lt;-) if there is a corresponding receive (&lt;- chan) ready to receive the sent value. Buffered channels accept a limited number of values without a corresponding receiver for those values.</p>
+</blockquote>
+<p>In order for our concurrent go-routines to work asynchronously, we need to <strong>buffer</strong> our channel by adding the buffer size. Simply adding $1$ to the size makes our channel a <strong>buffered</strong> channel and thereby will allow us to send without a receive waiting on our channel.</p>
+<p>Experiment with the <em>ping-ping</em> example above by making the channel <em>unbuffered</em> by remove the integer from the <code>make</code> call.</p>
+<h4 id="concurrent-design">Concurrent Design</h4>
+<p>We are quickly seeing that as our concurrent paradigm becomes non-trivial, we are more likely to run into complexity issues. How we think about and design our concurrent algorithm can be challenging. One major problem is <a href="https://en.wikipedia.org/wiki/Deadlock">deadlocks</a>.</p>
+<p>Okay, now that we&rsquo;ve enumerated several examples from the down-right trivial to the not-so-trivial. Let&rsquo;s look at something a little more complex. Take a look at the variable definition - <code>var chs chan chan interface{} = make(chan chan interface{}, MAX_CHAN)</code>. What the hell is this?#?$*!?. Breaking down the definition, we see we have defined a channel of type <code>chan interface{}</code>. Said another way, <code>chs</code> is a channel variable that sends and receives channels of type <code>chan interface{}</code>. Let that sink in for a few seconds.</p>
+<p>Imagine the following use case: We want to dynamically create channels, send them to our channel of type <code>chan interface{}</code> and then send and receive messages on the channels that we sent to our <em>meta-channel</em>.</p>
+<h4 id="reflecting-once-upon-a-channel">Reflecting Once Upon a Channel</h4>
+<p>In this example, we&rsquo;re going to reach deeper into the golang bag of tools, and employ the <code>reflect</code> package of goodies that operates on channels. Check it out:</p>
+<p>The critical element in the <code>reflect</code> package is the <code>type SelectCase</code>.</p>
+<p>From the Docs:</p>
+<blockquote>
+<p>A SelectCase describes a single case in a select operation. The kind of case depends on Dir, the communication direction.</p>
+</blockquote>
+<blockquote>
+<p>If Dir is SelectDefault, the case represents a default case. Chan and Send must be zero Values.</p>
+</blockquote>
+<blockquote>
+<p>If Dir is SelectSend, the case represents a send operation. Normally Chan&rsquo;s underlying value must be a channel, and Send&rsquo;s underlying value must be assignable to the channel&rsquo;s element type. As a special case, if Chan is a zero Value, then the case is ignored, and the field Send will also be ignored and may be either zero or non-zero.</p>
+</blockquote>
+<blockquote>
+<p>If Dir is SelectRecv, the case represents a receive operation. Normally Chan&rsquo;s underlying value must be a channel and Send must be a zero Value. If Chan is a zero Value, then the case is ignored, but Send must still be a zero Value. When a receive operation is selected, the received Value is returned by Select.</p>
+</blockquote>
+<p>Used in conjunction with the <code>reflect.Select()</code> function we can dynamically implement send, receive, and even default cases for channels.</p>
+<p><code>func Select(cases []SelectCase) (chosen int, recv Value, recvOK bool)</code></p>
+<blockquote>
+<p>Select executes a select operation described by the list of cases. Like the Go select statement, it blocks until at least one of the cases can proceed, makes a uniform pseudo-random choice, and then executes that case. It returns the index of the chosen case and, if that case was a receive operation, the value received and a boolean indicating whether the value corresponds to a send on the channel (as opposed to a zero value received because the channel is closed).</p>
+</blockquote>
+<h4 id="mutexes-and-concurrent-processes">Mutexes and concurrent processes</h4>
+<p>One further point that we need to mention. When we are transforming a data-structure in one go-routine, and accessing that data-structure in another go-routine, we run the risk of making it inconsistent. One common solution is using a <a href="https://en.wikipedia.org/wiki/Mutual_exclusion">Mutex</a> around a <a href="https://en.wikipedia.org/wiki/Critical_section">critial-section</a>. By restricting access to our critical section with a guard, we can ensure that it stays consistent. Another point of caution. A mutex in a concurrent program may result in a deadlock if we&rsquo;re not careful. We must consider the order in which resources are aquired or we can end up deadlocking our go-routines waiting on a resource that is locked by another go-routine. A handy golang tool is the <code>-race</code> flag. We can build our code with the <strong>race</strong> flag which adds runtime checks to see if we&rsquo;ve inadvertently implemented a deadlock scenario.</p>
+<p>Take a look at the example below. In this pathological, albeit non-trivial example, we bring it all toghether. We use the <code>reflect</code> package along with mutexes to send channels to our channels and then send messages down the channels that we receive. Notice how we structured the  the <code>Lock()</code> and <code>Unlock()</code> calls in order to prevent a deadlock.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;math/rand&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;reflect&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;sync&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;time&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">Controller</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">sync</span>.<span style="color:#a6e22e">Mutex</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">send</span> []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">SelectCase</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">recv</span> []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">SelectCase</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">MAX_CHAN</span> = <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">dataVals</span> = []<span style="color:#66d9ef">string</span>{<span style="color:#e6db74">&#34;doggies&#34;</span>, <span style="color:#e6db74">&#34;kitties&#34;</span>, <span style="color:#e6db74">&#34;lizzards&#34;</span>, <span style="color:#e6db74">&#34;elephants&#34;</span>}
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">counter</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">ctrl</span> <span style="color:#a6e22e">Controller</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">chs</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{} = make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{}, <span style="color:#a6e22e">MAX_CHAN</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">val</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{} = make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{})
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// receive chans on chans and add it to the ctrl</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>() {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">count</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">c</span> <span style="color:#f92672">:=</span> <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">chs</span>:
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">count</span><span style="color:#f92672">++</span>
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Lock</span>()
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;adding chan %d\n&#34;</span>, <span style="color:#a6e22e">count</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span> = append(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">SelectCase</span>{<span style="color:#a6e22e">Dir</span>: <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">SelectRecv</span>, <span style="color:#a6e22e">Chan</span>: <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#a6e22e">c</span>)})
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span> = append(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">SelectCase</span>{
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">Dir</span>:  <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">SelectSend</span>,
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">Chan</span>: <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#a6e22e">c</span>),
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">Send</span>: <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#a6e22e">counter</span>),
+</span></span><span style="display:flex;"><span>                                })
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Unlock</span>()
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Lock</span>()
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> len(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>) &gt; <span style="color:#a6e22e">MAX_CHAN</span><span style="color:#f92672">/</span><span style="color:#ae81ff">2</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;\t\tPruning...\n&#34;</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span> = <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>[:<span style="color:#a6e22e">MAX_CHAN</span><span style="color:#f92672">/</span><span style="color:#ae81ff">4</span>]
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span> = <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span>[:<span style="color:#a6e22e">MAX_CHAN</span><span style="color:#f92672">/</span><span style="color:#ae81ff">4</span>]
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Unlock</span>()
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        }()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// send counter to all ctrl send channels</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">val</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{}) {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">gotData</span> <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">gotData</span> = <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">data</span> <span style="color:#66d9ef">interface</span>{}
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">select</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">data</span> = <span style="color:#f92672">&lt;-</span><span style="color:#a6e22e">val</span>:
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">gotData</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">counter</span><span style="color:#f92672">++</span>
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">0</span>; <span style="color:#a6e22e">i</span> &lt; len(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span>); <span style="color:#a6e22e">i</span><span style="color:#f92672">++</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">gotData</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Send</span> = <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#a6e22e">data</span>)
+</span></span><span style="display:flex;"><span>                                } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                                        <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Send</span> = <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#e6db74">&#34;No Data&#34;</span>)
+</span></span><span style="display:flex;"><span>                                }
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">chosen</span>, <span style="color:#a6e22e">_</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Select</span>(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">send</span>)
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;sending %d\n&#34;</span>, <span style="color:#a6e22e">chosen</span>)
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }(<span style="color:#a6e22e">val</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// send valhes</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">go</span> <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">val</span> <span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{}) {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">val</span> <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">dataVals</span>[<span style="color:#a6e22e">rand</span>.<span style="color:#a6e22e">Intn</span>(len(<span style="color:#a6e22e">dataVals</span>))]
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }(<span style="color:#a6e22e">val</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// add channels  and receive values on ctrl receive channels</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Lock</span>()
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> len(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>) &gt; <span style="color:#ae81ff">0</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;selecting from %d chans\n&#34;</span>, len(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>))
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">chosen</span>, <span style="color:#a6e22e">recv</span>, <span style="color:#a6e22e">recvOk</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Select</span>(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>)
+</span></span><span style="display:flex;"><span>                        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">recvOk</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Chosen=%d, val=%v\n&#34;</span>, <span style="color:#a6e22e">chosen</span>, <span style="color:#a6e22e">recv</span>.<span style="color:#a6e22e">Interface</span>())
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;channels closed&#34;</span>)
+</span></span><span style="display:flex;"><span>                        }
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Unlock</span>()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Sleep</span>(<span style="color:#a6e22e">time</span>.<span style="color:#a6e22e">Microsecond</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">10</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Lock</span>()
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> len(<span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">recv</span>) &lt; <span style="color:#a6e22e">MAX_CHAN</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">chs</span> <span style="color:#f92672">&lt;-</span> make(<span style="color:#66d9ef">chan</span> <span style="color:#66d9ef">interface</span>{})
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ctrl</span>.<span style="color:#a6e22e">Unlock</span>()
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Let&rsquo;s deconstruct the example above and see what&rsquo;s going on:</p>
+<p>In order to simplify the sending and receiving operations, I created a type called <code>Controller</code> which has two arrays of <code>reflect.SelectCase</code>: one for sending and one for receiving channel operations.</p>
+<p>In the main go-routine, I define and create two distinct channels:</p>
+<ul>
+<li><code>var chs chan chan interface{} = make(chan chan interface{}, MAX_CHAN)</code></li>
+<li><code>var val chan interface{} = make(chan interface{})</code></li>
+</ul>
+<p>The first channel is our channel that will receive channels of type <code>chan interface{}</code>. And the second channel is of type <code>chan interface{}</code>. We&rsquo;ll use this second channel to send a value that we want to fan out to all of the channels that we received from our first channel of channels variable, <code>chs</code>.</p>
+<p>Next, we create three go-routines</p>
+<ul>
+<li>The first go-routine receives a channel from our channel of channels channel, and appends it to our <code>reflect.SelectCase</code> arrays. Additionally we will dynamically delete channels from our list when the length of the SelectCase arrays exceeds <code>MAX_CHANS/2</code>. This go-routine runs in an infinite loop.</li>
+<li>The second go-routine takes our value channel we created above, and reads data off of the channel and then updates the <code>SelectCase</code> sending array with that value to multiplex it to all of the channels that are in our <code>send</code> <code>SelectCase</code> array. Once updated, we then use the <code>reflect.Select</code> function to send our values to our channels.</li>
+<li>The third go-routine acts as a data-pump which randomly selects an arbitrary value from our data source, <code>dataVals</code> and sends it to the <code>val chan interface{}</code> channel passed into this go-routine.</li>
+</ul>
+<p>In our main routine, we create an infinite loop that looks to see if our <code>Controller</code> receive array  is non-empty, and if so calls <code>reflect.Select</code> on our receive <code>SelectCase</code> array to receive values. Additionally within the loop we look to see if the size of our array is less than <code>MAX_CHAN</code> after we pruned it in our first go-routine. If so, we create a new channel (of type <code>chan interface{}</code>) and send it to our <code>chs</code> channel (of type <code>chan chan iterface{}</code>).</p>
+<p>Pay particularly close attention to the Mutexes wrapping the critical sections. This pathological, but non-trivial example demonstrates how quickly concurrent programming can become complex and unwieldy &ndash; have fun!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/golang/">Golang</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/channels/">Channels</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/goroutines/">Goroutines</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/concurrent-programming/">Concurrent Programming</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

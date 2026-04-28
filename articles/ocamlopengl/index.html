@@ -1,0 +1,596 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               OCaml OpenGL - Get into Gear! &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="OCaml OpenGL - Get into Gear! - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="OCaml OpenGL - Get into Gear!">
+    <meta itemprop="description" content="OCaml OpenGL - Get into Gear! - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="OCaml OpenGL - Get into Gear!">
+    <meta property="og:description" content="OCaml OpenGL - Get into Gear! - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/gears.jpeg">
+    <meta property="og:url" content="https://cyberspy.io/articles/ocamlopengl/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/ocamlopengl/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/ocamlopengl/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/ocamlopengl/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/ocamlopengl/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ocamlopengl/">
+            <img src="/images/gears.jpeg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ocamlopengl/">
+            OCaml OpenGL - Get into Gear!
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-03-13</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h2 id="ocaml-and-opengl---getting-our-functional-programming-into-gear">OCaml and OpenGL - Getting our Functional Programming into Gear!</h2>
+<p>In my blog post for this day, I thought I&rsquo;d take a look at the OCaml OpenGL library, <a href="https://opam.ocaml.org/packages/lablgl/lablgl.1.05/">lablgl</a>. If you&rsquo;re not already familair with openGL, I strongly suggest that you take a look at one of the tutorials available online. One that I found to be very informative; although written in <strong>c++</strong>, is <a href="http://www.opengl-tutorial.org">opengl-tutorial</a>. Nonetheless, in this post, we&rsquo;ll look at some simple, and not so simple examples written in OCaml. But before we can do that, we need to install the requisite <strong>opam</strong> dependencies. To install <code>lablgl</code>, simply:</p>
+<pre tabindex="0"><code>opam install lablgl
+</code></pre><p>Next, if we want to experiment with <strong>lablgl</strong> in <strong>utop</strong>, be sure to <em>require</em> both lablgl and lablgl.glut. Let&rsquo;s take a look a an extremely simply example. For this post, I&rsquo;m going to speak the the examples that were ported from the c/c++ examples to OCaml and can be found in this <a href="https://github.com/youjinbou/lablgl/tree/master/LablGlut/examples/lablGL">repo</a>. I&rsquo;ve taken these examples and added <strong>jbuilder</strong> build files to simplify building each example.</p>
+<p>First, let&rsquo;s take a look at <code>simple.ml</code>:</p>
+<pre tabindex="0"><code>
+let main () =
+  ignore(Glut.init Sys.argv);
+  Glut.initDisplayMode ~alpha:true ~depth:true () ;
+  Glut.initWindowSize ~w:500 ~h:500 ;
+  ignore(Glut.createWindow ~title:&#34;lablglut &amp; LablGL&#34;);
+  Glut.displayFunc ~cb:
+    begin fun () -&gt; (* display callback *)
+      GlClear.color (0.0, 0.0, 0.0);
+      GlClear.clear [`color];
+      GlDraw.color (1.0, 1.0, 1.0);
+      GlMat.mode `projection;
+      GlMat.load_identity ();
+      GlMat.ortho ~x:(-1.0,1.0) ~y:(-1.0,1.0) ~z:(-1.0,1.0);
+      GlDraw.begins `polygoner;
+      GlDraw.vertex ~x:(-0.5) ~y:(-0.5) ();
+      GlDraw.vertex ~x:(-0.5) ~y:(0.5) ();
+      GlDraw.vertex ~x:(0.5) ~y:(0.5) ();
+      GlDraw.vertex ~x:(0.5) ~y:(-0.5) ();
+      GlDraw.ends ();
+      Gl.flush ()
+    end;
+  (* ignore (Timer.add ~ms:10000 ~callback:(fun () -&gt; exit 0));  *)
+  Glut.mainLoop();
+  ;;
+
+let _ = main ()
+</code></pre><p>Before we begin, you may notice the use of <code>ignore</code>. It&rsquo;s a common use pattern to wrap a function that produces a side-effect with an <code>ignore</code>. We aren&rsquo;t interested in the value of the expression; rather, its side-effect.</p>
+<p>The first thing we do is initialize the OpenGL Utility Toolkit, <a href="https://www.opengl.org/resources/libraries/glut/">Glut</a> by calling <code>ignore(Glut.init Sys.argv);</code>. Also, notice the use of the semi-colon. Since most of our calls to the library are side-effect inducing calls, we must separate our expressions with semi-colons.</p>
+<p>The next three calls set the display mode, the window size, set the title and create the actual window.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-OCaml" data-lang="OCaml"><span style="display:flex;"><span>    Glut.initDisplayMode <span style="color:#f92672">~</span>alpha<span style="color:#f92672">:</span>true <span style="color:#f92672">~</span>depth<span style="color:#f92672">:</span>true () <span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    Glut.initWindowSize <span style="color:#f92672">~</span>w<span style="color:#f92672">:</span>500 <span style="color:#f92672">~</span>h<span style="color:#f92672">:</span>500 <span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    ignore<span style="color:#f92672">(</span>Glut.createWindow <span style="color:#f92672">~</span>title<span style="color:#f92672">:</span><span style="color:#e6db74">&#34;lablglut &amp; LablGL&#34;</span><span style="color:#f92672">);</span>
+</span></span></code></pre></div><p>As a reminder, all of the parameters to our functions are called out by named parameters. We access them using a tilde followed by the parameter name, a colon, and the value associated with the parameter. <code>~param1:val1</code>.</p>
+<p>Now that we&rsquo;ve initialized and created our window, we create a callback function that we pass to <code>Glut.displayFunc</code>. Our callback function will be executed when we enter the <code>Glut.mainLoop()</code> function. Another note - OpenGL is event-based with callbacks. We establish callbacks for the events that we want to respond to, and then fire off the mainloop. When an event occurs that we established a callback for, our code is executed. This paradigm can be confusing if you&rsquo;re inexperienced at event-based callback programming. Don&rsquo;t get wrapped around the axils - keep in mind what you&rsquo;re trying to accomplish when an event occurs and think of your program as a state-machine.</p>
+<p>So, our displayFunc callback will do the following when we get notified to write to the display:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">begin</span> <span style="color:#66d9ef">fun</span> () <span style="color:#f92672">-&gt;</span> <span style="color:#75715e">(* display callback *)</span>
+</span></span><span style="display:flex;"><span>      GlClear.color <span style="color:#f92672">(</span>0<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span> 0<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span> 0<span style="color:#f92672">.</span>0<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>      GlClear.clear <span style="color:#f92672">[`</span>color<span style="color:#f92672">];</span>
+</span></span><span style="display:flex;"><span>      GlDraw.color <span style="color:#f92672">(</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span> 1<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span> 1<span style="color:#f92672">.</span>0<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>      GlMat.mode <span style="color:#f92672">`</span>projection<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlMat.load_identity ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlMat.ortho <span style="color:#f92672">~</span>x<span style="color:#f92672">:(-</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>y<span style="color:#f92672">:(-</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>z<span style="color:#f92672">:(-</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">,</span>1<span style="color:#f92672">.</span>0<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>      GlDraw.begins <span style="color:#f92672">`</span>polygon<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlDraw.vertex <span style="color:#f92672">~</span>x<span style="color:#f92672">:(-</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>y<span style="color:#f92672">:(-</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlDraw.vertex <span style="color:#f92672">~</span>x<span style="color:#f92672">:(-</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>y<span style="color:#f92672">:(</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlDraw.vertex <span style="color:#f92672">~</span>x<span style="color:#f92672">:(</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>y<span style="color:#f92672">:(</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlDraw.vertex <span style="color:#f92672">~</span>x<span style="color:#f92672">:(</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>y<span style="color:#f92672">:(-</span>0<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      GlDraw.ends ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      Gl.flush ()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span><span style="color:#f92672">;</span>
+</span></span></code></pre></div><p>So what&rsquo;s going on here?? We specify an RGB color (notice that RGB color values are floats between 0.0 and 1.0) of black (all zeros for red, green, and blue values, respectively). Next we clear the screen to black. Then we specify the color white to draw with (all rgb values of 1.0).</p>
+<p>Next we need to pause and talk about coordinates, matrices and transformations. In GL, we use separate matrices to represent different transformations element in our GL world - and when we separate these elements into individual matrices, we can easily transform coordinates among these representations. I STRONGLY ENCOURAGE YOU TO READ THE <a href="http://www.opengl-tutorial.org/beginners-tutorials/tutorial-3-matrices/#homogeneous-coordinates">MATRICES</a> TUTORIAL!!!</p>
+<h3 id="coordinates">Coordinates</h3>
+<p>So when dealing with any graphing we need to understand how we represent our coordinate system - both for 2D and 3D coordinate systems. In GL, we use the right-hand rule to represent coordinates in 3D space. The rationalization for doing so isn&rsquo;t arbitrary; rather, a large body of math exists from years of using this coordinate system in the physical world. Given that, we represent points in 3D-space (X,Y,Z) as:</p>
+<ul>
+<li>X in on your right</li>
+<li>Y is up</li>
+<li>Z is towards your back - behind, not in front of you.</li>
+</ul>
+<p>So, using your right hand and making your thumb, index, and middle fingers all mutually at right angles to one another (orthogonal unit vectors in the x, y, and z planes), and pointing your index finger up and your thumb to the right gives us a right-hand-rule coordinate system frame of reference. In GL, the center of the frame of reference is at the middle of the screen with coordinates of $0, 0, 0$. Without transforming our coordinates, the other points of reference to the origin may be helpful to keep in mind when defining points on the screen:</p>
+<ul>
+<li>-1, -1, 0  -&gt; Bottom left of the screen</li>
+<li>1, -1, 0  -&gt; Bottom right of the screen</li>
+<li>0,  0, 0  -&gt; Center</li>
+<li>-1,  1, 0  -&gt; Top left of the screen</li>
+<li>1,  1, 0  -&gt; Top right of the screen</li>
+</ul>
+<p>Note, we said that these coordinates are where we say they should be above <em>so long as we don&rsquo;t transform them</em>. By transform them, we mean we can scale, rotate, and transform coordinates using matrix transformations. Additionally, we can transform models, views, and cameras, and compose these transformations creating our display.</p>
+<h3 id="matrix-transforms">Matrix Transforms</h3>
+<p>So what does it mean to transform a matrix? Well, in simple terms, we create a function, $T(M)=M^*$. Applying the transform function on our input matrix, $M$, yields a new matrix, $M^*$, that is changed in some way. We can:</p>
+<ul>
+<li>Scale - change the size of our coordinates making them closer or farther apart from one another</li>
+<li>Rotate - spin our model some number of degrees about an axis.</li>
+<li>translate - move our coordinates from one location in our coordinate space to another location.</li>
+</ul>
+<p>Putting this all together, using matrices, we can build a model in one coordinate system and transform this model by scaling, rotating, and translating it in our coordinate space for projection and display.</p>
+<h3 id="back-to-our-example">Back to our example</h3>
+<p>Given our understanding of coordinates, matrices, and transforms, we&rsquo;ll look at the rest of the display callback.</p>
+<p>The next call, <code>GlMat.mode 'projection;</code> establishes that we want to manipulate the projection transform (as opposed to the modelview  transform). And we next load the identity matrix, which is the matrix equivalent of resetting to zero. Next, we modify our projection to use an orthogonal projection transformation. And finally, we draw a polygon, specifying the four vertices, and all the flush command requiring GL to force execute of our commands in finite time.</p>
+<p>All that work to draw a simple white square!</p>
+<p><img src="/images/square.jpeg" alt="square"></p>
+<h3 id="building-our-ocaml-opengl-example">Building our OCaml OpenGL Example</h3>
+<p>The easiest way to build the example above (assuming that you have installed the lablgl and jbuilder dependencies) is to use <strong>jbuilder</strong>. Convention dictates creating a new directory, <code>simple</code> for example, and then placing the source and jbuild file into that directory.</p>
+<p>Here&rsquo;s what our build file looks like:</p>
+<pre tabindex="0"><code>(jbuild_version 1)
+
+;; comments
+(executable
+ ((name simple)
+ (libraries  (compiler-libs.toplevel utop core lablgl.glut ))
+ (link_flags (-linkall))
+ (modes      (byte))))
+</code></pre><p>We can easily build the program by:</p>
+<pre tabindex="0"><code>$ jbuilder build simple.exe
+</code></pre><p>And the built executable is located in <code>_build/default/simple.exe</code></p>
+<p>Give it a try! Kinda boring!! Let&rsquo;s move past the simple basics and look at something a little more complicated.</p>
+<h3 id="going-beyond-simple">Going Beyond Simple</h3>
+<p>Next, let&rsquo;s introduce a few more ideas to go beyond our simple square. Let&rsquo;s modify what we are drawing over time, and let&rsquo;s also look at how we an incorporate events like keyboard input into our example.</p>
+<p>This is still a simple example, but it will begin to give insight into how you would make something that was responsive and transformative to user input. In this example, we&rsquo;ll draw a triangle, and we&rsquo;ll rotate and color it randomly each time we draw it. We&rsquo;ll terminate once the user hits the <strong>Escape</strong> key.</p>
+<p>Take a look:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-OCaml" data-lang="OCaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> () <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  ignore <span style="color:#f92672">(</span>Glut.init Sys.argv<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>  Glut.initDisplayMode <span style="color:#f92672">~</span>double_buffer<span style="color:#f92672">:</span>true ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  Glut.initWindowSize <span style="color:#f92672">~</span>w<span style="color:#f92672">:</span>512 <span style="color:#f92672">~</span>h<span style="color:#f92672">:</span>512<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  ignore <span style="color:#f92672">(</span>Glut.createWindow <span style="color:#f92672">~</span>title<span style="color:#f92672">:</span><span style="color:#e6db74">&#34;Flipper Demo&#34;</span><span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>  GlClear.color <span style="color:#f92672">(</span>0<span style="color:#f92672">.</span>1<span style="color:#f92672">,</span> 0<span style="color:#f92672">.</span>2<span style="color:#f92672">,</span> 0<span style="color:#f92672">.</span>1<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>  GlDraw.shade_model <span style="color:#f92672">`</span>smooth<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> draw () <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>    GlMat.mode <span style="color:#f92672">`</span>projection<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    GlMat.load_identity ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    GluMat.ortho2d <span style="color:#f92672">~</span>x<span style="color:#f92672">:(-</span>1<span style="color:#f92672">.</span>5<span style="color:#f92672">,</span> 1<span style="color:#f92672">.</span>5<span style="color:#f92672">)</span> <span style="color:#f92672">~</span>y<span style="color:#f92672">:(-</span>1<span style="color:#f92672">.</span>5<span style="color:#f92672">,</span> 1<span style="color:#f92672">.</span>5<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>    GlMat.mode <span style="color:#f92672">`</span>modelview<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    GlMat.load_identity ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    GlClear.clear <span style="color:#f92672">[</span> <span style="color:#f92672">`</span>color <span style="color:#f92672">];</span>
+</span></span><span style="display:flex;"><span>    GlDraw.color <span style="color:#f92672">(</span>Random.float 1<span style="color:#f92672">.,</span> Random.float 1<span style="color:#f92672">.,</span> Random.float 1<span style="color:#f92672">.);</span>
+</span></span><span style="display:flex;"><span>    GlMat.rotate <span style="color:#f92672">~</span>angle<span style="color:#f92672">:((</span>Random.float 1<span style="color:#f92672">.)</span> <span style="color:#f92672">*.</span> 10<span style="color:#f92672">.)</span> <span style="color:#f92672">~</span>x<span style="color:#f92672">:</span>1<span style="color:#f92672">.</span> ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">(* GlDraw.color (0.1, 0.3, 0.1); *)</span>
+</span></span><span style="display:flex;"><span>    GlDraw.begins <span style="color:#f92672">`</span>triangles<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    List.iter GlDraw.vertex2 <span style="color:#f92672">[-</span>1<span style="color:#f92672">.,</span> <span style="color:#f92672">-</span>1<span style="color:#f92672">.;</span> 0<span style="color:#f92672">.,</span> 1<span style="color:#f92672">.;</span> 1<span style="color:#f92672">.,</span> <span style="color:#f92672">-</span>1<span style="color:#f92672">.];</span>
+</span></span><span style="display:flex;"><span>    GlDraw.ends ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    Gl.flush ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    Glut.swapBuffers () <span style="color:#66d9ef">in</span> Glut.displayFunc <span style="color:#f92672">~</span>cb<span style="color:#f92672">:</span>draw<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    Glut.idleFunc <span style="color:#f92672">~</span>cb<span style="color:#f92672">:(</span><span style="color:#a6e22e">Some</span> Glut.postRedisplay<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>    Glut.keyboardFunc <span style="color:#f92672">~</span>cb<span style="color:#f92672">:(</span><span style="color:#66d9ef">fun</span> <span style="color:#f92672">~</span>key <span style="color:#f92672">~</span>x <span style="color:#f92672">~</span>y <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">if</span> key<span style="color:#f92672">=</span>27 <span style="color:#66d9ef">then</span> exit 0<span style="color:#f92672">);</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    Glut.mainLoop ()
+</span></span></code></pre></div><p>Pretty much looks similar to our first example, except for the <code>Glut.keyboardFunc ~cb:(...)</code>. Here we are setting a callback function that check to see if we hit the Escape Key, ASCII 27, and if so, exit our program.</p>
+<p>Check out the <code>GlMat.rotate</code> call inside the <code>draw</code> callback. We specify that we want to rotate around the $x$ axis. We could have also specified to rotate around the $y$ and or $z$ axis too!</p>
+<p>Also in our <code>draw</code> callback, we change the color each time randomly so the face of our triangle is going to flash each time we draw it as the colors are all over the place.</p>
+<p>Still a pretty simple example. Let&rsquo;s look at an example that takes keyboard input to modify our projection and or model.</p>
+<h3 id="not-so-simple">Not So Simple!</h3>
+<p><a href="/code/gears.ml">Here&rsquo;s</a> the classical OpenGL gears demo written by Brian Paul (and reconstructed in OCaml by raffalli in 2003). I won&rsquo;t display all of the code here in this post (open it in a new tab if you want to see all of it). Rather, I&rsquo;ll highlight the callbacks that modify the display:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-OCaml" data-lang="OCaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#f92672">_</span>special_key_callback <span style="color:#f92672">~</span>key <span style="color:#f92672">~</span>x <span style="color:#f92672">~</span>y <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">let</span> delta <span style="color:#f92672">=</span> 5<span style="color:#f92672">.</span>0 <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">let</span> redisp <span style="color:#f92672">=</span> ref true <span style="color:#66d9ef">in</span> 
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">match</span> key <span style="color:#66d9ef">with</span> 
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">|</span> Glut.<span style="color:#a6e22e">KEY_LEFT</span>  <span style="color:#f92672">-&gt;</span> view<span style="color:#f92672">#</span>roty <span style="color:#f92672">(-.</span> delta<span style="color:#f92672">)</span> <span style="color:#f92672">;</span> 
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">|</span> Glut.<span style="color:#a6e22e">KEY_RIGHT</span> <span style="color:#f92672">-&gt;</span> view<span style="color:#f92672">#</span>roty delta <span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">|</span> Glut.<span style="color:#a6e22e">KEY_DOWN</span>  <span style="color:#f92672">-&gt;</span> view<span style="color:#f92672">#</span>rotx <span style="color:#f92672">(-.</span> delta<span style="color:#f92672">)</span> <span style="color:#f92672">;</span> 
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">|</span> Glut.<span style="color:#a6e22e">KEY_UP</span>    <span style="color:#f92672">-&gt;</span> view<span style="color:#f92672">#</span>rotx delta <span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">|</span> <span style="color:#f92672">_</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">begin</span> 
+</span></span><span style="display:flex;"><span>                redisp <span style="color:#f92672">:=</span> false<span style="color:#f92672">;</span> 
+</span></span><span style="display:flex;"><span>                ()<span style="color:#f92672">;</span> 
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">end</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">!</span>redisp <span style="color:#66d9ef">then</span> Glut.postRedisplay ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    Glut.keyboardFunc <span style="color:#f92672">~</span>cb<span style="color:#f92672">:_</span>keyboard_callback <span style="color:#f92672">;</span>
+</span></span></code></pre></div><p>And let&rsquo;s take a look at one of the transforms. Say for example, we press the left arrow key, we&rsquo;ll call the <code>view#roty</code> with a negative delta. Remember, moving left is rotating around the $y$ axis in the negative direction (use your right-hand rule if you need to!).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-OCaml" data-lang="OCaml"><span style="display:flex;"><span><span style="color:#66d9ef">class</span> view <span style="color:#f92672">~</span>gear1 <span style="color:#f92672">~</span>gear2 <span style="color:#f92672">~</span>gear3 <span style="color:#f92672">~</span>limit <span style="color:#f92672">=</span> <span style="color:#66d9ef">object</span> <span style="color:#f92672">(</span>self<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> <span style="color:#66d9ef">mutable</span> view_rotx <span style="color:#f92672">=</span> 0<span style="color:#f92672">.</span>0
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> <span style="color:#66d9ef">mutable</span> view_roty <span style="color:#f92672">=</span> 0<span style="color:#f92672">.</span>0
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> <span style="color:#66d9ef">mutable</span> view_rotz <span style="color:#f92672">=</span> 0<span style="color:#f92672">.</span>0
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> <span style="color:#66d9ef">mutable</span> angle <span style="color:#f92672">=</span> 0<span style="color:#f92672">.</span>0
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> <span style="color:#66d9ef">mutable</span> count <span style="color:#f92672">=</span> 1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">method</span> rotx a <span style="color:#f92672">=</span> view_rotx <span style="color:#f92672">&lt;-</span> view_rotx <span style="color:#f92672">+.</span> a
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">method</span> roty a <span style="color:#f92672">=</span> view_roty <span style="color:#f92672">&lt;-</span> view_roty <span style="color:#f92672">+.</span> a
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">method</span> draw <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>        GlClear.clear <span style="color:#f92672">[`</span>color<span style="color:#f92672">;`</span>depth<span style="color:#f92672">];</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        GlMat.push ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        GlMat.rotate <span style="color:#f92672">~</span>angle<span style="color:#f92672">:</span>view_rotx <span style="color:#f92672">~</span>x<span style="color:#f92672">:</span>1<span style="color:#f92672">.</span>0 ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        GlMat.rotate <span style="color:#f92672">~</span>angle<span style="color:#f92672">:</span>view_roty <span style="color:#f92672">~</span>y<span style="color:#f92672">:</span>1<span style="color:#f92672">.</span>0 ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        GlMat.rotate <span style="color:#f92672">~</span>angle<span style="color:#f92672">:</span>view_rotz <span style="color:#f92672">~</span>z<span style="color:#f92672">:</span>1<span style="color:#f92672">.</span>0 ()<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>So when we call the <code>roty</code> method, we modify the mutable float for that value. When we call our <code>draw</code> method for the view class (which is our callback - <code>Glut.displayFunc ~cb:(fun () -&gt; view#draw) ;</code>), we will reflect the changed values for our gears.</p>
+<p>The code is a little complicated, but try walking through it and see if you can follow it. There are some new GL elements that we&rsquo;ve not seen before - <code>Gl.enable</code>, <code>Gl.push</code>, <code>Gl.pop</code>, and a new callback - <code>Glut.reshapeFunc ~cb:_reshape </code>.</p>
+<p>Also notice how the code is written to use OCaml classes. The <code>view</code> class has the following methods:</p>
+<ul>
+<li>rotx</li>
+<li>roty</li>
+<li>draw</li>
+<li>idle</li>
+<li>reshape</li>
+</ul>
+<p>Encapsulating the view methods inside a class is a clean way to manage our representations of the three gears and their associated code to modify their behaviors.</p>
+<h3 id="next-steps">Next Steps</h3>
+<p>There&rsquo;s a lot going on in OpenGL programming - regardless of the language your choose to use. I think the next steps for anyone interested in playing around with OpenGL is to experiment. Grab a chuck of code, and play with the Module. Experiment with each of the calls and see how modifying values passed to each function changes your program. I&rsquo;d start with a working example and play with changes for a particular function, moving on once you understand its behaviors.</p>
+<p>&ndash; Have fun!</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/opengl/">OpenGL</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/computer-graphics/">Computer Graphics</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

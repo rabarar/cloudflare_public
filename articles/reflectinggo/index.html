@@ -1,0 +1,558 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Once Upon a Reflection: Looking Deeper into Golang reflection &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Once Upon a Reflection: Looking Deeper into Golang reflection - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Once Upon a Reflection: Looking Deeper into Golang reflection">
+    <meta itemprop="description" content="Once Upon a Reflection: Looking Deeper into Golang reflection - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Once Upon a Reflection: Looking Deeper into Golang reflection">
+    <meta property="og:description" content="Once Upon a Reflection: Looking Deeper into Golang reflection - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/reflection.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/reflectinggo/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/reflectinggo/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/reflectinggo/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/reflectinggo/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/reflectinggo/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/reflectinggo/">
+            <img src="/images/reflection.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/reflectinggo/">
+            Once Upon a Reflection: Looking Deeper into Golang reflection
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-12-04</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/golang/">Golang</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h3 id="i-often-reflect-upon-my-code">I often <em>reflect</em> upon my code&hellip;</h3>
+<p>One of the coolest features of the Golang programming language is the <a href="https://golang.org/pkg/reflect/">reflect package</a>. As the package documentation states at the onset of the package:</p>
+<blockquote>
+<p>Package reflect implements run-time reflection, allowing a program to manipulate objects with arbitrary types. The typical use is to take a value with static type interface{} and extract its dynamic type information by calling TypeOf, which returns a Type.</p>
+</blockquote>
+<p>On the surface, that all sounds pretty straight-forward. But when you start to think about the types of objects (literally) that you might reflect upon, things can get interesting pretty quickly. It&rsquo;s one thing to dynamically get the type of an object like an <code>Int</code>, and then extract it&rsquo;s value. But what about dynamically getting access to Methods inside a <code>struct</code> and then calling it with values created dynamically from an a-priori signature, returning values and extracting those values programatically? Rather quickly, the power of reflection can become overwhelming and even confusion. Moreover, appropriate use-cases of reflection should be well thought out so that we aren&rsquo;t simply
+getting too clever for our own good.</p>
+<p>I always find it best to motive real uses-cases by first understanding the mechanics of the underlying constructs. So before we motivate a real-life use-case, we need to see how the <code>reflect</code> package works on different objects. I&rsquo;m going to assume that you have a basic understanding of reflection in general and jump right in to manipulating methods defined inside <code>struct</code>.</p>
+<p>Let&rsquo;s start by defining a pathologically simple <code>type</code> definition. Recall that we must first declare a <code>type</code> in order to add methods.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">T</span> <span style="color:#66d9ef">struct</span>{}
+</span></span></code></pre></div><p>The most simple method we can define will take no arguments, and return no values:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">t</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">T</span>)<span style="color:#a6e22e">foo</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// be forever foo&#39;ish</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Now, let&rsquo;s see reflection allows us to manipulate <code>type T</code> to access, call, and return values. A simple <code>main()</code> function will demonstrate some basics of this approach.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">t</span> <span style="color:#a6e22e">T</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#f92672">&amp;</span><span style="color:#a6e22e">t</span>).<span style="color:#a6e22e">MethodByName</span>(<span style="color:#e6db74">&#34;foo&#34;</span>).<span style="color:#a6e22e">Call</span>([]<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span>{})
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>That&rsquo;s it! We use the <code>reflect.ValueOf()</code> to get a <code>reflect.Value</code> of our <code>T-typed</code> variable. With that <code>Value</code>, we call the reflect <code>MethodByName</code> where we pass in a string value, dynamically for example if we received it at runtime, and receive the method function associated with the string name. Next we call it passing an empty array of <code>reflect.Value{}</code>s.</p>
+<p>Running the code does nothing as we didn&rsquo;t provide anything (aside from a snarky comment) in the function body of <code>foo()</code>.</p>
+<p>Let&rsquo;s make things more interesting. Suppose we want to define an arbitrary number of methods and dynamically call them at runtime (if they exist in the struct definition), passing in arguments as defined by the method, and returning values from the call.</p>
+<p>Although it&rsquo;s not more more complicated, an example further illustrates how we can do it. This time, we&rsquo;ll define type with a method that takes a value and returns values.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">T</span> <span style="color:#66d9ef">struct</span>{}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">t</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">T</span>) <span style="color:#a6e22e">Foo</span>(<span style="color:#a6e22e">i</span> <span style="color:#66d9ef">int</span>, <span style="color:#a6e22e">s</span> <span style="color:#66d9ef">string</span>) (<span style="color:#66d9ef">int</span>, <span style="color:#f92672">*</span><span style="color:#a6e22e">T</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;T Foo(%d, %s)\n&#34;</span>, <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">s</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">42</span>, <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>How does the reflection look to access this method and it&rsquo;s return values? Finding our method is similar to the code above. However, we need to do a little maintenance before we can call our method. We need to build an array of <code>reflect.Value</code>s to pass to our call. So, let&rsquo;s build a helper-function that does it for us. Here we define a function that is <a href="https://gobyexample.com/variadic-functions">variadic</a>, meaning that it takes an arbitrary number of parameters, <code>args</code>, along with a type, <code>any</code> and the <code>name</code> of the method that we&rsquo;ll invoke. Using the <code>len(args)</code>, we can make an array of that length and call <code>reflect.ValueOf</code> on each arg, placing that value into our calling <code>inputs</code> array.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">Invoke</span>(<span style="color:#66d9ef">any</span> <span style="color:#66d9ef">interface</span>{}, <span style="color:#a6e22e">name</span> <span style="color:#66d9ef">string</span>, <span style="color:#a6e22e">args</span> <span style="color:#f92672">...</span><span style="color:#66d9ef">interface</span>{}) []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">inputs</span> <span style="color:#f92672">:=</span> make([]<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span>, len(<span style="color:#a6e22e">args</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">args</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">inputs</span>[<span style="color:#a6e22e">i</span>] = <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#a6e22e">args</span>[<span style="color:#a6e22e">i</span>])
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#66d9ef">any</span>).<span style="color:#a6e22e">MethodByName</span>(<span style="color:#a6e22e">name</span>).<span style="color:#a6e22e">Call</span>(<span style="color:#a6e22e">inputs</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Also, notice that we have defined our helper-function to return an array of <code>reflect.Value</code>. When we pass our <code>inputs</code> to the <code>Value.Call()</code> method, we will return an array of <code>reflect.Value</code> from <code>Call()</code>. We can assign the value returned from <code>Invoke()</code> to a variable, and see what our method returned. As golang is a language that can return multiple values, we need to inspect the array of returns values by ranging over it. Again, another helper-function might be of value here for illustration.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">inspect</span>(<span style="color:#a6e22e">v</span> []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">v</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;v[%d] =&gt; %q, &#34;</span>, <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Kind</span>())
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">switch</span> <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Kind</span>() {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int</span>:
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%d&#34;</span>, <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Int</span>())
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Interface</span>:
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%v&#34;</span>, <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Interface</span>())
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Invalid</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Bool</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int8</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int16</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int32</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int64</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint8</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint16</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint32</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint64</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uintptr</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Float32</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Float64</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Complex64</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Complex128</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Array</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Chan</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Func</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Map</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Ptr</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Slice</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">String</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Struct</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">UnsafePointer</span>:
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>()
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Here, I&rsquo;ve defined <code>inspect(v []reflect.Value)</code>. We pass in our array of return values and <code>switch</code> over the array by inspecting the <code>Kind()</code> of value that we returned in each element of the array. In order to access the underlying value for each kind, we call the respective function that extracts the typed Value. For example, if the return value <code>Kind()</code> was an <code>Int</code>, we would call the <code>Value.Int()</code> method to get the actual integer value.</p>
+<p>So how would we call this in a <code>main()</code> function?</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">retVal</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">Invoke</span>(<span style="color:#f92672">&amp;</span><span style="color:#a6e22e">T</span>{}, <span style="color:#e6db74">&#34;Foo&#34;</span>, <span style="color:#ae81ff">10</span>, <span style="color:#e6db74">&#34;abc&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">inspect</span>(<span style="color:#a6e22e">retVal</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>We can go one step further. Why not turn the <code>Invoke</code> function into a method on a struct. Then we can create a non-method function that we&rsquo;ll use inside our method function to call <strong>any</strong> method by name within our struct.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">Thing</span> <span style="color:#66d9ef">struct</span>{
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">tp</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">Thing</span>) <span style="color:#a6e22e">Goodbye</span> (<span style="color:#a6e22e">greeting</span> <span style="color:#66d9ef">string</span>)  {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;adios %s\n&#34;</span>, <span style="color:#a6e22e">greeting</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">tp</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">Thing</span>) <span style="color:#a6e22e">Hello</span>(<span style="color:#a6e22e">answer</span> <span style="color:#66d9ef">int</span>) <span style="color:#66d9ef">string</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Hi There!\n&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;rob&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">tp</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">Thing</span>) <span style="color:#a6e22e">Invoke</span>(<span style="color:#a6e22e">name</span> <span style="color:#66d9ef">string</span>, <span style="color:#a6e22e">args</span> <span style="color:#f92672">...</span><span style="color:#66d9ef">interface</span>{}) []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span> {
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">invoke</span>(<span style="color:#a6e22e">tp</span>, <span style="color:#a6e22e">name</span>, <span style="color:#a6e22e">args</span><span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">inspect</span>(<span style="color:#a6e22e">v</span> []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span>) {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">v</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;v[%d] =&gt; %q, &#34;</span>, <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Kind</span>())
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">switch</span> <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Kind</span>() {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int</span>:
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%d&#34;</span>, <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Int</span>())
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Interface</span>:
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%v&#34;</span>, <span style="color:#a6e22e">v</span>[<span style="color:#a6e22e">i</span>].<span style="color:#a6e22e">Interface</span>())
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">case</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Invalid</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Bool</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int8</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int16</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int32</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Int64</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint8</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint16</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint32</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uint64</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Uintptr</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Float32</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Float64</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Complex64</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Complex128</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Array</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Chan</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Func</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Map</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Ptr</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Slice</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">String</span>, <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Struct</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">UnsafePointer</span>:
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>()
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">invoke</span>(<span style="color:#66d9ef">any</span> <span style="color:#66d9ef">interface</span>{}, <span style="color:#a6e22e">name</span> <span style="color:#66d9ef">string</span>, <span style="color:#a6e22e">args</span> <span style="color:#f92672">...</span><span style="color:#66d9ef">interface</span>{}) []<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> len(<span style="color:#a6e22e">args</span>) &gt; <span style="color:#ae81ff">0</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;\tthere are %d args\n&#34;</span>, len(<span style="color:#a6e22e">args</span>))
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">inputs</span> <span style="color:#f92672">:=</span> make([]<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span>, len(<span style="color:#a6e22e">args</span>))
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">args</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">inputs</span>[<span style="color:#a6e22e">i</span>] = <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#a6e22e">args</span>[<span style="color:#a6e22e">i</span>])
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#66d9ef">any</span>).<span style="color:#a6e22e">MethodByName</span>(<span style="color:#a6e22e">name</span>).<span style="color:#a6e22e">Call</span>(<span style="color:#a6e22e">inputs</span>)
+</span></span><span style="display:flex;"><span>        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">ValueOf</span>(<span style="color:#66d9ef">any</span>).<span style="color:#a6e22e">MethodByName</span>(<span style="color:#a6e22e">name</span>).<span style="color:#a6e22e">Call</span>([]<span style="color:#a6e22e">reflect</span>.<span style="color:#a6e22e">Value</span>{})
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>     <span style="color:#66d9ef">var</span> <span style="color:#a6e22e">a</span> <span style="color:#a6e22e">Thing</span>
+</span></span><span style="display:flex;"><span>     <span style="color:#a6e22e">inspect</span>(<span style="color:#a6e22e">a</span>.<span style="color:#a6e22e">Invoke</span>(<span style="color:#e6db74">&#34;Hello&#34;</span>, <span style="color:#ae81ff">42</span>))
+</span></span><span style="display:flex;"><span>     <span style="color:#a6e22e">a</span>.<span style="color:#a6e22e">Invoke</span>(<span style="color:#e6db74">&#34;Goodbye&#34;</span>, <span style="color:#e6db74">&#34;Rob&#34;</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="dont-panic">Don&rsquo;t Panic!</h3>
+<p>So what happens if we attempt to call a method that</p>
+<ul>
+<li>doesn&rsquo;t exist</li>
+<li>has the wrong calling parameters</li>
+</ul>
+<p>Give it a try. Add another parameter to <code>a.Invoke(&quot;Goodbye&quot;, &quot;Rob&quot;, &quot;DEAD&quot;)</code>.</p>
+<pre tabindex="0"><code>panic: reflect: Call with too many input arguments
+
+goroutine 1 [running]:
+reflect.Value.call(0x10d0380, 0x1194dc0, 0x213, 0x10e87c7, 0x4, 0xc420078390, 0x2, 0x2, 0xc42000c098, 0x13, ...)
+	/usr/local/Cellar/go/1.9.2/libexec/src/reflect/value.go:361 +0x1357
+reflect.Value.Call(0x10d0380, 0x1194dc0, 0x213, 0xc420078390, 0x2, 0x2, 0x1194dc0, 0x213, 0x0)
+	/usr/local/Cellar/go/1.9.2/libexec/src/reflect/value.go:302 +0xa4
+main.invoke(0x10d0380, 0x1194dc0, 0x10e8be4, 0x7, 0xc420045f50, 0x2, 0x2, 0x0, 0x0, 0x0)
+	/Users/robert/src/go/nillish/tst4.go:54 +0x285
+main.(*Thing).Invoke(0x1194dc0, 0x10e8be4, 0x7, 0xc420045f50, 0x2, 0x2, 0x0, 0x0, 0x0)
+	/Users/robert/src/go/nillish/tst4.go:22 +0x73
+main.main()
+	/Users/robert/src/go/nillish/tst4.go:74 +0x1d0
+</code></pre><p>So that isn&rsquo;t too friendly, but we can actually use <code>defer()/recover()</code> to make this experience less painful. By adding a deferred recovery function, we can recover when we fail to call the appropriate method, thereby inhibiting the program from panicing.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">defer</span> <span style="color:#66d9ef">func</span>() {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">r</span> <span style="color:#f92672">:=</span> recover(); <span style="color:#a6e22e">r</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;failed to find method: %s\n&#34;</span>, <span style="color:#a6e22e">r</span>)
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }()
+</span></span></code></pre></div><p>By adding this deferred function, we&rsquo;ll recover from the panic and we could actually determine that the panic was caused by the failed <code>Value.Call()</code>. We&rsquo;d capture the value:</p>
+<pre tabindex="0"><code>failed to find method: reflect: Call with too many input arguments
+</code></pre><h3 id="upon-final-reflection">Upon Final Reflection</h3>
+<p>Using the <code>reflect</code> package along with <code>defer/panic</code> idioms can be very powerful tools. We&rsquo;ve successfully called two separate methods using our <code>Invoke()</code> method, and caught a panic when we failed to call a third method with invalid arguments.</p>
+<p>How might you use these techniques dynamically? Perhaps we could specify a json-file that describes objects, their methods, and their calling and returning parameters&hellip;</p>
+<p>&hellip; The possibilities are literally endless! <strong>Go get it!</strong></p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/reflection/">Reflection</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

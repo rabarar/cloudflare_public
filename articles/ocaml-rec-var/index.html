@@ -1,0 +1,730 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Riding the Camel Deeper into the Desert of Code: Records and Variants &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Riding the Camel Deeper into the Desert of Code: Records and Variants - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Riding the Camel Deeper into the Desert of Code: Records and Variants">
+    <meta itemprop="description" content="Riding the Camel Deeper into the Desert of Code: Records and Variants - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Riding the Camel Deeper into the Desert of Code: Records and Variants">
+    <meta property="og:description" content="Riding the Camel Deeper into the Desert of Code: Records and Variants - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/desertcamel.jpg">
+    <meta property="og:url" content="https://cyberspy.io/articles/ocaml-rec-var/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/ocaml-rec-var/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/ocaml-rec-var/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/ocaml-rec-var/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/ocaml-rec-var/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ocaml-rec-var/">
+            <img src="/images/desertcamel.jpg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ocaml-rec-var/">
+            Riding the Camel Deeper into the Desert of Code: Records and Variants
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-02-11</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h3 id="extending-and-encapsulating-data---records-and-variants">Extending and Encapsulating Data - Records and Variants</h3>
+<p>Up next on our tour of OCaml are <strong>records</strong> and <strong>variants</strong>. If you are familiar with <code>typedef</code>, <code>struct</code>, and <code>union</code> in <strong>c/c++</strong>, you&rsquo;ll quickly come to understand how to use records and variants in OCaml. We&rsquo;ll start off looking at records, how to define them, use them in functions, and automatically generate common functions from our type definitions. There&rsquo;s more to the eye than what you get in a language like <strong>c</strong>, so pay close attention as we move through the descriptions below. We&rsquo;ll break it down one at a time so you&rsquo;ll have no problems!</p>
+<h3 id="defining-records">Defining Records</h3>
+<p>In OCaml, defining a record is as simple as</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> fruits <span style="color:#f92672">=</span> <span style="color:#a6e22e">Atom1</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Atom2</span> <span style="color:#f92672">|</span> <span style="color:#f92672">...</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">AtomN</span>
+</span></span></code></pre></div><p>or</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#f92672">&lt;</span>identifier<span style="color:#f92672">&gt;</span> <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;</span>field_identifier<span style="color:#f92672">&gt;</span> <span style="color:#f92672">:</span> <span style="color:#f92672">&lt;</span>type_def<span style="color:#f92672">&gt;</span> <span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>or, even <strong>recursively</strong> using the <strong>and</strong> keyword:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#f92672">&lt;</span>rec_identifier<span style="color:#f92672">&gt;</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Atom1</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Atom2</span> <span style="color:#66d9ef">of</span> <span style="color:#f92672">&lt;</span>identifier<span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">and</span> <span style="color:#f92672">&lt;</span>identifier2<span style="color:#f92672">&gt;</span> <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> <span style="color:#f92672">&lt;</span>field_identifier<span style="color:#f92672">&gt;</span> <span style="color:#f92672">:</span> <span style="color:#f92672">&lt;</span>type_def<span style="color:#f92672">&gt;;</span> <span style="color:#f92672">&lt;</span>field_identifier<span style="color:#f92672">&gt;</span> <span style="color:#f92672">:</span> <span style="color:#f92672">&lt;</span>rec_identifier<span style="color:#f92672">&gt;</span> <span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>Concrete examples of each type of definition follow below We&rsquo;ll not focus on recursive types as recursion types and functions warrant a blog post all by itself! For now, let&rsquo;s just look at definitions of each and focus on the second form of type definitions.</p>
+<p>Take the first one. We can think  of this type as an equivalent to an typed enumeration.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> fruits <span style="color:#f92672">=</span> <span style="color:#a6e22e">Apples</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Bananas</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Oranges</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Tomatoes</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> fruits <span style="color:#f92672">=</span> <span style="color:#a6e22e">Apples</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Bananas</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Oranges</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Tomatoes</span>
+</span></span></code></pre></div><p>Using the third form, we define a linked-list of <code>int</code> values:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">type</span> <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Empty</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Node</span> <span style="color:#66d9ef">of</span> node
+</span></span><span style="display:flex;"><span><span style="color:#f92672">and</span> node <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> <span style="color:#66d9ef">value</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span> next <span style="color:#f92672">:</span> <span style="color:#66d9ef">list</span> <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Empty</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Node</span> <span style="color:#66d9ef">of</span> node
+</span></span><span style="display:flex;"><span><span style="color:#f92672">and</span> node <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> <span style="color:#66d9ef">value</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span> next <span style="color:#f92672">:</span> <span style="color:#66d9ef">list</span><span style="color:#f92672">;</span> <span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>Or, more polymorphically, we can define a generic linked-list (but we&rsquo;ll also not discuss this in detail as this too is a subject for a larger blogpost):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">type</span> <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Empty</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Node</span> <span style="color:#66d9ef">of</span> <span style="color:#66d9ef">&#39;</span>a node
+</span></span><span style="display:flex;"><span><span style="color:#f92672">and</span> <span style="color:#66d9ef">&#39;</span>a node <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> <span style="color:#66d9ef">value</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">;</span> next <span style="color:#f92672">:</span> <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span> <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Empty</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Node</span> <span style="color:#66d9ef">of</span> <span style="color:#66d9ef">&#39;</span>a node
+</span></span><span style="display:flex;"><span><span style="color:#f92672">and</span> <span style="color:#66d9ef">&#39;</span>a node <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> <span style="color:#66d9ef">value</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">;</span> next <span style="color:#f92672">:</span> <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span><span style="color:#f92672">;</span> <span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>In this definition, <code>'a</code> specifies a generic type. We could for example, make a linked-list of fruits!</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#a6e22e">Node</span> <span style="color:#f92672">{</span><span style="color:#66d9ef">value</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Apples</span><span style="color:#f92672">;</span> next <span style="color:#f92672">=</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Node</span> <span style="color:#f92672">{</span><span style="color:#66d9ef">value</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Bananas</span><span style="color:#f92672">;</span> next <span style="color:#f92672">=</span> <span style="color:#a6e22e">Empty</span><span style="color:#f92672">})};;</span> 
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span> <span style="color:#f92672">:</span> fruits <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Node</span> <span style="color:#f92672">{</span><span style="color:#66d9ef">value</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Apples</span><span style="color:#f92672">;</span> next <span style="color:#f92672">=</span> <span style="color:#a6e22e">Node</span> <span style="color:#f92672">{</span><span style="color:#66d9ef">value</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">Bananas</span><span style="color:#f92672">;</span> next <span style="color:#f92672">=</span> <span style="color:#a6e22e">Empty</span><span style="color:#f92672">}}</span>
+</span></span></code></pre></div><p>Lastly, let&rsquo;s look at the second form. We can create a record, <code>pet_collection</code> as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">type</span> pet_collection <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    name<span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    age<span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    weight<span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> pet_collection <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> name <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span> age <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span> weight <span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">;</span> <span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>And we can create an instance of our newly defined record simply by matching the type pattern.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> pet1 <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">;</span> age <span style="color:#f92672">=</span> 10<span style="color:#f92672">;</span> weight <span style="color:#f92672">=</span> 90<span style="color:#f92672">.</span> <span style="color:#f92672">}</span> 
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> pet1 <span style="color:#f92672">:</span> pet_collection <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">;</span> age <span style="color:#f92672">=</span> 10<span style="color:#f92672">;</span> weight <span style="color:#f92672">=</span> 90<span style="color:#f92672">.}</span>
+</span></span></code></pre></div><h3 id="pattern-matching-and-records">Pattern Matching and Records</h3>
+<p>Let&rsquo;s see how we use <strong>records</strong> in functions with pattern-matching. Check out the function, <code>describe_pet</code> below. Notice that the argument to the function is a record of type <code>pet_collection</code>. But more than that, we&rsquo;ve deconstructed the record using pattern matching to assign names to each field. By specifying this pattern for our function parameters, each field is broken out into a variable we can access in our function.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> describe_pet <span style="color:#f92672">{</span>name <span style="color:#f92672">=</span> n<span style="color:#f92672">;</span> age <span style="color:#f92672">=</span> a<span style="color:#f92672">;</span> weight <span style="color:#f92672">=</span> w<span style="color:#f92672">}</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> a <span style="color:#f92672">&gt;</span> 10 <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        sprintf <span style="color:#e6db74">&#34;Old %s, is a %d year old weighing %f&#34;</span> n a w
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>        sprintf <span style="color:#e6db74">&#34;%s, is a %d year old weighing %f&#34;</span> n a w
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> describe_pet <span style="color:#f92672">:</span> pet_collection <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">=</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">fun</span><span style="color:#f92672">&gt;</span>
+</span></span></code></pre></div><h3 id="punning-intended">Punning Intended!</h3>
+<p>OCaml also has a short-cut for the pattern-matching above. Instead of assigning a different variable to each field in the record, we can just enumerate the type <code>{field1; field2; fieldn}</code> and use it to pattern match. And then in our function, we can use the fieldnames in the record as the parameters in the function. This is known as <strong>punning</strong>. Here&rsquo;s the same function above written with punning:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> describe_pet <span style="color:#f92672">{</span>name<span style="color:#f92672">;</span> age<span style="color:#f92672">;</span> weight <span style="color:#f92672">}</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> age <span style="color:#f92672">&gt;</span> 10 <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        sprintf <span style="color:#e6db74">&#34;Old %s, is a %d year old weighing %f&#34;</span> name age weight
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>        sprintf <span style="color:#e6db74">&#34;%s, is a %d year old weighing %f&#34;</span> name age weight
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span></code></pre></div><h3 id="modifying-fields-in-records">Modifying Fields in Records</h3>
+<p>OCaml expressions are immutable unless we explicitly make them <strong>mutable</strong>. In records, we can use the <strong>mutable</strong> keyword, and the assignment operator, <strong>&lt;-</strong>, for mutable fields to modify their values. Here&rsquo;s an example</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">type</span> pet_log <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">mutable</span> access<span style="color:#f92672">:</span> Time.t<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    pet<span style="color:#f92672">:</span> pet_collection<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>Let&rsquo;s create a new <code>pet_log</code>, and then modify the <code>access</code> value in our <code>pet_log</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> log <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>access <span style="color:#f92672">=</span> Time.now()<span style="color:#f92672">;</span> pet <span style="color:#f92672">=</span> pet1 <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> log <span style="color:#f92672">:</span> pet_log <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">{</span>access <span style="color:#f92672">=</span> 1518375241<span style="color:#f92672">.</span>44114208<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>   pet <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">;</span> age <span style="color:#f92672">=</span> 10<span style="color:#f92672">;</span> weight <span style="color:#f92672">=</span> 90<span style="color:#f92672">.}}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">#</span> log<span style="color:#f92672">.</span>access <span style="color:#f92672">&lt;-</span> Time.now() 
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">unit</span> <span style="color:#f92672">=</span> ()
+</span></span><span style="display:flex;"><span><span style="color:#f92672">#</span> log<span style="color:#f92672">.</span>access
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span> <span style="color:#f92672">:</span> Time.t <span style="color:#f92672">=</span> 1518375381<span style="color:#f92672">.</span>63572907
+</span></span></code></pre></div><p>You may recall from my previous post that <em>mutable</em> updates evaluate to type <code>unit</code>. We can evaluate the record field after the modification to see the updated value.  So why is OCaml so pedantic with mutations? By strictly controlling the explicit use of mutable variables, we are more likely to write code that is less error-prone with unexpected (implicit) side-effects.</p>
+<h3 id="functional-updating">Functional Updating</h3>
+<p>You may be wondering how do you update partial fields in a record without constructing an entire record that specifies each field in the record. Here&rsquo;s where functional updating comes in to play.</p>
+<p>Let&rsquo;s write a function that renames our pet&rsquo;s name:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> rename_pet t name <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">{</span>t <span style="color:#66d9ef">with</span> name <span style="color:#f92672">=</span> name<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span> <span style="color:#66d9ef">val</span> rename_pet <span style="color:#f92672">:</span> pet_collection <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> pet_collection <span style="color:#f92672">=</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">fun</span><span style="color:#f92672">&gt;</span>
+</span></span></code></pre></div><p>Or, more simply using punning:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> rename_pet t name <span style="color:#f92672">=</span> 
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">{</span>t <span style="color:#66d9ef">with</span> name<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> rename_pet <span style="color:#f92672">:</span> pet_collection <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> pet_collection <span style="color:#f92672">=</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">fun</span><span style="color:#f92672">&gt;</span>
+</span></span></code></pre></div><p>What&rsquo;s up with the letter <code>t</code> in the parameter above? In OCaml it is convention to use <code>t</code> as the  type of an object - both in a function parameter and also in the type definition when enclosed in a module. Let&rsquo;s take a look at how we might wrap a type into a module.</p>
+<h3 id="types-in-modules">types in modules</h3>
+<p>One common use of defining a type inside a module is to create an isolated namespace. Take a look at the definition below:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">module</span> <span style="color:#a6e22e">Pets</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">struct</span> 
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">type</span> t <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        name<span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        age<span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        weight<span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">mutable</span> access<span style="color:#f92672">:</span> Time.t<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">module</span> <span style="color:#a6e22e">Pets</span> <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">sig</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">type</span> t <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>      name <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      age <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      weight <span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">mutable</span> access <span style="color:#f92672">:</span> Time.t<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">end</span>
+</span></span></code></pre></div><p>We&rsquo;re not going to cover modules here, but I wanted to comment on the use of <em>derived fields</em> in modules. You might read in some texts that you can use the <code>with fields</code> definition inside a module to generate accessor fields for your types contained in your module. That has been deprecated. Instead you can use the following opam modules: ppx_jane and fieldslib. Install them using <strong>opam</strong>. And once installed (and #required), you can add [@@deriving fields] at the end of your module to derive type-associated fields.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">module</span> <span style="color:#a6e22e">Pets</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">struct</span> 
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">type</span> t <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        name<span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        age<span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        weight<span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">mutable</span> access<span style="color:#f92672">:</span> Time.t<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">[@@</span>deriving fields<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">module</span> <span style="color:#a6e22e">Pets</span> <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">sig</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">type</span> t <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>      name <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      age <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      weight <span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">mutable</span> access <span style="color:#f92672">:</span> Time.t<span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> access <span style="color:#f92672">:</span> t <span style="color:#f92672">-&gt;</span> Time.t
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> set_access <span style="color:#f92672">:</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">unit</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> weight <span style="color:#f92672">:</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> age <span style="color:#f92672">:</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">val</span> name <span style="color:#f92672">:</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">module</span> <span style="color:#a6e22e">Fields</span> <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">sig</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> names <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span> <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> access <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> weight <span style="color:#f92672">:</span> <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> age <span style="color:#f92672">:</span> <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> name <span style="color:#f92672">:</span> <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> make_creator <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">&#39;</span>a <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">&#39;</span>c<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>               <span style="color:#66d9ef">&#39;</span>c <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">&#39;</span>d<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">&#39;</span>d <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">&#39;</span>e<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">&#39;</span>e <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span> Time.t<span style="color:#f92672">)</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">&#39;</span>f<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">&#39;</span>a <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span> t<span style="color:#f92672">)</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">&#39;</span>f
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> create <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:</span><span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> age<span style="color:#f92672">:</span><span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> weight<span style="color:#f92672">:</span><span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> access<span style="color:#f92672">:</span>Time.t <span style="color:#f92672">-&gt;</span> t
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> map <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  Time.t<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          t
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> iter <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">unit</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">unit</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">unit</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">unit</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">unit</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> fold <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          init<span style="color:#f92672">:</span><span style="color:#66d9ef">&#39;</span>a <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>a <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">&#39;</span>b<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>               <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>c<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>c <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">&#39;</span>d<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>d <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">&#39;</span>e<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">&#39;</span>e
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> map_poly <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> Field.user <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> for_all <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> exists <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">val</span> to_list <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">module</span> <span style="color:#a6e22e">Direct</span> <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">sig</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> iter <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>              t <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>b<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>c<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>d<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">&#39;</span>d
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> fold <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>              t <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              init<span style="color:#f92672">:</span><span style="color:#66d9ef">&#39;</span>a <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              name<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>a <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>b<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              age<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>b <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>c<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              weight<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>c <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>d<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              access<span style="color:#f92672">:(</span><span style="color:#66d9ef">&#39;</span>d <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                      <span style="color:#f92672">([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>e<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">&#39;</span>e
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> for_all <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>              t <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> exists <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>              t <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">bool</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">bool</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> to_list <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>              t <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">&#39;</span>a<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#66d9ef">&#39;</span>a <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> map <span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span>              t <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              name<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                    t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              age<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> Field.t_with_perm <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>                   t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              weight<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">float</span><span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              access<span style="color:#f92672">:(([&lt;</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Read</span> <span style="color:#f92672">|</span> <span style="color:#f92672">`</span><span style="color:#a6e22e">Set_and_create</span> <span style="color:#f92672">],</span> t<span style="color:#f92672">,</span> Time.t<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>                      Field.t_with_perm <span style="color:#f92672">-&gt;</span> t <span style="color:#f92672">-&gt;</span> Time.t <span style="color:#f92672">-&gt;</span> Time.t<span style="color:#f92672">)</span> <span style="color:#f92672">-&gt;</span>
+</span></span><span style="display:flex;"><span>              t
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">val</span> set_all_mutable_fields <span style="color:#f92672">:</span> t <span style="color:#f92672">-&gt;</span> access<span style="color:#f92672">:</span>Time.t <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">unit</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">end</span>
+</span></span></code></pre></div><p>For now, I&rsquo;m not going to elaborate on each of these field value functions. We&rsquo;ll go into greater detail in a future post. I wanted to give a flavor for how we can define a simple type, wrap it into a module, and automatically generate additional field values to manipulate our types.</p>
+<h3 id="up-next-variants">Up Next, Variants</h3>
+<p>Following up on the use of <strong>records</strong>, next, let&rsquo;s examine <strong>variants</strong>. Variants are similar to unions in languages like <em>c/c++</em>, but with a slight twist. Unlike ambiguous use of unions overlapping storage definitions in <strong>c/c++</strong> which leads to ambiguous and error-prone uses, variants in OCaml are preceded by an <em>unambiguous</em> tag thereby creating a strict typing of each element in the variant definition.</p>
+<p>Let&rsquo;s look at how we formally define variants.  Okay, so it turns out that the second and third type of record definition above are actually variant definitions! Moreover, when we combine variants, tuples, and records, we are actually defining algebraic data types. The use of all three allows for complex and rich (and recursive) data type declarations for many things such as trees, lists, BNF languages, just to name a few.</p>
+<p>A <strong>variant</strong> is strictly defined  as:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span>    <span style="color:#66d9ef">type</span> <span style="color:#f92672">&lt;</span>variant<span style="color:#f92672">&gt;</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#f92672">&lt;</span><span style="color:#a6e22e">Tag</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">[</span> <span style="color:#66d9ef">of</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">type</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">[*</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">type</span><span style="color:#f92672">&gt;]...</span> <span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#f92672">&lt;</span><span style="color:#a6e22e">Tag</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">[</span> <span style="color:#66d9ef">of</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">type</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">[*</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">type</span><span style="color:#f92672">&gt;]...</span> <span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#f92672">...</span>
+</span></span></code></pre></div><p>Notices that the <code>[of &lt;type&gt; ... ]</code> and the <code>[* &lt;type&gt;]</code> are optional. We can define a simple variant:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">type</span> answer  <span style="color:#f92672">=</span> <span style="color:#a6e22e">Yes</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">No</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> answer <span style="color:#f92672">=</span> <span style="color:#a6e22e">Yes</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">No</span>
+</span></span></code></pre></div><p>Or we can create a more complex variant type:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">type</span> id <span style="color:#f92672">=</span> <span style="color:#66d9ef">string</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> baseType <span style="color:#f92672">=</span> <span style="color:#a6e22e">Int</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Real</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">String</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Bool</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Char</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> mlType <span style="color:#f92672">=</span> <span style="color:#a6e22e">Base</span> <span style="color:#66d9ef">of</span> baseType
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">|</span> <span style="color:#a6e22e">Arrow</span> <span style="color:#66d9ef">of</span> mlType <span style="color:#f92672">*</span> mlType
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">|</span> <span style="color:#a6e22e">Product</span> <span style="color:#66d9ef">of</span> mlType <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">|</span> <span style="color:#a6e22e">Record</span> <span style="color:#66d9ef">of</span> <span style="color:#f92672">(</span>id <span style="color:#f92672">*</span> mlType<span style="color:#f92672">)</span> <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">|</span> <span style="color:#a6e22e">DatatypeName</span> <span style="color:#66d9ef">of</span> id
+</span></span><span style="display:flex;"><span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> id <span style="color:#f92672">=</span> <span style="color:#66d9ef">string</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> baseType <span style="color:#f92672">=</span> <span style="color:#a6e22e">Int</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Real</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">String</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Bool</span> <span style="color:#f92672">|</span> <span style="color:#a6e22e">Char</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> mlType <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">Base</span> <span style="color:#66d9ef">of</span> baseType
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#a6e22e">Arrow</span> <span style="color:#66d9ef">of</span> mlType <span style="color:#f92672">*</span> mlType
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#a6e22e">Product</span> <span style="color:#66d9ef">of</span> mlType <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#a6e22e">Record</span> <span style="color:#66d9ef">of</span> <span style="color:#f92672">(</span>id <span style="color:#f92672">*</span> mlType<span style="color:#f92672">)</span> <span style="color:#66d9ef">list</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">|</span> <span style="color:#a6e22e">DatatypeName</span> <span style="color:#66d9ef">of</span> id
+</span></span></code></pre></div><p>In fact, this variant definition above could represent the Abstract Syntax of an OCaml expression. Notice further that this variant is <em><strong>recursively</strong></em> defined. An <strong>mlType</strong> contains a variant, <strong>Record</strong>, which is defined as a list of tuples; each tuple contains an <strong>id</strong> and an <strong>mlType</strong>. For example, The expression <code>int*bool-&gt;{name: string}</code> could be represented using the variant definition above with the following expression:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#a6e22e">Arrow</span> <span style="color:#f92672">(</span> <span style="color:#a6e22e">Product</span> <span style="color:#f92672">[</span><span style="color:#a6e22e">Base</span> <span style="color:#a6e22e">Int</span><span style="color:#f92672">;</span> <span style="color:#a6e22e">Base</span> <span style="color:#a6e22e">Bool</span><span style="color:#f92672">],</span>  <span style="color:#a6e22e">Record</span> <span style="color:#f92672">[(</span><span style="color:#e6db74">&#34;name&#34;</span><span style="color:#f92672">,</span> <span style="color:#a6e22e">Base</span> <span style="color:#a6e22e">String</span><span style="color:#f92672">)]);;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span> <span style="color:#f92672">:</span> mlType <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Arrow</span> <span style="color:#f92672">(</span><span style="color:#a6e22e">Product</span> <span style="color:#f92672">[</span><span style="color:#a6e22e">Base</span> <span style="color:#a6e22e">Int</span><span style="color:#f92672">;</span> <span style="color:#a6e22e">Base</span> <span style="color:#a6e22e">Bool</span><span style="color:#f92672">],</span> <span style="color:#a6e22e">Record</span> <span style="color:#f92672">[(</span><span style="color:#e6db74">&#34;name&#34;</span><span style="color:#f92672">,</span> <span style="color:#a6e22e">Base</span> <span style="color:#a6e22e">String</span><span style="color:#f92672">)])</span>
+</span></span></code></pre></div><p>There&rsquo;s a lot more to variants than we&rsquo;ve discussed here. Specifically  polymorphic variants. We briefly touched on <em>polymorphism</em> and variants above, but there&rsquo;s more to say on the topic. I&rsquo;ll save that for another post where we can dedicate the entire post to covering more complex and real-world examples.</p>
+<h3 id="next-steps">Next Steps</h3>
+<p>We&rsquo;ve covered a lot of ground in this post - learning more about <strong>records</strong> and <strong>variants</strong>. I <em>strongly</em> suggest that you fire up <a href="https://opam.ocaml.org/blog/about-utop/">utop</a> and experiment defining, instantiating, and writing functions using <strong>records</strong> and <strong>variants</strong> to get a better feel for how OCaml interacts with them as they integral to the programming paradigms and are used everywhere.</p>
+<p>&ndash; rob</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

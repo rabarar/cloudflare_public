@@ -1,0 +1,469 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.90.1" />
+    <title>
+        
+           
+               Teaching Python to Beginners. &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Teaching Python to Beginners. - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Teaching Python to Beginners.">
+    <meta itemprop="description" content="Teaching Python to Beginners. - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Teaching Python to Beginners.">
+    <meta property="og:description" content="Teaching Python to Beginners. - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/sat-oct-14-191245-edt-2017-teaching-python-to-beginners./">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/sat-oct-14-191245-edt-2017-teaching-python-to-beginners./" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/sat-oct-14-191245-edt-2017-teaching-python-to-beginners./" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/sat-oct-14-191245-edt-2017-teaching-python-to-beginners./">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/sat-oct-14-191245-edt-2017-teaching-python-to-beginners./">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/sat-oct-14-191245-edt-2017-teaching-python-to-beginners./">
+            Teaching Python to Beginners.
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-10-15</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">programming</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h2 id="teaching-python-to-a-total-noob">Teaching Python to a total noob</h2>
+<h3 id="how-hard-can-it-be">How hard can it be!</h3>
+<p>Recently, I had the pleasure of becoming a tutor for someone needing to learn how to
+program for the very first time. Having been a programmer for over four decades (OAF), I
+was quickly reminded of how much accumulated knowledge we who are in the know take for
+granted. Although my knowledge of computer science, and programming languages in general is
+extensive, I used the occasion to revisit aspects of the python language that are less obvious to a
+novice.</p>
+<h2 id="loopy-loop">Loopy Loop</h2>
+<p>So every new programmer learns how to use a <strong>loop</strong> to accomplish a repetitive task. The most basic loop
+starts with an index variable, and loops on a condition - either counting up or counting down thereby
+satisfying the boolean condition. For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">count <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+<span style="color:#66d9ef">while</span> count <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">10</span>:
+  print(count)
+  count <span style="color:#f92672">+=</span><span style="color:#ae81ff">1</span>
+</code></pre></div><p>How else might we convey an idiom to loop <code>n</code> times? I think the <code>while</code> construct is the easiest
+idiom to employ for the novice. From there we could demonstrate looping using ranges.</p>
+<h3 id="ranging">Ranging</h3>
+<p>Python has the built-in <code>range</code> function that  expects at least one number (although it takes three parameters,
+where the first and last default to 0, and 1 respectively). <code>range</code> constructs a range of integer values from the
+starting value, inclusive, to the ending value, exclusive. For example, summing the number between the range <strong>[0, 10)</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">sum<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>
+<span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">10</span>):
+  sum <span style="color:#f92672">+=</span> x
+</code></pre></div><p>Suppose we want to add only the even numbers? <code>range</code> allows us to specify a step (the third parameter). So we can sum the evens by:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">sum<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>
+<span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">2</span>):
+  sum <span style="color:#f92672">+=</span> x
+</code></pre></div><p>The <code>range</code> built-in function is very flexible. We can start with a left-side range value greater than the right-side range value.
+Using a negative value for the third value will <strong>step backwards</strong> through the range. For example, start with 10, decrement by 2 and stop at 0.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">0</span>,<span style="color:#f92672">-</span><span style="color:#ae81ff">2</span>):
+  print(i)
+</code></pre></div><p>One thing to keep in mind, regardless of the values of the first and second parameters, the range always is inclusive on the
+first parameter, and exclusive on the second. So in the above example, 0 will <em>not</em> be part of the range. If we wanted to print
+out a zero, the range would need to extend past zero.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">10</span>,<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>,<span style="color:#f92672">-</span><span style="color:#ae81ff">2</span>;
+  print(i)
+</code></pre></div><p>Now that we have sufficiently explained ranges and we use them to loop, let&rsquo;s go further and motivate the use
+of the range keyword in a comprehension. Well, before we dive into comprehensions, let&rsquo;s step back and talk about lists.</p>
+<h3 id="lists">lists</h3>
+<p>Python&rsquo;s <strong>List</strong> data structure lets us store more than one value (of potentially different types) in a single variable.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">x <span style="color:#f92672">=</span> [<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">2</span>,<span style="color:#ae81ff">3</span>, <span style="color:#e6db74">&#34;rob&#34;</span>]
+</code></pre></div><p>Using the built-in <strong><code>list()</code></strong> function we can convert an iterable type to a list. <strong>ranges</strong> are iterable, so we can construct a list of
+values from a range using the list function:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#75715e"># create a list of odd numbers between 0 and 100</span>
+x <span style="color:#f92672">=</span> list(range(<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">100</span>,<span style="color:#ae81ff">2</span>))
+</code></pre></div><p>So what does the list have to do with looping? We now have another way to iterate through a loop. We could iterate
+until the list has zero elements. For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#75715e"># loop by removing the last element from our list until the list is empty</span>
+<span style="color:#66d9ef">while</span> len(x):
+    x<span style="color:#f92672">.</span>pop()
+</code></pre></div><p>Perhaps a more natural way of looping through our list is to treat it as an iterable.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> x:
+    print(i)
+</code></pre></div><p>Thinking of other ways of using ranges and lists to construct loops lends itelf to more natural choices for constructions
+that may seem more intuitive.</p>
+<h3 id="comprehensions">comprehensions</h3>
+<p>Okay, we&rsquo;ve got ranges, lists, and iterables down, so let&rsquo;s jump into comprehensions. Instead of explicitly constructing a loop
+to transform a range, we can put it all together in a comprehension. Let&rsquo;s look at some examples of constructions that don&rsquo;t use
+comprehensions, and then we&rsquo;ll examine the solution with comprehensions.</p>
+<p>Suppose we have a list of currencies in US dollars that we want to convert to Euros.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">EX_RATE<span style="color:#f92672">=</span><span style="color:#ae81ff">1.5</span>
+usd <span style="color:#f92672">=</span> [<span style="color:#ae81ff">10.00</span>, <span style="color:#ae81ff">15.21</span>, <span style="color:#ae81ff">21.00</span>]
+count <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+euro <span style="color:#f92672">=</span> []
+<span style="color:#66d9ef">while</span> count <span style="color:#f92672">&lt;</span> len(usd):
+  euro<span style="color:#f92672">.</span>append(usd[count]<span style="color:#f92672">*</span>EX_RATE)
+  count <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+print(euro)
+</code></pre></div><p>Now let&rsquo;s look at the same solution using a comprehension.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">EX_RATE<span style="color:#f92672">=</span><span style="color:#ae81ff">1.5</span>
+usd <span style="color:#f92672">=</span> [<span style="color:#ae81ff">10.00</span>, <span style="color:#ae81ff">15.21</span>, <span style="color:#ae81ff">21.00</span>]
+euro <span style="color:#f92672">=</span> [ x <span style="color:#f92672">*</span> EX_RATE <span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> usd]
+print(euro)
+</code></pre></div><p>Comprehensions can be quite clever. We can use them to construct a list of primes. Here are two comprehensions working together:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#75715e"># print the primes between 0 and 100</span>
+noprimes <span style="color:#f92672">=</span> [j <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">8</span>) <span style="color:#66d9ef">for</span> j <span style="color:#f92672">in</span> range(i<span style="color:#f92672">*</span><span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">100</span>, i)]
+primes <span style="color:#f92672">=</span> [x <span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">100</span>) <span style="color:#66d9ef">if</span> x <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> noprimes]
+print(primes)
+</code></pre></div><h3 id="conclusion---teaching-is-hard">conclusion - teaching is hard</h3>
+<p>Starting with a basic <strong>while</strong> loops and progressing to the more complex constructions like <strong>comprehensions</strong> demonstrates some of
+the challenges of teaching a beginning programming. The takeaway I got is that you can&rsquo;t push concepts too early. The beggining programmer needs
+to become comfortable with the idioms and constructs that they can use to express solutions before introducing ever-more complex idioms.</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/education/">education</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">python</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/esp32-on-osx/">Program the Esp32 with ESP-IDF on Mac OS X</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/gqrx-usrp-dsd/">Using Gqrx with USRP SDR&#39;s and DSD voice decoding on Mac OS X without losing your mind</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+    
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

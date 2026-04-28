@@ -1,0 +1,524 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Julia Intro &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Julia Intro - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Julia Intro">
+    <meta itemprop="description" content="Julia Intro - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Julia Intro">
+    <meta property="og:description" content="Julia Intro - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/julia-repl.png">
+    <meta property="og:url" content="https://cyberspy.io/articles/julia-intro/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/julia-intro/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/julia-intro/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/julia-intro/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/julia-intro/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/julia-intro/">
+            <img src="/images/julia-repl.png" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/julia-intro/">
+            Julia Intro
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-11-07</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        
+
+        <h1 id="juliaet-wherefore-art-thou">Julia<del>et</del>, Wherefore art thou?</h1>
+<p>As Yoda once said&hellip;</p>
+<pre><code>&gt; YAPL - yet another programming language. Learn something new, you must.
+</code></pre>
+<h3 id="why-learn-julia">Why Learn Julia?</h3>
+<p><a href="https://julialang.org">Julia</a> was designed from the beginning for high performance. Julia programs compile to efficient native code for multiple platforms via <a href="https://llvm.org">LLVM</a>. As such, it&rsquo;s an interesting programming language to take a look at as it&rsquo;s a serious contender for certain classes of programming problems; most notibly, scientific and data-centric analysis.</p>
+<p>In this blog post, I&rsquo;ll take a look at some of the interesting features as well as an implementation of displaying <a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Mandelbrot</a> fractals using Julia.</p>
+<h3 id="julia-features-worthy-of-note">Julia features worthy of note</h3>
+<p>As with all languages, a good starting point is the <a href="https://docs.julialang.org/en/v1/">documentation</a>. Take a tour of the items on the left-hand menu and you&rsquo;ll see many of the traditional elements of most contemporary programming languages. Some notable sections to look at are:</p>
+<ul>
+<li>Complex and Rational Numbers</li>
+<li>Metaprogramming</li>
+<li>Noteworthy Differences from other Languages</li>
+<li>Base</li>
+<li>Standard Library</li>
+</ul>
+<p>Let&rsquo;s take a look some of the features above by way of examples.</p>
+<h3 id="going-beyond-the-intfloat-types">Going beyond the int/float types</h3>
+<p>Every language implements basic primitive data types like integers <code>int</code> and floats <code>floats</code>. But some languages go a step further and implement numbers that are slightly more abstract like <code>Complex</code> and <code>Rational</code>, complex and rational numbers, respectively. Let&rsquo;s take a closer look at complex numbers in <em>julia</em>.</p>
+<p>A complex number, $c$ is a number that has a real and imaginary component: $c = a + bi$, where both $a$ and $b$ are Real numbers. Moreover, real numbers are represented as <code>Floats</code>. There are several ways to make a <code>Complex</code> number is <em>julia</em>.</p>
+<pre tabindex="0"><code># create a complex number whose real component is 2.0 and imaginary component is 3.0
+c = 2.0 + 3.0im
+</code></pre><p>Another way to create a Complex number is to use the constructor.</p>
+<pre tabindex="0"><code>c = Complex(2,3)
+d = ComplexF64(2,3)
+e = ComplesF32(3,4)
+</code></pre><p>Notice that the default constructor creates a complex number comprised of 64-bit floats. We can explicitly create a 64 or 32-bit float complex as well.</p>
+<h3 id="obligatory-application-of-complex-numbers-fractals">Obligatory application of Complex Numbers: Fractals!</h3>
+<p>An exciting application of complex numbers is the construction of <a href="https://fractalfoundation.org/resources/what-are-fractals/">Fractals</a> - specifically <a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Mandelbrot</a> and <a href="https://en.wikipedia.org/wiki/Julia_set">Julia</a> sets.</p>
+<p>Let&rsquo;s create an image of the Mandelbrot set in Julia! We&rsquo;ll generate a jpeg file of the Mandelbrot set. The Mandelbrot set is calculated by computing the escape iteration of points in the complex-plane. So in order to do so we need to iterate of the real and complex dimensions and compute the escape value at each point. Based of the value of the escape iteration, we&rsquo;ll color that cartesian point on the complex plane. The resulting image is a visualization of the Mandelbrot set bounded by the selected rectangle in the complex plane.</p>
+<p>A little math is required to further illustrated the point.</p>
+<p>$$ z_{n+1} = z_{n}^2 + c $$</p>
+<p>Where $z = 0, and c \in C, \text{where C(re,im) }re = [-2.50, 1.50], im = [-1.25, 1.25] $.</p>
+<p>Translating that into a calculation looks like the following:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-julia" data-lang="julia"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> mandel(c, maxiter<span style="color:#f92672">::</span><span style="color:#66d9ef">Int64</span>)
+</span></span><span style="display:flex;"><span>    z<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span><span style="color:#f92672">+</span><span style="color:#ae81ff">0</span>im
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> n <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">:</span>maxiter
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> abs(z) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> n<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>        z <span style="color:#f92672">=</span> z<span style="color:#f92672">^</span><span style="color:#ae81ff">2</span> <span style="color:#f92672">+</span> c
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> maxiter
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+</span></span></code></pre></div><p>We calculate the <code>mandel(c)</code> at a point <code>c</code> by first setting <code>z</code> to zero. Then we iterate up to the <code>maxiter</code> count. If the absolute value of <code>z</code> exceeds 2 we&rsquo;ve escaped. Otherwise, we (recursively) calculate a new <code>z</code>-value using the recursive equation $z_{n+1} = z_{n}^2 + c$. if we never achieve an $abs(z) \gt 2$, then we return the <code>maxiter</code>.</p>
+<p>Okay, so we now how to calculate the escape value at any point in the complex region, but how do we use this function to calculate our image? We first need to add a helper function that gives us Complex numbers in the region between the $min$ and $max$ values in our interval on the real and imaginary lines, respectively.</p>
+<p>Let&rsquo;s create a function that takes a minimum, maximum, and width. Our function will return an array containing <code>width</code> elements starting with <code>minimum</code> and ending with <code>maximum</code> and are uniformly distributed between these two points.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-julia" data-lang="julia"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> float_range(xmin, xmax, width)
+</span></span><span style="display:flex;"><span>        r <span style="color:#f92672">=</span> <span style="color:#66d9ef">Array</span>{<span style="color:#66d9ef">Float64</span>, <span style="color:#ae81ff">1</span>}(undef, width)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        delta <span style="color:#f92672">=</span> abs(xmax <span style="color:#f92672">-</span> xmin)<span style="color:#f92672">/</span>(width <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> i <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">:</span>width
+</span></span><span style="display:flex;"><span>                r[i] <span style="color:#f92672">=</span> xmin <span style="color:#f92672">+</span> (i<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>)<span style="color:#f92672">*</span>delta
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> r
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+</span></span></code></pre></div><p>For example, if we wanted an array of 10 elements starting with -0.5 and ending with 0.5, we&rsquo;d call our function like <code>float_range(-0.5, 0.5, 10)</code> resulting in an Array:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-julia" data-lang="julia"><span style="display:flex;"><span>julia<span style="color:#f92672">&gt;</span> float_range(<span style="color:#f92672">-</span><span style="color:#ae81ff">0.5</span>, <span style="color:#ae81ff">0.5</span>, <span style="color:#ae81ff">10</span>)
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">10</span><span style="color:#f92672">-</span>element <span style="color:#66d9ef">Array</span>{<span style="color:#66d9ef">Float64</span>,<span style="color:#ae81ff">1</span>}<span style="color:#f92672">:</span>
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">-</span><span style="color:#ae81ff">0.5</span>                
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">-</span><span style="color:#ae81ff">0.3888888888888889</span> 
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">-</span><span style="color:#ae81ff">0.2777777777777778</span> 
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">-</span><span style="color:#ae81ff">0.16666666666666669</span>
+</span></span><span style="display:flex;"><span> <span style="color:#f92672">-</span><span style="color:#ae81ff">0.05555555555555558</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">0.05555555555555558</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">0.16666666666666663</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">0.2777777777777777</span> 
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">0.38888888888888884</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">0.5</span>                
+</span></span></code></pre></div><p>Using our range function, we can create a range of numbers both across the real and imaginary intervals. And then we can iterate across the two-dimensional interval, create a complex number, calculate the <code>mandel(c)</code> of that number and transform the max-iteration value into a color. Let&rsquo;s take a look:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-julia" data-lang="julia"><span style="display:flex;"><span><span style="color:#66d9ef">function</span> mandelbrot_set(xmin,xmax,ymin,ymax,width,height,maxiter)
+</span></span><span style="display:flex;"><span>    r1 <span style="color:#f92672">=</span> float_range(xmin, xmax, width)
+</span></span><span style="display:flex;"><span>    r2 <span style="color:#f92672">=</span> float_range(ymin, ymax, height)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    cartesian <span style="color:#f92672">=</span>  <span style="color:#66d9ef">Array</span>{<span style="color:#66d9ef">Float64</span>, <span style="color:#ae81ff">3</span>}(undef, <span style="color:#ae81ff">3</span>, height, width)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> y <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">:</span>height, x <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">:</span>width
+</span></span><span style="display:flex;"><span>        point <span style="color:#f92672">=</span> mandel(<span style="color:#66d9ef">ComplexF64</span>(r1[x], r2[y]), maxiter)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> point <span style="color:#f92672">==</span> maxiter
+</span></span><span style="display:flex;"><span>                point <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>                point <span style="color:#f92672">/=</span> convert(<span style="color:#66d9ef">Float64</span>, maxiter)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        red_color, blue_color, green_color <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">1.0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> point <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0.01</span>
+</span></span><span style="display:flex;"><span>            red_color, blue_color, green_color <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">1.0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>            red_color <span style="color:#f92672">=</span> point <span style="color:#f92672">*</span> <span style="color:#ae81ff">0.80</span>
+</span></span><span style="display:flex;"><span>            blue_color <span style="color:#f92672">=</span> point <span style="color:#f92672">*</span> <span style="color:#ae81ff">0.80</span>
+</span></span><span style="display:flex;"><span>            green_color <span style="color:#f92672">=</span> point <span style="color:#f92672">*</span> <span style="color:#ae81ff">0.15</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        cartesian[<span style="color:#ae81ff">1</span>,y,x] <span style="color:#f92672">=</span> red_color
+</span></span><span style="display:flex;"><span>        cartesian[<span style="color:#ae81ff">2</span>,y,x] <span style="color:#f92672">=</span> blue_color
+</span></span><span style="display:flex;"><span>        cartesian[<span style="color:#ae81ff">3</span>,y,x] <span style="color:#f92672">=</span> green_color
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> cartesian
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+</span></span></code></pre></div><p>Our <code>mandelbrot_set</code> function will return an RGB array of height and width dimensions, <code>Array{Float64,3}</code>. So, we can take this array and create our jpeg image:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-julia" data-lang="julia"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">using</span> Images
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">using</span> FileIO
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># load our mandel functions</span>
+</span></span><span style="display:flex;"><span>include(<span style="color:#e6db74">&#34;mandel.jl&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># set parameters</span>
+</span></span><span style="display:flex;"><span>h <span style="color:#f92672">=</span> <span style="color:#ae81ff">2500</span>
+</span></span><span style="display:flex;"><span>w <span style="color:#f92672">=</span> <span style="color:#ae81ff">5000</span>
+</span></span><span style="display:flex;"><span>iter <span style="color:#f92672">=</span> <span style="color:#ae81ff">10000</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># time measurements</span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;starting...</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>tStart<span style="color:#f92672">=</span>time()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>m_set <span style="color:#f92672">=</span> mandelbrot_set(<span style="color:#f92672">-</span><span style="color:#ae81ff">2.5</span>,<span style="color:#ae81ff">1.5</span>,<span style="color:#f92672">-</span><span style="color:#ae81ff">1.25</span>,<span style="color:#ae81ff">1.25</span>,w,h,iter)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>tStop <span style="color:#f92672">=</span> time()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># write the image-file</span>
+</span></span><span style="display:flex;"><span>img <span style="color:#f92672">=</span> colorview(RGB, m_set)
+</span></span><span style="display:flex;"><span>save(<span style="color:#e6db74">&#34;mandel.jpg&#34;</span>, img)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;done. took &#34;</span>, tStop<span style="color:#f92672">-</span>tStart, <span style="color:#e6db74">&#34; seconds</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span>);
+</span></span></code></pre></div><p>Take a look at our picture!</p>
+<p><img src="/images/mandelbrot.jpg" alt="mandelbrot"></p>
+<p>Press <a href="/images/mandel_large.jpg">here</a> for a full-size image</p>
+<p>The <a href="https://github.com/rabarar/juliaFractals">git repo</a> is avaiable. Fork it and see what you can do!
+&ndash; enjoy! Next we&rsquo;ll dive into meta-programming in Julia</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/julia/">Julia</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

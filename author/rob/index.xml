@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rob on CyberSpy</title>
+    <link>https://cyberspy.io/author/rob/</link>
+    <description>Recent content in Rob on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 02 Dec 2017 10:36:00 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/author/rob/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shoutout1</title>
+      <link>https://cyberspy.io/quote/shoutout1/</link>
+      <pubDate>Sat, 02 Dec 2017 10:36:00 -0500</pubDate>
+      <guid>https://cyberspy.io/quote/shoutout1/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Wanna &lt;strong&gt;learn&lt;/strong&gt; you some Go? &lt;em&gt;&lt;strong&gt;&lt;a href=&#34;https://golangbot.com/learn-golang-series/&#34;&gt;Tutor&lt;/a&gt;&lt;/strong&gt;&lt;/em&gt; up over here!&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>About</title>
+      <link>https://cyberspy.io/page/about/</link>
+      <pubDate>Sat, 28 Oct 2017 21:49:20 +0200</pubDate>
+      <guid>https://cyberspy.io/page/about/</guid>
+      <description>&lt;p&gt;&lt;em&gt;&lt;a href=&#34;https://cyberspy.io/rob-pub.asc&#34;&gt;&lt;code&gt;pub-key&lt;/code&gt;&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;&lt;a href=&#34;https://www.qrz.com/db/KC3OQK&#34;&gt;qrz: KC3OQK&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;usrbinwhoami&#34;&gt;&lt;code&gt;/usr/bin/whoami&lt;/code&gt;&lt;/h2&gt;&#xA;&lt;p&gt;I&amp;rsquo;m a serial entrepreneur who enjoys writing &lt;a href=&#34;https://github.com/rabarar&#34;&gt;code&lt;/a&gt; for fun when I&amp;rsquo;m not practicing&#xA;&lt;a href=&#34;http://columbiaguitarstudio.com&#34;&gt;guitar&lt;/a&gt; or drinking &lt;a href=&#34;https://www.calvertwoodley.com&#34;&gt;wine&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;pov&#34;&gt;&lt;code&gt;pov&lt;/code&gt;&lt;/h2&gt;&#xA;&lt;p&gt;Here on my &lt;a href=&#34;https://cyberspy.io&#34;&gt;blog&lt;/a&gt;, you will find some interesting rants relating to coding, math, music,&#xA;and wine (and maybe some other random stuff from time to time that catches my attention).&lt;/p&gt;&#xA;&lt;h2 id=&#34;hugo&#34;&gt;&lt;a href=&#34;https://gohugo.io&#34;&gt;&lt;code&gt;hugo&lt;/code&gt;&lt;/a&gt;&lt;/h2&gt;&#xA;&lt;p&gt;This blog supercedes the &lt;a href=&#34;http://octopress.org&#34;&gt;Octopress&lt;/a&gt; &lt;a href=&#34;http://rabarar.github.io&#34;&gt;blog&lt;/a&gt; that I used to maintain on github.io. Since&#xA;the nice folks who wrote the Octopress code seem to have abandoned it, I&amp;rsquo;ve decided to use &lt;a href=&#34;https://gohugo.io&#34;&gt;hugo&lt;/a&gt; instead. It&amp;rsquo;s&#xA;a very nice blogging package written in go that supports multiple themes and robust templating. And of course, it&amp;rsquo;s written&#xA;in one of my fav programming languages - &lt;a href=&#34;https://golang.org&#34;&gt;go!&lt;/a&gt;.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Go-Routines on CyberSpy</title>
+    <link>https://cyberspy.io/tags/go-routines/</link>
+    <description>Recent content in Go-Routines on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Wed, 29 Nov 2017 20:57:33 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/go-routines/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Gogo</title>
+      <link>https://cyberspy.io/code/gogo/</link>
+      <pubDate>Wed, 29 Nov 2017 20:57:33 -0500</pubDate>
+      <guid>https://cyberspy.io/code/gogo/</guid>
+      <description>&lt;h3 id=&#34;here-we-gogo&#34;&gt;Here we &lt;em&gt;gogo!&lt;/em&gt;&lt;/h3&gt;&#xA;&lt;p&gt;Years ago, I wrote an interesting article that I thought might be worth re-posting (and revising) here on my blog. For a while&#xA;I got into programming in &lt;a href=&#34;https://golang.org&#34;&gt;golang&lt;/a&gt; and in the early going (pun-alert!), there were a lot of idioms that were not well understood by a &lt;em&gt;noob&lt;/em&gt;. One of those paradigms was &lt;em&gt;channels, go-routines, and signals&lt;/em&gt; used simultaneously. Taken separately, they are more easily understood. But when taken together, there can be some confusion. In this article, I address how to properly establish a signal-handler and a channel to terminate go-routines when the user interrupts the program with a signal such as &lt;code&gt;ctrl-c&lt;/code&gt; or &lt;code&gt;kill(1)&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

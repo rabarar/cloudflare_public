@@ -1,0 +1,844 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Python &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Python - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Python">
+    <meta itemprop="description" content="Python - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Python">
+    <meta property="og:description" content="Python - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/categories/python/">
+    <meta property="og:site_name" content="CyberSpy"><meta property="og:type" content="website">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/categories/python/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/categories/python/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/categories/python/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/code/recursion/">
+    <i class="fas fa-fw fa-code"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/code/recursion/">
+            <img src="/images/tree.jpeg" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/code/recursion/">
+            Recursion Revisited
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-28</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/recursion/">Recursion</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/elixir/">Elixir</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        <h3 id="recursion-from-more-than-one-point-of-view">Recursion, from more than one point-of-view.</h3>
+<p>A common programming idiom in computer science is solving a problem by self-reference, also known as recursion. In this post, we look at two different
+implementations of the same problem.</p>
+<h4 id="solve-a-recursive-problem-in-two-different-programming-language-paradigms">Solve a recursive problem in two different programming language paradigms</h4>
+<p>Let&rsquo;s look at the solution to a simple problem, compute $f(x)=e^{x}$.</p>
+<p>We will illustrate two separate solutions - one in a procedural language (python), and the other in a functional language (elixir).</p>
+<p>Let&rsquo;s start off with the functional language. Were does recursion come into play?</p>
+<p>We define the function $f(x)=e^x$ as the infinite sum,  $\text{ }f(x) = \sum_{n=0}^\infty{\frac{x^n}{n!}}$</p>
+<p>In our solution below, we define two separate recursive functions, <code>exp/2</code> and <code>fac/1</code>. What&rsquo;s interesting to note here is how each of these functions has two separate definitions. This is an aspect of programming in elixir that elegantly uses pattern-matching to return different results depending upon the input. Our two functions nicely dovetail into the base-case and recursive case of a recursive algorithm.</p>
+<p>For example, looking at <code>exp/2</code>, the first function definition returns 1 for any value of x (as indicated by the <code>_</code> preceding the variable) and returns 1. This is the mathematical equivalent of $x^0=1\text{ for any }x$.</p>
+<p>The second definition of <code>exp/2</code> is the recursive case. for any value of $n\gt0$. Moreover, we define <code>exp(x, n)</code> as $\frac{e^x}{n!}$ + <code>exp(x, n-1)</code>.</p>
+<p>Similarly for the definition of <code>fac/1</code> we see two definitions; one for $n=0$ and another for all values of $n\gt0$.</p>
+
+        
+            <a href="https://cyberspy.io/code/recursion/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/recursion/">Recursion</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/elixir/">Elixir</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/">
+            Visualizing the News: Grab your PILlow
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-12</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        <h3 id="a-pictures-worth-a-gazillion-bits">A Picture&rsquo;s Worth a Gazillion Bits</h3>
+<h2 id="newsapi">newsapi</h2>
+<p>This weekend, I tripped over a neat news REST-ful api called <a href="https://newsapi.org">newsapi</a>. Grab an API key and you&rsquo;re off to the
+races.</p>
+<p>There are tons of live headlines - <strong>News API can provide headlines from 70 worldwide sources.</strong></p>
+<p>There are basically two api endpoints:</p>
+<ul>
+<li>GET <a href="https://newsapi.org/v1/articles">https://newsapi.org/v1/articles</a></li>
+<li>GET <a href="https://newsapi.org/v1/sources">https://newsapi.org/v1/sources</a></li>
+</ul>
+<p>Register for an <a href="https://newsapi.org/register">account</a> and generate an api-key and let&rsquo;s get started.</p>
+<h2 id="accessing-the-api-with-python">Accessing the API with Python</h2>
+<p><strong>newsapi</strong> can easily be accessed using a browser since the REST-ful method used is a <strong>GET</strong> method. But, accessing the api
+from the browser is limiting.</p>
+
+        
+            <a href="https://cyberspy.io/articles/2017-11-12t213223-0500--visualizing-the-news-grab-your-pillow/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/pil/">PIL</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/newsapi/">Newsapi</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/2017-11-09t212705-0500--tail-recursion-and-combinatorial-math/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-09t212705-0500--tail-recursion-and-combinatorial-math/">
+            Making Heads or Tails out of Recursion and Combinatorial Math
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-09</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/math/">Math</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        <h3 id="gnu--gnu">GNU — <a href="https://en.wikipedia.org/wiki/Recursive_acronym">GNU&rsquo;s Not Unix</a></h3>
+<p>I thought I&rsquo;d take a look at two topics at once and make some fun by mashing them together. Today&rsquo;s topic
+is <a href="https://en.wikipedia.org/wiki/Recursion"><strong>recursion</strong></a>. In computer science (and in math, although we call the equation a
+<a href="https://en.wikipedia.org/wiki/Recurrence_relation">recurrence relation</a>) recursion is an often misunderstood concept causing lots of
+panic and anxiety. In reality - it&rsquo;s pretty easy once you wrap you head around the idiom.</p>
+<h2 id="what-is-recursion">What is recursion?</h2>
+<p>When we define a function in such a way that it calls itself, we&rsquo;ve defined a recusive function. The most basic example is the
+<a href="https://en.wikipedia.org/wiki/Factorial">Factorial</a> function, $f(n)=n!$. We define the function <em>recursively</em> by defining it
+in reference to itself. So, recursively, we define $f(n)$ as:</p>
+
+        
+            <a href="https://cyberspy.io/articles/2017-11-09t212705-0500--tail-recursion-and-combinatorial-math/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/numpy/">Numpy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/math/">Math</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/2017-11-08t102620-0500--getting-visual-with-it/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-08t102620-0500--getting-visual-with-it/">
+            Getting Visual With It
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-08</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/data-science/">Data-Science</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        <h3 id="time-to-get-vizzy-with-it">Time to Get Vizzy With It!</h3>
+<p>Like Will says:</p>
+<blockquote>
+<p>Gettin vizzy wit it
+Na na na na na na na nana
+Na na na na nana
+Gettin vizzy wit it…</p>
+</blockquote>
+<h3 id="plot-thickens">Plot thickens</h3>
+<p>Time to turn on the lights and see what our data objects look like when we turn them
+into visualized plots. Sure, we can use the <code>print</code> function to see the <em>numbers</em> within
+our <strong>numpy</strong> objects. Better yet, let&rsquo;s turn our objects into pretty graphical images. To do so, we turn to
+the <a href="http://matplotlib.org/contents.html"><code>matplotlib</code></a> library. An extensive library of plotting routines that easily allows us to render
+image plots into many different formats (png, jpg, pdf, etc&hellip;) - both onto the screen for quick visual inspection, or written
+to a file for general use.</p>
+
+        
+            <a href="https://cyberspy.io/articles/2017-11-08t102620-0500--getting-visual-with-it/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/matplotlib/">Matplotlib</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+        <div class="article-wrapper u-cf">
+            
+                <a class="bubble" href="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/">
+            Do the Numpy
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-11-07</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/python/">Python</a>
+                    
+                
+            </span>
+        
+
+        
+    </div>
+
+    
+        <h3 id="do-the-numpy-dance-is-your-chance-to-do-the-nump">Do the Numpy Dance, Is your Chance to do the Nump!</h3>
+<p>Sir Numpy says:</p>
+<blockquote>
+<p>The Numpy Dance is your chance to do the nump
+Do the Numpy Nump, come on and do the Numpty Nump
+Do the Numpy Nump, just watch me do the Numpty Nump
+Do ya know what I&rsquo;m doin&rsquo;, doin&rsquo; the Numpty Nump
+Do the Numpy Nump, do the Numpty Nump</p>
+</blockquote>
+<h3 id="start-at-the-beginning-numpy">Start at the beginning: <a href="http://www.numpy.org"><em><code>NumPy</code></em></a></h3>
+<p>The first library that we will investigate is <code>numpy</code>. Simply put, <code>numpy</code> allows us to represent
+mathematical objects like arrays and matricies of different datatypes and performs operations on those objects thereby
+easing the burden of writing the tedious code within your applications to do the mundane representations and operations.</p>
+
+        
+            <a href="https://cyberspy.io/articles/2017-11-07t153643-0500--do-the-numpy/" class="more">Continue reading</a>
+        
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/numpy/">Numpy</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/python/">Python</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/data-science/">Data-Science</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+            
+        </div>
+    
+
+    
+    <div class="paginator">
+        
+
+        
+    </div>
+
+
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            -
+            <a href="https://cyberspy.io/categories/python/index.xml">rss</a>
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

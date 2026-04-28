@@ -1,0 +1,692 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               Crypto 101: A Brief Tour of Practical Crypto in Golang &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="Crypto 101: A Brief Tour of Practical Crypto in Golang - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="Crypto 101: A Brief Tour of Practical Crypto in Golang">
+    <meta itemprop="description" content="Crypto 101: A Brief Tour of Practical Crypto in Golang - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="Crypto 101: A Brief Tour of Practical Crypto in Golang">
+    <meta property="og:description" content="Crypto 101: A Brief Tour of Practical Crypto in Golang - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://www.gravatar.com/avatar/3dc12928fd7529f032108c07d71e829b?size=200">
+    <meta property="og:url" content="https://cyberspy.io/articles/crypto101/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/crypto101/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/crypto101/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/crypto101/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/crypto101/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/crypto101/">
+            Crypto 101: A Brief Tour of Practical Crypto in Golang
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2017-12-14</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h2 id="crypto-101">Crypto 101:</h2>
+<p>Golang offers a rich collection of packages supporting cryptographic operations. From a beginner&rsquo;s perspective, maybe too many offerings! I offer up an overview of what&rsquo;s available and an introduction to some practical uses of cryptography in Golang. Implementation details are always critical when discussing crypto. We&rsquo;ll discuss some general implications of making poor choices and how such choices can completely undermine any uses of these tools.</p>
+<h3 id="what-in-the-box">What&rsquo; in the box?</h3>
+<p>The top-level <code>crypto</code> package is comprised of a little over a dozen sub-packages that offer:</p>
+<ul>
+<li>AES encryption (also known as FIPS 197)</li>
+<li>Block Ciphers</li>
+<li>DES and TDEA (also known as FIPS 46-3)</li>
+<li>Digital Signature Algorithms (DSA FIPS 186-3)</li>
+<li>Hashed Message Authentication Code (HMAC FIPS-198)</li>
+<li>Hashing: MD5 Hashing Algorithm (RFC 1321), SHA1 (RFC 3174), SHA256/SHA512 (FIPS 180-4)</li>
+<li>RSA: RSA PKCS#1 encryption implementation</li>
+<li>X509/TLS Certificate and Key based comms and general certificates/key manipulation</li>
+</ul>
+<p>Lots of capabilities in the sub-packages, each one requiring a deep-dive to truly understand what functions are available and more importantly, how to properly use them.</p>
+<p>Before we can do that though, we need to start off with a few definitions.</p>
+<h3 id="ciphers-and-keys">Ciphers and Keys</h3>
+<p>Cryptography is all about transforming plain-text into cipher-text - text that is hopefully inaccessible to anyone not in possession of a cipher key.</p>
+<p>In simple terms. we can think of a cipher as a function  that takes a clear-text message $m$ and a key, $k$ and transforms our message into a cipher text $c$</p>
+<p>$$ f(m,k) = c$$
+and the inverse function takes the cipher text, $c$ and key, $k$, and produces the plain-text message, $m$.</p>
+<p>$$ f^{-1}(c,k) = m$$</p>
+<p>More specifically, we refer to these types of ciphers as <a href="https://en.wikipedia.org/wiki/Symmetric-key_algorithm">symmetric-key algorithms</a> - meaning that the key, $k$, used to encrypt is the same $k$ key used to decrypt. <a href="https://en.wikipedia.org/wiki/Public-key_cryptography">Asymmetric Cryptographic Ciphers</a> employ different keys to encrypt and decrypt. In golang, the <code>crypto/rsa</code> package implements such an encryption scheme. Moreover, in these asymmetric key systems, the two keys are referred as the public and private keys. We encrypt with the public key and decrypt with the private key.</p>
+<h3 id="hashing">Hashing</h3>
+<p>In cryptography, <a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">hashing</a> refers to the mathematical functions that are one-way-functions which takes a message, $m$, and produces a digest, $d$ such that the inverse function can&rsquo;t be found to restore $m$ from $d$. Here are the other properties of a well-designed hashing function:</p>
+<ul>
+<li>deterministic - the same message always results in the same hash</li>
+<li>computationally efficient to compute the hash value for any given message</li>
+<li>infeasible to generate a message from its hash value except by brute-force</li>
+<li>small changes to a message result in new hash value uncorrelated with the old hash value</li>
+<li>difficult to find two different messages with the same hash value</li>
+</ul>
+<p>Why are hashes important in cryptography? We can think of them as functions that produce authentications for messages. Digital signatures and message authentication codes <a href="https://en.wikipedia.org/wiki/Message_authentication_code">MAC</a> can be used to verify the integrity and authenticity of messages.</p>
+<p>Let&rsquo;s look at an example of a well-known hashing function, sha256. Straight out of the godocs, we see an example of how we can compute the sha256 hash on a file</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>	<span style="color:#e6db74">&#34;crypto/sha256&#34;</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#e6db74">&#34;io&#34;</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#e6db74">&#34;log&#34;</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#e6db74">&#34;os&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">f</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Open</span>(<span style="color:#e6db74">&#34;file.txt&#34;</span>)
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">log</span>.<span style="color:#a6e22e">Fatal</span>(<span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">defer</span> <span style="color:#a6e22e">f</span>.<span style="color:#a6e22e">Close</span>()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">h</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">sha256</span>.<span style="color:#a6e22e">New</span>()
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">_</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">io</span>.<span style="color:#a6e22e">Copy</span>(<span style="color:#a6e22e">h</span>, <span style="color:#a6e22e">f</span>); <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">log</span>.<span style="color:#a6e22e">Fatal</span>(<span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%x&#34;</span>, <span style="color:#a6e22e">h</span>.<span style="color:#a6e22e">Sum</span>(<span style="color:#66d9ef">nil</span>))
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>The code above reads in our <code>file.txt</code>, creates a new hash, <code>h</code>, and copies the file contents, <code>f</code>, into the hash, <code>h</code>. Once all of the data is copied into the hash we can compute the hash sum, <code>h.Sum(nil)</code></p>
+<p>Convince yourself that a small change to your input file <code>file.txt</code> produces a totally different hash.</p>
+<p>For example, changing only <em>one-bit</em> results in these two different hashes:</p>
+<pre tabindex="0"><code>4ef21708627697b11f0e8c67fa7a650d000f0fe515bddee5d702f6324d7c99f0
+
+493131d459cfd0404fbdc74051bb5c17e16aac805247b6e0ff1beec645e4c7d5
+</code></pre><p>We can use (with some caution) the hash to verify the integrity of our file so long as we can guarantee that the hash value itself cannot be modified.</p>
+<h3 id="digital-signatures">Digital Signatures</h3>
+<p>Digital signatures take hashing a step further and solve the problem of guaranteeing that the hash isn&rsquo;t modified by using asymmetric public/private key cryptography. Once we compute a hash, we can &ldquo;sign&rdquo; the hash with our private key, and then verify the integrity of the signature using our public key.</p>
+<p>So, given the hash computation above, let&rsquo;s look at an example of using a digital signature to ensure the integrity of the hash. Before we can work with digital signatures, we&rsquo;ll nee to create an asymmetric key-pair.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// generate a 1024-bit private-key</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">priv</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">GenerateKey</span>(<span style="color:#a6e22e">rand</span>.<span style="color:#a6e22e">Reader</span>, <span style="color:#ae81ff">1024</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// extract the public key from the private key</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">pub</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">priv</span>.<span style="color:#a6e22e">Public</span>()
+</span></span></code></pre></div><p>Now that we have keys, we can create a digital signature for a message using our keys:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#a6e22e">message</span> <span style="color:#f92672">:=</span> []byte(<span style="color:#e6db74">&#34;message to be signed&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">hashed</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">sha256</span>.<span style="color:#a6e22e">Sum256</span>(<span style="color:#a6e22e">message</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">signature</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">SignPKCS1v15</span>(<span style="color:#a6e22e">rand</span>.<span style="color:#a6e22e">Reader</span>, <span style="color:#a6e22e">priv</span>, <span style="color:#a6e22e">crypto</span>.<span style="color:#a6e22e">SHA256</span>, <span style="color:#a6e22e">hashed</span>[:])
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Error from signing: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span></code></pre></div><p>So now that we have a signature, we can verify the integrity of it by comparing the message with the signature computed from the private key, and verified with the signature and the public key:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>    <span style="color:#a6e22e">err</span> = <span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">VerifyPKCS1v15</span>(<span style="color:#f92672">&amp;</span><span style="color:#a6e22e">priv</span>.<span style="color:#a6e22e">PublicKey</span>, <span style="color:#a6e22e">crypto</span>.<span style="color:#a6e22e">SHA256</span>, <span style="color:#a6e22e">hashed</span>[:], <span style="color:#a6e22e">signature</span>)
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Error from verification: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>	} <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>	    <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;signature is verified\n&#34;</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span></code></pre></div><p>By using public/private keys and digital signatures, we can maintain the integrity of any message digest that is signed with our private key.</p>
+<p>A note on hashing and digital signatures in practice. Why didn&rsquo;t we just sign the file directly? Digital signatures require the messages that we sign be relatively small. Therefore, computing a hash of the underlying larger message allows us to sign the hash representing the larger file without any limitations on signing large messages.</p>
+<p>We jumped ahead a little introducing public/private keys without using them for encryption and decryption. Next, let&rsquo;s cycle back and look specifically at ciphers - both symmetric and asymmetric.</p>
+<h3 id="encryptiondecryption---symmetric-ciphers">Encryption/Decryption - Symmetric Ciphers</h3>
+<p>Now that we&rsquo;re steeped in the definitions and understanding of keys, hashes, and ciphers, let&rsquo;s look at how we might encrypt and decrypt files using a symmetric key and cipher.</p>
+<h3 id="aes-encryptdecrypt">AES Encrypt/Decrypt</h3>
+<p>In order to encrypt or decrypt using a symmetric cipher like AES for example, we need to create a key. AES keys are either 16 or 32 bytes and are of type <code>[]byte</code> slices.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;crypto/aes&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;crypto/cipher&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;crypto/rand&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;io&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// The key argument should be the AES key, either 16 or 32 bytes</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// to select AES-128 or AES-256.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">key</span> <span style="color:#f92672">:=</span> []byte(<span style="color:#e6db74">&#34;0123456789ABCDEF&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">plaintext</span> <span style="color:#f92672">:=</span> []byte(<span style="color:#e6db74">&#34;Apple&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">block</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">aes</span>.<span style="color:#a6e22e">NewCipher</span>(<span style="color:#a6e22e">key</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">nonce</span> <span style="color:#f92672">:=</span> make([]<span style="color:#66d9ef">byte</span>, <span style="color:#ae81ff">12</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#66d9ef">false</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">_</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">io</span>.<span style="color:#a6e22e">ReadFull</span>(<span style="color:#a6e22e">rand</span>.<span style="color:#a6e22e">Reader</span>, <span style="color:#a6e22e">nonce</span>); <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                        panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;nonce: %x\n&#34;</span>, <span style="color:#a6e22e">nonce</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">aesgcm</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">cipher</span>.<span style="color:#a6e22e">NewGCM</span>(<span style="color:#a6e22e">block</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">ciphertext</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">aesgcm</span>.<span style="color:#a6e22e">Seal</span>(<span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">nonce</span>, <span style="color:#a6e22e">plaintext</span>, <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;cipher:%xn&#34;</span>, <span style="color:#a6e22e">ciphertext</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>In the example above, we will use the Galois Counter Mode (GCM) 128-bit, block cipher with a standard nonce.</p>
+<p>We create an AES key, <code>block</code>, from our <code>key</code>, and create a GCM block cipher, <code>aesgcm</code> from our aes key, <code>block</code>.</p>
+<p>We then use the <code>aesgcm</code> cipher to encrypt using the <code>aesgcm.Seal()</code> method on our plaintext, resulting in our cipher-text.</p>
+<p>What&rsquo;s up with the <a href="https://en.wikipedia.org/wiki/Cryptographic_nonce"><em>nonce</em></a>? In cryptography, a nonce is an arbitrary number that can only be used once. We create a random nonce as part of our crypto-system to harden our key. Notice that I left the nonce as a default value, namely 12 bytes of zero. In practice, a nonce should be used (and saved) so that our key is strengthened and decryption is further protected from key-attack cryptanalysis.</p>
+<p>Decryption using the aes key and GCM block cipher works symmetrically as shown below for a given cipher-text encrypted above:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>        <span style="color:#a6e22e">ciphertext</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">hex</span>.<span style="color:#a6e22e">DecodeString</span>(<span style="color:#e6db74">&#34;08f24c28f0fc9aef5812a35ce66235bc2488d6c29b&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">nonce</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">hex</span>.<span style="color:#a6e22e">DecodeString</span>(<span style="color:#e6db74">&#34;000000000000000000000000&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">block</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">aes</span>.<span style="color:#a6e22e">NewCipher</span>(<span style="color:#a6e22e">key</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">aesgcm</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">cipher</span>.<span style="color:#a6e22e">NewGCM</span>(<span style="color:#a6e22e">block</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">plaintext</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">aesgcm</span>.<span style="color:#a6e22e">Open</span>(<span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">nonce</span>, <span style="color:#a6e22e">ciphertext</span>, <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>.<span style="color:#a6e22e">Error</span>())
+</span></span><span style="display:flex;"><span>        }
+</span></span></code></pre></div><p>Aside from decrypting, we see the use of the <code>hex</code> package. In addition to cryptography packages, we need to understand how to use the utility packages that aid in the encoding and decoding of cryptographic objects.</p>
+<h3 id="encoding-hex-and-pem">Encoding, Hex, and PEM</h3>
+<p>Notice the utility function above <code>hex.DecodeString()</code>. Given a string representing a hexadecimal array, we can parse and return a <code>[]byte</code> value of the string. Similarly, we can encode a <code>[]byte</code> value into a string using <code>hex.EncodeString()</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>    <span style="color:#a6e22e">src</span> <span style="color:#f92672">:=</span> []byte(<span style="color:#e6db74">&#34;feedme&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">encodedStr</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">hex</span>.<span style="color:#a6e22e">EncodeToString</span>(<span style="color:#a6e22e">src</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%s\n&#34;</span>, <span style="color:#a6e22e">encodedStr</span>)
+</span></span></code></pre></div><p>In addition to <code>hex</code> encoding, we need to understand <a href="https://golang.org/pkg/encoding/pem/">PEM</a> encoding and decoding. PEM stands for Privacy Enhanced Mail. What does email have to do with crypto? Well PEM was an early implementation of public/private crypto used to ensure the integrity of email between two parties. The names stuck as the standard used to encode public and private key information became known as PEM-encoding.</p>
+<p>Let&rsquo;s look at how we might encode and decode our rsa keys we generated in our digital signature examples above. We&rsquo;re going to use both the <code>encoding/pem</code> and <code>crypto/x509</code> packages to do the encoding.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">ExportRsaPrivateKeyAsPemStr</span>(<span style="color:#a6e22e">privkey</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">PrivateKey</span>) <span style="color:#66d9ef">string</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">privkey_bytes</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">x509</span>.<span style="color:#a6e22e">MarshalPKCS1PrivateKey</span>(<span style="color:#a6e22e">privkey</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">privkey_pem</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">pem</span>.<span style="color:#a6e22e">EncodeToMemory</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">pem</span>.<span style="color:#a6e22e">Block</span>{
+</span></span><span style="display:flex;"><span>                    <span style="color:#a6e22e">Type</span>:  <span style="color:#e6db74">&#34;RSA PRIVATE KEY&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#a6e22e">Bytes</span>: <span style="color:#a6e22e">privkey_bytes</span>,
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> string(<span style="color:#a6e22e">privkey_pem</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Turns out that there&rsquo;s another level of encoding that is occurring here. The Marshal function turns our rsa private key data-structure into an ASN.1 DER encoded <code>[]byte</code>.</p>
+<p>Once in this format, we can encode it into PEM. Simply adding the following to our example above will give us a PEM-string:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>    <span style="color:#a6e22e">pem_priv</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">ExportRsaPrivateKeyAsPemStr</span>(<span style="color:#a6e22e">priv</span>)
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%s\n&#34;</span>, <span style="color:#a6e22e">pem_priv</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Our private key, pem-encoded is below:</p>
+<pre tabindex="0"><code>-----BEGIN RSA PRIVATE KEY-----
+MIICXQIBAAKBgQC+m5pKUCppF+qHNL85GH0luNhTcDbPU3a8NHOsHLH39L1w4ixA
+IFcT/8Hv6MCTQa4qK8PcuIgM8Qwd+PuRuywhEHZ3ZNtygBQiU0SP64zf1KkDimwH
+uR6Qq8DkF/v+++iaQN3mQ2J/2+ypwLVxvvI4OJObaFC47IyAgJbEoiNebwIDAQAB
+AoGAfihdYcxXlcGXoC/gVTkJNBt5SxidnnH+x6jr2sIPZS+e54U7hqIhIIKKaXEj
+bRPu48id1YxpuC8fNwNh9t3s4Tznlbf65Qn0FgsBKdVMfPLoVvRD4x6ZUSRw/UGR
+TuIxzGja9P3TzRtEmiE+4agxGk13hIi+QxWSLIttJ95axxkCQQDTuQOWIYQLBcqJ
+Lyjxarm6lvSgE2jERvwo+NWlpewohHWB7uw6HsU2mN4/0XFlRbroemcG6ja8ONnK
+KdHrdKvbAkEA5ngphlsAdV46ndTC6uqzUoZh6fswKPtAdarBjKwhT8KynrOwTRIp
+JM6GeL8EBU9MS6fO+CBU+Hibddg0ZaLF/QJAT7iZnh0uoAvlMHSegRDDsHuIzwGf
+8FAeQLs5jy8D1lnR+UPilRvi/GThQrx1a0GvWDxGsPbd90+cyh+nGHaNAwJBAIXn
+GNE7/Dc06T+cRydv94IiG69zRtb4q8nxzQRrWetahqcYZX1R6N++snhjGvXuzbhD
+JkgZmOTIRiKg3EiU2w0CQQCL57y9jXi2jTmy5Wn1iFaNzsyw5KfX2vk53wUGe2Tl
+Q6sX48j5hDCzwdXUigY2j9xJ5cRKcy/w8UmAsF+TqhG4
+-----END RSA PRIVATE KEY-----
+</code></pre><p>We can save this to a file, but a word of caution. We need to protect this file! Anyone reading the file can PEM-decode it and reproduce our key. There is no password on the key!</p>
+<p>We need to decode our pem-key in order to turn it back into an rsa
+private key data structure. We can do that as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">ParseRsaPrivateKeyFromPemStr</span>(<span style="color:#a6e22e">privPEM</span> <span style="color:#66d9ef">string</span>) (<span style="color:#f92672">*</span><span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">PrivateKey</span>, <span style="color:#66d9ef">error</span>) {
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">block</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">pem</span>.<span style="color:#a6e22e">Decode</span>([]byte(<span style="color:#a6e22e">privPEM</span>))
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">block</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span> <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">errors</span>.<span style="color:#a6e22e">New</span>(<span style="color:#e6db74">&#34;failed to parse PEM block containing the key&#34;</span>)
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">priv</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">x509</span>.<span style="color:#a6e22e">ParsePKCS1PrivateKey</span>(<span style="color:#a6e22e">block</span>.<span style="color:#a6e22e">Bytes</span>)
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span> <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">err</span>
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">return</span> <span style="color:#a6e22e">priv</span>, <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>We pass in our PEM-string, decode the PEM-block and then Parse the block using the <code>x509.ParsePKCS1PrivateKey()</code> function, returning an error or a private key if the PEM-block was valid.</p>
+<p>We can create similar functions to encode and parse public keys:</p>
+<p>Export a public key to a string:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">ExportRsaPublicKeyAsPemStr</span>(<span style="color:#a6e22e">pubkey</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">PublicKey</span>) (<span style="color:#66d9ef">string</span>, <span style="color:#66d9ef">error</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">pubkey_bytes</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">x509</span>.<span style="color:#a6e22e">MarshalPKIXPublicKey</span>(<span style="color:#a6e22e">pubkey</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;&#34;</span>, <span style="color:#a6e22e">err</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">pubkey_pem</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">pem</span>.<span style="color:#a6e22e">EncodeToMemory</span>(
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">pem</span>.<span style="color:#a6e22e">Block</span>{
+</span></span><span style="display:flex;"><span>                    <span style="color:#a6e22e">Type</span>:  <span style="color:#e6db74">&#34;RSA PUBLIC KEY&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#a6e22e">Bytes</span>: <span style="color:#a6e22e">pubkey_bytes</span>,
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> string(<span style="color:#a6e22e">pubkey_pem</span>), <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Parse a public key (string) into a public-key data-structure</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">ParseRsaPublicKeyFromPemStr</span>(<span style="color:#a6e22e">pubPEM</span> <span style="color:#66d9ef">string</span>) (<span style="color:#f92672">*</span><span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">PublicKey</span>, <span style="color:#66d9ef">error</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">block</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">pem</span>.<span style="color:#a6e22e">Decode</span>([]byte(<span style="color:#a6e22e">pubPEM</span>))
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">block</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">errors</span>.<span style="color:#a6e22e">New</span>(<span style="color:#e6db74">&#34;failed to parse PEM block containing the key&#34;</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">pub</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">x509</span>.<span style="color:#a6e22e">ParsePKIXPublicKey</span>(<span style="color:#a6e22e">block</span>.<span style="color:#a6e22e">Bytes</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">err</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">switch</span> <span style="color:#a6e22e">pub</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">pub</span>.(<span style="color:#66d9ef">type</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">case</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">PublicKey</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">pub</span>, <span style="color:#66d9ef">nil</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">default</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">break</span> <span style="color:#75715e">// fall through</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">nil</span>, <span style="color:#a6e22e">errors</span>.<span style="color:#a6e22e">New</span>(<span style="color:#e6db74">&#34;Key type is not RSA&#34;</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>A note about the <code>ParseRsaPublicKeyFromPemStr()</code> function above. Keep in mind that Public and Private Keys are interfaces in golang. Therefore we need to inspect the <strong>type-value</strong> of the key and solely return the rsa-typed key. The <code>x509.ParsePKIXPublicKey()</code> function can parse any type of Public key that implements the interface. We don&rsquo;t want to return a dsa key for example,  if the user is expecting an rsa key.</p>
+<h3 id="public-private-key-encryption-and-decryption">Public Private Key Encryption and Decryption</h3>
+<p>Now we can put it all together and use everything we&rsquo;ve learned to encrypt and decrypt messages using our public private keys.</p>
+<p>Using our keys generated above, we can generate cipher text as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>    <span style="color:#a6e22e">ciphertext</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">EncryptOAEP</span>(<span style="color:#a6e22e">sha256</span>.<span style="color:#a6e22e">New</span>(), <span style="color:#a6e22e">rand</span>.<span style="color:#a6e22e">Reader</span>, <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">priv</span>.<span style="color:#a6e22e">PublicKey</span>, <span style="color:#a6e22e">message</span>, []byte(<span style="color:#e6db74">&#34;robs messages&#34;</span>))
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Error from encryption: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;%x&#34;</span>, <span style="color:#a6e22e">ciphertext</span>)
+</span></span></code></pre></div><p>And we can decrypt our cipher-text using our public key:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">plaintext</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">rsa</span>.<span style="color:#a6e22e">DecryptOAEP</span>(<span style="color:#a6e22e">sha256</span>.<span style="color:#a6e22e">New</span>(), <span style="color:#a6e22e">rand</span>.<span style="color:#a6e22e">Reader</span>, <span style="color:#a6e22e">priv</span>, <span style="color:#a6e22e">ciphertext</span>, []byte(<span style="color:#e6db74">&#34;robs messages&#34;</span>))
+</span></span><span style="display:flex;"><span>	<span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>		<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;Error from decryption: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>		<span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>	}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>	<span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;\nPlaintext: %s\n&#34;</span>, string(<span style="color:#a6e22e">plaintext</span>))
+</span></span></code></pre></div><h3 id="final-notes-on-implementation">Final notes on implementation</h3>
+<p>At onset, we mentioned that implementation is the <strong>gotcha</strong> in cryptographic systems. Let&rsquo;s look at a simple example of how we might totally compromise our system by making a poor implementation decision.</p>
+<h3 id="securing-our-private-key">Securing our private key</h3>
+<p>In virtually all of our examples above, we end up with data structures that one way or another need to be protected. A private key stored in a file, a nonce, a password are all things that may leak unexpectedly resulting in a breach of our security expectation.</p>
+<p>Let&rsquo;s focus on the very basic and real use-case of interacting with an encryption password for example.</p>
+<p>In simple terms, we need to convey the password to our program as it&rsquo;s a parameter to an encrypt or decrypt function. But how do we <em>securely</em> do this.</p>
+<p>Perhaps we can make this a flag an pass it as a parameter to our function. Swell! Problem solved! Or is it&hellip; What happens when a savvy user issues a <code>ps(1)</code> command and sees the executing process with the command line arguments passed to our program? Oops! there went our password!</p>
+<p>Or we could write it to the filesystem, but here again we risk leaking our private information if we don&rsquo;t properly secure the file. or worse yet, the operating system that secures the user and group account information on the system.</p>
+<p>What are we left with? Well, one of the most secure solutions is to use a raw terminal input process to read a non-echoing password directly from the user. Golang provides such a facility in the package <code>golang.org/x/crypto/ssh/terminal</code>. Below is an example of how we might use this package to <strong>securely</strong> read our password directly from a user.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span>        <span style="color:#a6e22e">oldState</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">terminal</span>.<span style="color:#a6e22e">MakeRaw</span>(<span style="color:#ae81ff">0</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                panic(<span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">defer</span> <span style="color:#a6e22e">terminal</span>.<span style="color:#a6e22e">Restore</span>(<span style="color:#ae81ff">0</span>, <span style="color:#a6e22e">oldState</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">t</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">terminal</span>.<span style="color:#a6e22e">NewTerminal</span>(<span style="color:#a6e22e">os</span>.<span style="color:#a6e22e">Stdin</span>, <span style="color:#e6db74">&#34;&gt; &#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">pw</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">t</span>.<span style="color:#a6e22e">ReadPassword</span>(<span style="color:#e6db74">&#34;&gt;&gt; &#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;failed to read password: %s\n&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>        } <span style="color:#66d9ef">else</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Printf</span>(<span style="color:#e6db74">&#34;secret is %s\r\n&#34;</span>, <span style="color:#a6e22e">pw</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span></code></pre></div><p>We create a raw terminal and store the previous state for recovery when we are finished (executed with our <code>defer()</code> function). And then we use our terminal and the <code>ReadPassword()</code> method to securely read in a password.</p>
+<p>Even though we have gone to great measures to seemingly mitigate security breaches, we may still be vulnerable. Never take security implementations for granted. In fact, just recently a vulnerability with the golang bignum math library proved to be a vulnerability for cryptographic implementations.</p>
+<p>I encourage you to play around and experiment with all of the cool code in the packages referenced above! There&rsquo;s a lot in there and much to learn!!! &ndash; Rob</p>
+<h4 id="acknowledgements-and-attributions">Acknowledgements and Attributions:</h4>
+<p>The code to encode/decode keys was written by <a href="https://stackoverflow.com/users/5213030/david-w">David W</a> and posted on stack-overflow.</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/golang/">Golang</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/crypto/">Crypto</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

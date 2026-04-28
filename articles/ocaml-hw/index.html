@@ -1,0 +1,551 @@
+
+  
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="siteBaseUrl" content="https://cyberspy.io/">
+    <meta name="author" content="Rob Baruch">
+    <meta name="description" content="Rob&#39;s Personal Blog.">
+    <meta name="keywords" content="blog,personal,responsive,search,font awesome,pages,posts,multilingual,highlight.js,syntax highlighting,premium,shortcuts">
+    <meta name="generator" content="Hugo 0.156.0">
+    <title>
+        
+           
+               OCaml Hello World and more &vert; CyberSpy
+           
+        
+    </title>
+    <meta name="description" content="OCaml Hello World and more - Rob&#39;s Personal Blog.">
+    <meta itemprop="name" content="OCaml Hello World and more">
+    <meta itemprop="description" content="OCaml Hello World and more - Rob&#39;s Personal Blog.">
+    <meta property="og:title" content="OCaml Hello World and more">
+    <meta property="og:description" content="OCaml Hello World and more - Rob&#39;s Personal Blog.">
+    <meta property="og:image" content="https://cyberspy.io/images/SierpinskiCarpet.png">
+    <meta property="og:url" content="https://cyberspy.io/articles/ocaml-hw/">
+    <meta property="og:site_name" content="CyberSpy">
+    <meta property="og:type" content="article">
+
+    
+
+
+    <script src="/modernizr-simple.js"></script>
+
+    
+    <link href="/articles/ocaml-hw/" rel="alternate" type="application/rss+xml" title="CyberSpy" />
+    <link href="/articles/ocaml-hw/" rel="feed" type="application/rss+xml" title="CyberSpy" />
+    
+
+    
+    <link rel="canonical" href="https://cyberspy.io/articles/ocaml-hw/">
+    
+
+    <link rel="stylesheet" href="https://cyberspy.io/theme.css">
+
+    
+
+    
+</head>
+
+<body class="bilberry-hugo-theme">
+
+    
+    <nav>
+
+    <div class="container">
+        <ul class="topnav">
+            
+                
+                    <li><a href="https://github.com/rabarar" target="">Github</a></li>
+                
+            
+                
+                    <li><a href="https://cyberspy.io/page/about/">About</a></li>
+                
+            
+        </ul>
+
+        
+            <div id="search-box" class="search">
+                <i class="fas fa-search"></i>
+                <input id="search" type="text" placeholder="Search ...">
+            </div>
+        
+    </div>
+</nav>
+
+
+    
+    <header>
+
+        <div class="container">
+            <div class="logo">
+                <a href="/" class="logo">
+                    
+                        
+                        
+                            
+                        
+                        <img src="https://seccdn.libravatar.org/avatar/3dc12928fd7529f032108c07d71e829b?d=mm&size=200" alt="">
+                    
+
+                    <span class="overlay"><i class="fa fa-home"></i></span>
+                </a>
+            </div>
+            <div class="titles">
+                <h3 class="title">
+                    <a href="/">
+                        CyberSpy
+                    </a>
+                </h3>
+
+                
+                    <span class="subtitle">Rantings from a guy with way too much free time</span>
+                
+            </div>
+
+            
+
+            
+                <div class="toggler">
+            
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </div>
+            </div>
+    </header>
+
+
+    <div class="main container">
+        
+    <div class="article-wrapper u-cf single">
+        
+            <a class="bubble" href="https://cyberspy.io/articles/ocaml-hw/">
+    <i class="fas fa-fw fa-pencil-alt"></i>
+</a>
+
+<article class="default article">
+    
+    <div class="featured-image">
+        <a href="https://cyberspy.io/articles/ocaml-hw/">
+            <img src="/images/SierpinskiCarpet.png" alt="">
+        </a>
+    </div>
+
+
+    <div class="content">
+    <h1 class="article-title">
+        <a href="https://cyberspy.io/articles/ocaml-hw/">
+            OCaml Hello World and more
+        </a>
+    </h1>
+
+    <div class="meta">
+        
+            
+                <span class="date moment">2018-02-06</span>
+            
+        
+
+        
+
+        
+            <span class="categories">
+                
+                    
+                    
+                        <a href="https://cyberspy.io/categories/programming/">Programming</a>
+                    
+                
+            </span>
+        
+
+        
+            <span class="author">
+                
+                
+                    <a href="https://cyberspy.io/author/rob-baruch/">Rob Baruch</a>
+                
+            </span>
+        
+    </div>
+
+    
+        
+
+        <h3 id="well-hello-there">Well Hello There!</h3>
+<p>As tradition has it, every new programming language experience must begin with the basic <em>Hello World</em>. Let&rsquo;s walk the the basics of how to set up our development environment specifically for OCaml and demonstrate how to compile our basic program.</p>
+<h3 id="warming-up-our-environment">Warming up our Environment</h3>
+<p>Of course we could just use our vanilla editor to enter our OCaml programs, but a more efficient work environment leverages an extensible editor that is <em>aware</em> of our programming language. Editors like <a href="*">sublime</a>, <a href="*">Atom</a>, and <a href="*">Visual Studio Code</a> are some of the more popular selections. <a href="*">Vim</a> and <a href="*">Emacs</a> are also options, but the new tools tend to support vi/emacs style editing while offering more extensive and expansive features.</p>
+<p>In this series, I will use <strong>Visual Studio Code</strong>. And here are some tools that you might want to add to make your experience more enjoyable when writing <strong>OCaml</strong> code.</p>
+<h3 id="ocaml-for-vs-code">OCaml for VS Code</h3>
+<p>Install the <a href="https://github.com/reasonml-editor/vscode-reasonml">OCaml and Reason IDE extension</a> and reload after the installation completes. This extension will:</p>
+<ul>
+<li>highlighting</li>
+<li>editing</li>
+<li>navigation</li>
+<li>static analysis</li>
+</ul>
+<p>Before you install this extension be certain to install the <strong>opam</strong> package <strong>merlin</strong>.  Once installed, you have a convenient IDE setup for writing <strong>OCaml</strong> with VS Code. Cool, now with the editor installed and configured, let&rsquo;s fire it up and save our first <strong>OCaml</strong> file, <strong>hello.ml</strong>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> main ()  <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>        output_string stdout <span style="color:#e6db74">&#34;Hello world!</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">&#34;</span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>main ()  <span style="color:#f92672">;;</span>
+</span></span></code></pre></div><p>We can compile our simple <em>Hello World!</em> program using the <strong>OCaml</strong> compiler, <strong>ocamlc</strong>. To compile:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ ocamlc -c hello.ml
+</span></span><span style="display:flex;"><span>$ ocamlc -o hello hello.cmo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>$ ./hello
+</span></span><span style="display:flex;"><span>Hello world!
+</span></span></code></pre></div><p>Ta Da! That&rsquo;s it! So, *Hello World isn&rsquo;t so exciting, let&rsquo;s move beyond this trivial example to some more insightful demonstrations of language features in <strong>OCaml</strong>.</p>
+<h3 id="basics-beyond-hello-world">Basics Beyond Hello World!</h3>
+<p>Now that we&rsquo;re all setup to write and compile <strong>OCaml</strong> programs, let&rsquo;s enumerate through some basic stuff to expand your knowledge of the language features available to us programmers. If you&rsquo;re already a polyglot, a great source of &ldquo;How to <em>x</em> in language <em>y</em>&rdquo; is available at <a href="http://rosettacode.org/wiki/Rosetta_Code">RosettaCode</a>. Take a look for example at how we might solve the <a href="http://mathworld.wolfram.com/SierpinskiCarpet.html">Sirpinski Carpet</a>. We can take a look at a traditional solution in <strong>Golang</strong>. And then, understanding the algorithmic implementation, we can see how we might solve the same probmelm in <strong>OCaml</strong>.</p>
+<p>Here&rsquo;s the <strong>Golang</strong> implementation:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">main</span>
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;fmt&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;strings&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;unicode/utf8&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> <span style="color:#a6e22e">order</span> = <span style="color:#ae81ff">3</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">var</span> <span style="color:#a6e22e">grain</span> = <span style="color:#e6db74">&#34;#&#34;</span>
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">main</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">carpet</span> <span style="color:#f92672">:=</span> []<span style="color:#66d9ef">string</span>{<span style="color:#a6e22e">grain</span>}
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> ; <span style="color:#a6e22e">order</span> &gt; <span style="color:#ae81ff">0</span>; <span style="color:#a6e22e">order</span><span style="color:#f92672">--</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// repeat expression allows for multiple character</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e">// grain and for multi-byte UTF-8 characters.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">hole</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">strings</span>.<span style="color:#a6e22e">Repeat</span>(<span style="color:#e6db74">&#34; &#34;</span>, <span style="color:#a6e22e">utf8</span>.<span style="color:#a6e22e">RuneCountInString</span>(<span style="color:#a6e22e">carpet</span>[<span style="color:#ae81ff">0</span>]))
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">middle</span> <span style="color:#f92672">:=</span> make([]<span style="color:#66d9ef">string</span>, len(<span style="color:#a6e22e">carpet</span>))
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span>, <span style="color:#a6e22e">s</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">carpet</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">middle</span>[<span style="color:#a6e22e">i</span>] = <span style="color:#a6e22e">s</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">hole</span> <span style="color:#f92672">+</span> <span style="color:#a6e22e">s</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">carpet</span>[<span style="color:#a6e22e">i</span>] = <span style="color:#a6e22e">strings</span>.<span style="color:#a6e22e">Repeat</span>(<span style="color:#a6e22e">s</span>, <span style="color:#ae81ff">3</span>)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">carpet</span> = append(append(<span style="color:#a6e22e">carpet</span>, <span style="color:#a6e22e">middle</span><span style="color:#f92672">...</span>), <span style="color:#a6e22e">carpet</span><span style="color:#f92672">...</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">_</span>, <span style="color:#a6e22e">r</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">carpet</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">fmt</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#a6e22e">r</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>And now here&rsquo;s a crack at how you&rsquo;d write the solution in <strong>OCaml</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#66d9ef">rec</span> in_carpet x y <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> x <span style="color:#f92672">=</span> 0 <span style="color:#f92672">||</span> y <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">then</span> true
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> x <span style="color:#f92672">mod</span> 3 <span style="color:#f92672">=</span> 1 <span style="color:#f92672">&amp;&amp;</span> y <span style="color:#f92672">mod</span> 3 <span style="color:#f92672">=</span> 1 <span style="color:#66d9ef">then</span> false
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">else</span> in_carpet <span style="color:#f92672">(</span>x <span style="color:#f92672">/</span> 3<span style="color:#f92672">)</span> <span style="color:#f92672">(</span>y <span style="color:#f92672">/</span> 3<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#75715e">(* I define my own operator for integer exponentiation *)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#66d9ef">rec</span> <span style="color:#f92672">(^:)</span> a b <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> b <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">then</span> 1
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">if</span> b <span style="color:#f92672">mod</span> 2 <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">then</span> <span style="color:#66d9ef">let</span> x <span style="color:#f92672">=</span> a <span style="color:#f92672">^:</span> <span style="color:#f92672">(</span>b <span style="color:#f92672">/</span> 2<span style="color:#f92672">)</span> <span style="color:#66d9ef">in</span> x <span style="color:#f92672">*</span> x
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">else</span> a <span style="color:#f92672">*</span> <span style="color:#f92672">(</span>a <span style="color:#f92672">^:</span> <span style="color:#f92672">(</span>b <span style="color:#f92672">-</span> 1<span style="color:#f92672">))</span>
+</span></span><span style="display:flex;"><span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> carpet n <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">for</span> i <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">to</span> <span style="color:#f92672">(</span>3 <span style="color:#f92672">^:</span> n<span style="color:#f92672">)</span> <span style="color:#f92672">-</span> 1 <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> j <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">to</span> <span style="color:#f92672">(</span>3 <span style="color:#f92672">^:</span> n<span style="color:#f92672">)</span> <span style="color:#f92672">-</span> 1 <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>      print_char <span style="color:#f92672">(</span><span style="color:#66d9ef">if</span> in_carpet i j <span style="color:#66d9ef">then</span> <span style="color:#e6db74">&#39;*&#39;</span> <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#39; &#39;</span><span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">done</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>    print_newline ()
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">done</span><span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  carpet 3<span style="color:#f92672">;;</span>
+</span></span></code></pre></div><p>The first thing to notice is that both implementations focus on using <em>its</em> respective language features to solve the problem. Golang, not being an inherently recursive language implements the (naturally recursive problem statement) iteratively. <strong>OCaml</strong>, with strong functional orientation, solves the problem using recursion. Moreover, notice the reserved keyword, <strong>rec</strong>, preceeding <strong>let</strong>. This keyword explicitly tells <strong>OCaml</strong> that we are defining a recursive function. More on that later.</p>
+<h3 id="whats-in-the-ocaml-box---a-survey-of-language-features">What&rsquo;s in the (OCaml) Box - A survey of language features.</h3>
+<p>For those that prefer examining specific language elements one at a time rather than infer meaning from other programs, Below is a review of what elements comprise the basics of <strong>OCaml</strong>.</p>
+<h4 id="basic-assignment">Basic Assignment</h4>
+<p>Simple assignments. Here we can see assignments can be singular, or multi-valued. Note the response from assignment. The interpreter responds with the <em>val type</em> of the expression. <strong>OCaml</strong> is a strongly-typed language. As such, the interpreter will tell you what the type is based on the value of the expression.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> a <span style="color:#f92672">=</span> 1 <span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> a <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> 1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> a<span style="color:#f92672">,</span>b <span style="color:#f92672">=</span> 1<span style="color:#f92672">,</span>2<span style="color:#f92672">.;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> a <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> 1
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> b <span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span> <span style="color:#f92672">=</span> 2<span style="color:#f92672">.</span>
+</span></span></code></pre></div><p>Beyond simple data-types of <strong>ints, floats, and strings</strong>, we can have more complex types like <strong>Lists</strong>. Here we assign <strong>l</strong> to the list expression containing strings. Lists are homogeneous - they must contain all of the same type, be that primitive or user-defined.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> l  <span style="color:#f92672">=</span> <span style="color:#f92672">[</span> <span style="color:#e6db74">&#34;a&#34;</span><span style="color:#f92672">;</span> <span style="color:#e6db74">&#34;list&#34;</span><span style="color:#f92672">;</span> <span style="color:#e6db74">&#34;of&#34;</span><span style="color:#f92672">;</span> <span style="color:#e6db74">&#34;words&#34;</span><span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> l <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span> <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span> <span style="color:#f92672">[</span><span style="color:#e6db74">&#34;a&#34;</span><span style="color:#f92672">;</span> <span style="color:#e6db74">&#34;list&#34;</span><span style="color:#f92672">;</span> <span style="color:#e6db74">&#34;of&#34;</span><span style="color:#f92672">;</span> <span style="color:#e6db74">&#34;words&#34;</span><span style="color:#f92672">]</span>
+</span></span></code></pre></div><p>For example, we can define a type, <strong>dog</strong> that is a record of an <strong>int</strong> representing <strong>age</strong>, and <strong>string</strong> representing <strong>name</strong>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">type</span> dog <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> age <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span> name <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span> <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> dog <span style="color:#f92672">=</span> <span style="color:#f92672">{</span> age <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span><span style="color:#f92672">;</span> name <span style="color:#f92672">:</span> <span style="color:#66d9ef">string</span><span style="color:#f92672">;</span> <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>age <span style="color:#f92672">=</span> 2<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">}</span> <span style="color:#f92672">::</span> pound
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>age<span style="color:#f92672">=</span>3<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;penny&#34;</span><span style="color:#f92672">}</span> <span style="color:#f92672">::</span> pound
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>age<span style="color:#f92672">=</span>5<span style="color:#f92672">;</span> name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;max&#34;</span><span style="color:#f92672">}</span> <span style="color:#f92672">::</span> pound
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> pound <span style="color:#f92672">:</span> dog <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">[{</span>age <span style="color:#f92672">=</span> 5<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;max&#34;</span><span style="color:#f92672">};</span> <span style="color:#f92672">{</span>age <span style="color:#f92672">=</span> 3<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;penny&#34;</span><span style="color:#f92672">};</span>
+</span></span><span style="display:flex;"><span>   <span style="color:#f92672">{</span>age <span style="color:#f92672">=</span> 2<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">}]</span>
+</span></span></code></pre></div><p>Another point of caution. We delcared an empty list and then used the list-concatenation operator to add elements to our list. If we inspect the length of our list, <code>List.length pound</code>, we see it&rsquo;s of length $3$. Notice what happens if we construct a <em>list</em> as follows:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> <span style="color:#f92672">[{</span>age <span style="color:#f92672">=</span> 2<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">},</span> <span style="color:#f92672">{</span>age<span style="color:#f92672">=</span>3<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;penny&#34;</span><span style="color:#f92672">},</span> <span style="color:#f92672">{</span>age<span style="color:#f92672">=</span>5<span style="color:#f92672">;</span> name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;max&#34;</span><span style="color:#f92672">}];;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> pound <span style="color:#f92672">:</span> <span style="color:#f92672">(</span>dog <span style="color:#f92672">*</span> dog <span style="color:#f92672">*</span> dog<span style="color:#f92672">)</span> <span style="color:#66d9ef">list</span> <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">[({</span>age <span style="color:#f92672">=</span> 2<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">},</span> <span style="color:#f92672">{</span>age <span style="color:#f92672">=</span> 3<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;penny&#34;</span><span style="color:#f92672">},</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">{</span>age <span style="color:#f92672">=</span> 5<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;max&#34;</span><span style="color:#f92672">})]</span>
+</span></span></code></pre></div><p>Notice the <em>different</em> types each assignment creates. The first one creates a <strong>dog list</strong> typed collection, while the second one creates a <strong>three-tuple-dog list</strong> containing one element. The short story is that you need to be <em><strong>careful</strong></em> when creating lists verses tuples. Here&rsquo;s another way to use the <strong>::</strong> operator to do multiple concatenation all in one assignment.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> pound <span style="color:#f92672">=</span> <span style="color:#f92672">{</span>age <span style="color:#f92672">=</span> 2<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;fluffy&#34;</span><span style="color:#f92672">}</span> <span style="color:#f92672">::</span> <span style="color:#f92672">{</span>age<span style="color:#f92672">=</span>3<span style="color:#f92672">;</span> name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;penny&#34;</span><span style="color:#f92672">}</span>  <span style="color:#f92672">::{</span>age<span style="color:#f92672">=</span>5<span style="color:#f92672">;</span> name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;max&#34;</span><span style="color:#f92672">}</span> <span style="color:#f92672">::</span> pound<span style="color:#f92672">;;</span>
+</span></span></code></pre></div><h3 id="more-about-strict-types">More about strict types</h3>
+<p>So clearly <strong>OCaml</strong> is going to play rough with types. This behavior is no less stringent with integers and floats in numerical expressions. Take a simple function definition to sum two numbers (more on function definitions later).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> sum a b <span style="color:#f92672">=</span> a <span style="color:#f92672">+</span> b<span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> sum <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">fun</span><span style="color:#f92672">&gt;</span>
+</span></span></code></pre></div><p>Notice here the value of sum: it&rsquo;s explicitly typing our function to add solely integers. If we tried to add an integer and a float, look what happens:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span> <span style="color:#f92672">#</span> sum 2  3<span style="color:#f92672">.</span> <span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span> <span style="color:#a6e22e">Error</span><span style="color:#f92672">:</span> <span style="color:#a6e22e">This</span> expression has <span style="color:#66d9ef">type</span> <span style="color:#66d9ef">float</span> but an expression was expected <span style="color:#66d9ef">of</span> <span style="color:#66d9ef">type</span>
+</span></span><span style="display:flex;"><span>         <span style="color:#66d9ef">int</span>
+</span></span></code></pre></div><p>Fortunately, type-casting is available to explicitly align our types:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> sum 2 <span style="color:#f92672">(</span>int_of_float 3<span style="color:#f92672">.)</span> <span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> 5
+</span></span></code></pre></div><p>Going further, every expression is strongly typed. Watch what happens when we define a new function using our <strong>sum</strong> function.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> sum&#39; <span style="color:#f92672">=</span> sum 5 <span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> sum&#39; <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">-&gt;</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> <span style="color:#f92672">&lt;</span><span style="color:#66d9ef">fun</span><span style="color:#f92672">&gt;</span>
+</span></span></code></pre></div><p>Here we define <strong>sum&rsquo;</strong> (notice the &rsquo; is a valid character in a variable name) as the <strong>sum</strong> function and a $5$. And it tells us that this is a new function!! We didn&rsquo;t use the function keyword, so how is this a function? Well, <strong>OCaml</strong> knows that this is a function and the second argument to <strong>sum</strong> is an <strong>int</strong> but it&rsquo;s missing. So <strong>sum&rsquo;</strong> is a function that now takes only one <strong>int</strong> as the $5$ is the first argument to <strong>sum</strong> in the expression. Watch what happens when we call our new function.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> sum&#39; 6<span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> 11
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> s <span style="color:#f92672">=</span> sum&#39; 5 <span style="color:#f92672">+</span> sum 3 4 <span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> s <span style="color:#f92672">:</span> <span style="color:#66d9ef">int</span> <span style="color:#f92672">=</span> 17
+</span></span></code></pre></div><h3 id="functional-or-imperative--your-choice">Functional or Imperative &ndash; Your Choice!</h3>
+<p>Before we finish this post, let&rsquo;s look at some imperative programming in <strong>OCaml</strong>. Let&rsquo;s use the built-in <strong>Array</strong> type and create an array of integers. This is our traditional mathematical <em>vector</em> object. We can create a function that computes the point-wise product of two vectors easily using loops:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#66d9ef">let</span> <span style="color:#f92672">(^*)</span> a b <span style="color:#f92672">=</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> len <span style="color:#f92672">=</span> min <span style="color:#f92672">(</span>Array.length a<span style="color:#f92672">)</span> <span style="color:#f92672">(</span>Array.length b<span style="color:#f92672">)</span> <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">let</span> prod <span style="color:#f92672">=</span> Array.make len 0<span style="color:#f92672">.</span>0 <span style="color:#66d9ef">in</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> i <span style="color:#f92672">=</span> 0 <span style="color:#66d9ef">to</span> len <span style="color:#f92672">-</span> 1 <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    prod<span style="color:#f92672">.(</span>i<span style="color:#f92672">)</span> <span style="color:#f92672">&lt;-</span> a<span style="color:#f92672">.(</span>i<span style="color:#f92672">)</span> <span style="color:#f92672">*.</span> b<span style="color:#f92672">.(</span>i<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span><span style="color:#f92672">;</span>
+</span></span><span style="display:flex;"><span>prod<span style="color:#f92672">;;</span>
+</span></span></code></pre></div><p>So, at first glance, this looks super-confusing. But breaking it down will quickly show that it&rsquo;s actually pretty easy to read! We create a function that takes two parameters, <strong>a</strong>, and <strong>b</strong>. And the name of the two-parameter function is <strong>^</strong>. Wait, what?? We can do that? Yup. By wrapping the two characters with the parentheses, we name our new function as such. Moreover, we can use it as an infix function as it&rsquo;s now a newly defined operator. Next we see we use the built-in <strong>Array</strong> object to get the length of the two parameters and construct a new array, <strong>prod</strong> that is of size as big as the smallest vector. We didn&rsquo;t type our parameters, so how does it know that we are dealing with arrays? Since we use it as a parameter to <strong>Array.length</strong> our function operator infers that we mean for the parameters to be of type <strong>Array</strong>. And in fact more than just type <strong>Array</strong>, but <strong>Array float</strong> as wee use the float multiply operator rather than the int multiply operator (** *. ** verses ** * **, respectively).</p>
+<p>And now we use the imperative <strong>for-loop</strong> construct to loop over the vector elements, multiply them together (using the float-multiply operator) and assign them to our prod. We return the value of the <strong>prod</strong> as the expression of our function.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ocaml" data-lang="ocaml"><span style="display:flex;"><span><span style="color:#f92672">#</span> <span style="color:#66d9ef">let</span> a <span style="color:#f92672">=</span> Array.make 5 2<span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> b <span style="color:#f92672">=</span> Array.make 5 2<span style="color:#f92672">.;;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">let</span> c <span style="color:#f92672">=</span> a <span style="color:#f92672">^*</span> b<span style="color:#f92672">;;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">val</span> c <span style="color:#f92672">:</span> <span style="color:#66d9ef">float</span> <span style="color:#66d9ef">array</span> <span style="color:#f92672">=</span> <span style="color:#f92672">[|</span>4<span style="color:#f92672">.;</span> 4<span style="color:#f92672">.;</span> 4<span style="color:#f92672">.;</span> 4<span style="color:#f92672">.;</span> 4<span style="color:#f92672">.|]</span>
+</span></span></code></pre></div><p>Next up, more on functions&hellip;</p>
+
+    
+</div>
+
+    
+<div class="footer">
+
+
+    
+        <div class="tags">
+            <i class="fa fa-tags"></i>
+            <div class="links">
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/ocaml/">Ocaml</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/intro/">Intro</a>
+                    
+                
+                    
+                    
+                    <a href="https://cyberspy.io/tags/programming/">Programming</a>
+                    
+                
+            </div>
+        </div>
+    
+
+    
+</div>
+
+</article>
+
+        
+    </div>
+
+    
+        <div id="comments-container">
+            <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "cyberspy" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+            
+
+            
+
+            
+
+        </div>
+    
+
+    </div>
+
+    
+<footer>
+    <div class="container">
+
+        
+        <div class="recent-posts">
+            <strong>Latest posts</strong>
+            <ul>
+                
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/yne/">The Sound of Silence</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/liquidsoap/">Liquid Soap better than dirty Ice (DarkIce)</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/nfctag/">NFC Tagboard - Using NFC Tags, Grafana, and Docker</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/imback/">I&#39;m Back!!! Diving into Rust!</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/code/channelfuncs/">Getting func(y) with Channels</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/pppdup/">OS X VPN client pppd host route configuration on post-interface connection</a>
+                    </li>
+                
+                    <li>
+                        <a href="https://cyberspy.io/articles/babyitscold/">Baby it&#39;s Cold Outside -- How Cold? Use an SHT31 and See!</a>
+                    </li>
+                
+            </ul>
+        </div>
+        
+
+        
+        <div class="categories">
+            <a href="/categories/"><strong>Categories</strong></a>
+            <ul>
+                
+                <li>
+                    <a href="/categories/programming">Programming
+                        (29)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/music">Music
+                        (6)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/golang">Golang
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/python">Python
+                        (5)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/musings">Musings
+                        (4)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/guitar">Guitar
+                        (3)</a>
+                </li>
+                
+                <li>
+                    <a href="/categories/devops">Devops
+                        (2)</a>
+                </li>
+                
+            </ul>
+        </div>
+        
+
+        <div class="right">
+            
+            <div class="external-profiles">
+                <strong>Social media</strong>
+
+                
+            </div>
+            
+
+            
+        </div>
+    </div>
+</footer>
+
+
+<div class="credits">
+    <div class="container">
+        <div class="copyright">
+            <a href="https://github.com/Lednerb" target="_blank">
+                &copy;
+                
+                2018
+                
+                by Lednerb
+            </a>
+            
+        </div>
+        <div class="author">
+            <a href="https://github.com/Lednerb/bilberry-hugo-theme"
+                target="_blank">Bilberry Hugo Theme</a>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          inlineMath: [['$','$'], ['\\(','\\)']]}
+        });
+</script>
+
+    
+
+
+    <script type="text/javascript" src="https://cyberspy.io/theme.js"></script>
+
+    
+
+    
+    <div id="activate-algolia-search" class="hidden">
+  <input type="hidden" id="algolia-search-appId" value="I0I87JFCJ3">
+  <input type="hidden" id="algolia-search-apiKey" value="3ef7f5071fbb5429b2e0da71600a7a29">
+  <input type="hidden" id="algolia-search-indexName" value="default-content">
+  <input type="hidden" id="algolia-search-noSearchResults" value="Nothing found.">
+
+  
+</div>
+
+    
+</body>
+
+</html>

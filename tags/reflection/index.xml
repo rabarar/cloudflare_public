@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Reflection on CyberSpy</title>
+    <link>https://cyberspy.io/tags/reflection/</link>
+    <description>Recent content in Reflection on CyberSpy</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 04 Dec 2017 17:36:31 -0500</lastBuildDate>
+    <atom:link href="https://cyberspy.io/tags/reflection/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Once Upon a Reflection: Looking Deeper into Golang reflection</title>
+      <link>https://cyberspy.io/articles/reflectinggo/</link>
+      <pubDate>Mon, 04 Dec 2017 17:36:31 -0500</pubDate>
+      <guid>https://cyberspy.io/articles/reflectinggo/</guid>
+      <description>&lt;h3 id=&#34;i-often-reflect-upon-my-code&#34;&gt;I often &lt;em&gt;reflect&lt;/em&gt; upon my code&amp;hellip;&lt;/h3&gt;&#xA;&lt;p&gt;One of the coolest features of the Golang programming language is the &lt;a href=&#34;https://golang.org/pkg/reflect/&#34;&gt;reflect package&lt;/a&gt;. As the package documentation states at the onset of the package:&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Package reflect implements run-time reflection, allowing a program to manipulate objects with arbitrary types. The typical use is to take a value with static type interface{} and extract its dynamic type information by calling TypeOf, which returns a Type.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;On the surface, that all sounds pretty straight-forward. But when you start to think about the types of objects (literally) that you might reflect upon, things can get interesting pretty quickly. It&amp;rsquo;s one thing to dynamically get the type of an object like an &lt;code&gt;Int&lt;/code&gt;, and then extract it&amp;rsquo;s value. But what about dynamically getting access to Methods inside a &lt;code&gt;struct&lt;/code&gt; and then calling it with values created dynamically from an a-priori signature, returning values and extracting those values programatically? Rather quickly, the power of reflection can become overwhelming and even confusion. Moreover, appropriate use-cases of reflection should be well thought out so that we aren&amp;rsquo;t simply&#xA;getting too clever for our own good.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
